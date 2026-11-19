@@ -1,0 +1,26 @@
+{
+  "3pao": {
+    "G125": "disruptive",
+    "G126": "disruptive",
+    "G127": "disruptive",
+    "G128": "narrow"
+  },
+  "mission": {
+    "G125": "debilitating",
+    "G126": "debilitating",
+    "G127": "disruptive",
+    "G128": "narrow"
+  },
+  "redteam": {
+    "G125": "disruptive",
+    "G126": "disruptive",
+    "G127": "narrow",
+    "G128": "narrow"
+  },
+  "pmo": {
+    "G125": "debilitating",
+    "G126": "debilitating",
+    "G127": "disruptive",
+    "G128": "narrow"
+  }
+}

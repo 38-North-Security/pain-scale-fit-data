@@ -1,0 +1,26 @@
+Copyright 2026 38North Security
+
+The data and prose in this repository are licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0).
+
+This license applies to:
+
+  - every file under data/ (the vectors, ratings, adjudication records,
+    labeling sheets and label templates);
+  - every file under dossiers/;
+  - CALIBRATION.md and README.md.
+
+The Go source files (*.go) and go.mod are licensed under the Apache License,
+Version 2.0. See LICENSE.
+
+You may share and adapt the material for any purpose, including commercial
+use, if you give appropriate credit, provide a link to the license, and
+indicate if you made changes.
+
+Suggested attribution:
+
+  PAIN Scale calibration sets, 38North Security, CC BY 4.0,
+  https://github.com/38-North-Security/pain-scale-calibration
+
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+Full legal code:        https://creativecommons.org/licenses/by/4.0/legalcode

@@ -1,0 +1,58 @@
+{
+  "3pao": {
+    "G91": "disruptive",
+    "G92": "narrow",
+    "G93": "debilitating",
+    "G94": "debilitating",
+    "G95": "debilitating",
+    "G96": "disruptive",
+    "G97": "disruptive",
+    "G98": "narrow",
+    "G99": "minimal",
+    "G100": "minimal",
+    "G101": "minimal",
+    "G102": "narrow"
+  },
+  "mission": {
+    "G91": "disruptive",
+    "G92": "narrow",
+    "G93": "debilitating",
+    "G94": "debilitating",
+    "G95": "debilitating",
+    "G96": "disruptive",
+    "G97": "disruptive",
+    "G98": "narrow",
+    "G99": "minimal",
+    "G100": "minimal",
+    "G101": "minimal",
+    "G102": "narrow"
+  },
+  "redteam": {
+    "G91": "disruptive",
+    "G92": "narrow",
+    "G93": "debilitating",
+    "G94": "debilitating",
+    "G95": "debilitating",
+    "G96": "debilitating",
+    "G97": "disruptive",
+    "G98": "narrow",
+    "G99": "minimal",
+    "G100": "minimal",
+    "G101": "minimal",
+    "G102": "narrow"
+  },
+  "pmo": {
+    "G91": "disruptive",
+    "G92": "narrow",
+    "G93": "debilitating",
+    "G94": "debilitating",
+    "G95": "debilitating",
+    "G96": "disruptive",
+    "G97": "disruptive",
+    "G98": "narrow",
+    "G99": "minimal",
+    "G100": "minimal",
+    "G101": "minimal",
+    "G102": "narrow"
+  }
+}

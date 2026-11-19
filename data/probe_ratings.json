@@ -1,0 +1,38 @@
+{
+  "3pao": {
+    "G129": "debilitating",
+    "G130": "debilitating",
+    "G131": "debilitating",
+    "G132": "narrow",
+    "G133": "disruptive",
+    "G134": "disruptive",
+    "G135": "debilitating"
+  },
+  "mission": {
+    "G129": "debilitating",
+    "G130": "debilitating",
+    "G131": "disruptive",
+    "G132": "narrow",
+    "G133": "disruptive",
+    "G134": "narrow",
+    "G135": "debilitating"
+  },
+  "redteam": {
+    "G129": "debilitating",
+    "G130": "debilitating",
+    "G131": "disruptive",
+    "G132": "narrow",
+    "G133": "disruptive",
+    "G134": "disruptive",
+    "G135": "debilitating"
+  },
+  "pmo": {
+    "G129": "debilitating",
+    "G130": "debilitating",
+    "G131": "debilitating",
+    "G132": "narrow",
+    "G133": "disruptive",
+    "G134": "disruptive",
+    "G135": "debilitating"
+  }
+}
