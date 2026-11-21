@@ -1,10 +1,10 @@
-# Proximate vulnerabilities
+# Proximate Vulnerabilities
 
-This is the factor dossier for proximate vulnerabilities, one of the eight factors that FedRAMP 20x
-rule VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10). Section 6.7 of the white
-paper The PAIN Scale summarizes it. Every constant here is asserted (Section 1.1 of the white
-paper): its sign and order are reasoned and published, and its size is not derived. The fit record
-(FIT_RECORD.md) holds the threshold fit, which was run with these constants in place.
+This dossier documents the treatment of proximate vulnerabilities, one of the eight factors that
+FedRAMP 20x rule VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10). Section 6.7 of
+the white paper The PAIN Scale summarizes it. Every constant here is asserted (Section 1.1 of the
+white paper): its sign and order are reasoned and published, and its size is not derived. The fit
+record (FIT_RECORD.md) holds the threshold fit, which was run with these constants in place.
 
 ## Definition
 
@@ -24,17 +24,18 @@ the same asset. Three conditions add offsets:
 The clause "especially partially or fully mitigated vulnerabilities" is modeled. The neighbors
 include findings that are mitigated but still present, as well as open findings.
 
-## Data source
+## Data Source
 
-- The open findings on the asset, and the findings on it that are mitigated but still present.
-  For each: severity, the weakness class (CWE), the product name and version, and the CVSS vector.
-- The weakness class is the one that NVD marks as primary for the CVE, or else the first one
-  listed.
-- The product name and version come from the scan source.
+The factor reads the open findings on the asset, and the findings on it that are mitigated but
+still present. For each finding it reads the severity, the weakness class (CWE), the product name
+and version, and the CVSS vector. The weakness class is the one that NVD marks as primary for the
+CVE, or else the first one listed. The product name and version come from the scan source.
 
 ## Formula
 
-At step 5 of the rating calculation, each condition that holds adds its offset once.
+At step 5 of the rating calculation, each condition in Table 1 that holds adds its offset once.
+
+Table 1. Proximate offsets.
 
 | Condition | Offset |
 |---|---|
@@ -42,7 +43,7 @@ At step 5 of the rating calculation, each condition that holds adds its offset o
 | A chained pair on one asset: a qualified RCE weakness and a qualified LPE weakness | +0.5 |
 | Three or more distinct sibling CVEs against one product and version | +0.25 |
 
-Counting rules:
+The counting rules are:
 
 - Both counts measure distinct vulnerabilities, not finding records per port. One vulnerability on
   five ports counts once.
@@ -61,65 +62,71 @@ The offsets are not multiplied by the base score. Together they add at most +1.0
 this factor in the normalizing maximum of 21.0. No proximate offset is negative. A mitigated
 finding is counted as a neighbor but is not itself scored.
 
-## Class of every constant
+## Class of Each Constant
 
-- +0.25 for density, at five neighbors: asserted. Co-location supports other evidence and is not
-  primary evidence about the finding, so it has the smallest offset: 0.25, half of the 0.5 of the
-  exploitability and privilege offsets. Five marks an asset with clearly many serious
-  vulnerabilities, not the two or three that an ordinary asset has. Two alternatives were
-  rejected: an offset that grows with the count, because it has no maximum and no fit can set it;
-  and a count of three, because it would apply to too much of a typical estate.
-- +0.5 for the chained path: asserted. It is the largest proximate offset, because a concrete path
-  to remote root access differs in kind from density. Findings G87 to G90 of the main labeled set
-  meet this condition, and the panel labeled all four unanimously. The labels show that the
-  resulting severity levels are acceptable with the offset in place. They do not fit the 0.5.
-- The qualification of a pair member: a member of low or informational severity is too weak to
-  show a real chain, and a local attack vector on the RCE member gives no remote entry point.
-- +0.25 for the cluster, at three siblings: asserted. Three is the smallest count that indicates a
-  pattern and not chance.
-- The fit record states the decision not to fit the offset sizes and the three events that reopen
-  it.
+The density offset of +0.25, at five neighbors, is asserted. Co-location supports other evidence
+and is not primary evidence about the finding, so it has the smallest offset: 0.25, half of the
+0.5 of the exploitability and privilege offsets. Five marks an asset with clearly many serious
+vulnerabilities, not the two or three that an ordinary asset has. Two alternatives were rejected.
+An offset that grows with the count was rejected because it has no maximum and no fit can set it.
+A count of three was rejected because it would apply to too much of a typical estate.
 
-## Overlap with every other input
+The chained-path offset of +0.5 is asserted. It is the largest proximate offset, because a
+concrete path to remote root access differs in kind from density. Findings G87 to G90 of the main
+labeled set meet this condition, and the panel labeled all four unanimously. The labels show that
+the resulting severity levels are acceptable with the offset in place. They do not fit the 0.5.
+
+The qualification of a pair member has two parts. A member of low or informational severity is too
+weak to show a real chain, and a local attack vector on the RCE member gives no remote entry
+point.
+
+The cluster offset of +0.25, at three siblings, is asserted. Three is the smallest count that
+indicates a pattern and not chance.
+
+The fit record states the decision not to fit the offset sizes and the three events that reopen
+it.
+
+## Overlap With Other Inputs
 
 - The severity of the scored finding: the counts exclude the vulnerability of the scored finding,
   and the offsets are not multiplied by its base score. Its severity is counted once, in its base
   score, and the other vulnerabilities on the asset are counted once, here.
-- Criticality and reachability: those factors score what the asset is and where it is. This factor
-  scores what else is wrong with it. A critical asset with many findings receives both, because
-  FedRAMP's factor list names the factors separately.
+- Criticality and reachability: those factors score the value of the asset and its network
+  position. This factor scores the other vulnerabilities on the asset. A critical asset with many
+  findings receives both, because FedRAMP's factor list names the factors separately.
 - Exploitability and privilege: those read the vector and the EPSS percentile of the scored
   finding. This factor reads facts about the other findings on the asset.
 - Known threats: the ransomware campaign flag is counted for the scored finding there. No proximate
   offset reads the flag on neighbors, so it is not counted twice.
 - Within this factor: all three conditions can hold for one finding, +1.0 in total. That is the
   stated maximum.
-- The cross-tenant data-access term reads the declared class of the finding and the High
+- The cross-tenant data-access term: it reads the declared class of the finding and the High
   confidentiality requirement, which no proximate condition reads. A finding can carry both. No
   labeled finding tests that combination.
 - Detectability and prevalence: neither changes the score.
 
-## Position against the public frameworks
+## Comparison With Public Frameworks
 
-- CVSS 3.1 has no proximate or chaining metric. Its User Guide treats the scoring of a chain as an
-  exercise for the analyst, outside the formula. The model automates a narrow part of it, because
-  FedRAMP's factor list asks for the interaction.
-- SSVC has no decision point for co-located or interacting vulnerabilities. The consideration of
-  exploit chains under Automatability is the nearest idea.
-- EPSS and KEV describe one CVE at a time, with no co-location input.
+- CVSS 3.1: it has no proximate or chaining metric. Its User Guide treats the scoring of a chain
+  as an exercise for the analyst, outside the formula. The model automates a narrow part of it,
+  because FedRAMP's factor list asks for the interaction.
+- SSVC: it has no decision point for co-located or interacting vulnerabilities. The consideration
+  of exploit chains under Automatability is the nearest idea.
+- EPSS and KEV: each describes one CVE at a time, with no co-location input.
 
 The public frameworks do not score co-location, which is why every constant of this factor is
 asserted.
 
-## Limits
+## Limitations
 
 1. A proximate offset is computed from facts about the asset and is added to every open finding on
    it. The total effect of one condition is its offset times the number of open findings on the
    asset, and each member of a chained pair receives the offset that the pair creates. No limit
    per asset applies.
-2. Same asset only. Adjacency between assets (the same subnet, the same trust zone) is not modeled.
-3. One weakness class per CVE. A CVE with several weaknesses contributes one, and the
-   qualification of a pair rests on that one value.
+2. Only findings on the same asset are read. Adjacency between assets (the same subnet, the same
+   trust zone) is not modeled.
+3. The model reads one weakness class per CVE. A CVE with several weaknesses contributes one, and
+   the qualification of a pair rests on that one value.
 4. The cluster condition needs both a product name and a version. It cannot hold for a source that
    reports neither.
 5. The qualification of a pair reads severity and attack vector only. It does not read PR, UI, AC,

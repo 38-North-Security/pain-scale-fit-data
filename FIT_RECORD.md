@@ -1,48 +1,56 @@
-# PAIN Scale fit record
+# PAIN Scale Fit Record
 
 This record states how the three thresholds of the PAIN Scale were fitted, how the fit was tested with
 adversarial findings and fitted again, and what the fit does and does not show. Section 7 of the white paper
-The PAIN Scale summarizes it, and Section 8 of the paper states the limits. The data and the fit code in
-this repository recompute every fit figure here. The README says how, and it maps the names used in the
-data files and the program output to the terms used here.
+The PAIN Scale summarizes this record, and Section 8 of the paper states the limitations. The data and the
+fitting code in this repository recompute every fit figure in this record. The README describes how to run
+the fit, and it maps the names used in the data files and the program output to the terms used in this
+record.
 
 ## Terms
 
-- Adjusted score: the value that the rating calculation produces before normalization. Normalized score: the
-  adjusted score divided by the normalizing maximum, limited to the interval 0 to 1.
-- Severity level: Minimal, Narrow, Disruptive or Debilitating. Threshold: one of the three boundaries between
-  severity levels on the normalized score.
-- Panel: four prompted AI-model personas that label findings without access to the score, one set at a time.
-- Panel label: the strict majority of the four labels. A 2-2 split takes the ruling of the scoring owner.
-- Underestimate: the fit predicts a lower severity level than the panel label. Overestimate: a higher one.
-- Ordinal loss: the sum over all findings of the number of severity levels between the predicted level and
-  the panel label.
-- Leave-one-out: fit again with each finding omitted in turn, and report the share of omitted findings that
-  classify exactly.
-- Fit rule: a labeled set that no thresholds can fit requires a change to the model, never a changed label or
-  a wider tolerance.
-- Classes: Section 1.1 of the white paper. This record calls its first class "fitted".
+Table 1 defines the terms of this record.
 
-## The panel
+Table 1. Terms used in this record.
+
+| Term | Definition |
+|---|---|
+| Adjusted score | The value that the rating calculation produces before normalization. |
+| Normalized score | The adjusted score divided by the normalizing maximum, limited to the interval 0 to 1. |
+| Severity level | Minimal, Narrow, Disruptive or Debilitating. |
+| Threshold | One of the three boundaries between severity levels on the normalized score. |
+| Panel | Four prompted AI-model personas that label findings without access to the score, one set at a time. |
+| Panel label | The strict majority of the four labels. A 2-2 split takes the ruling of the scoring owner. |
+| Underestimate | A predicted severity level that is lower than the panel label. |
+| Overestimate | A predicted severity level that is higher than the panel label. |
+| Ordinal loss | The sum over all findings of the number of severity levels between the predicted level and the panel label. |
+| Leave-one-out accuracy | The share of findings that classify exactly when each finding in turn is omitted and the thresholds are fitted to the remaining findings. |
+| Fit rule | A labeled set that no thresholds can fit requires a change to the model, never a changed label or a wider tolerance. |
+| Class | One of the classes that Section 1.1 of the white paper defines. This record calls the first class "fitted". |
+
+## Panel
 
 The four personas are a strict third-party assessor persona, a mission-owner persona, an offensive red-team
-persona and a FedRAMP PMO and FIPS 199 persona. Each was prompted separately, read the scenario narrative
-only, and saw neither the score nor the labels of another persona. The accountable scoring owner,
+persona and a FedRAMP PMO and FIPS 199 persona. Each persona was prompted separately, read the scenario
+narrative only, and saw neither the score nor the labels of another persona. The accountable scoring owner,
 Austen Summers, who works for the vendor of the product whose thresholds were fitted, ruled every 2-2 split
-recorded here. Across the 135 distinct labeled findings, 112 were unanimous, 15 split three to one and 8
-split 2-2. No other division occurred.
+recorded here. Across the 135 distinct labeled findings, 112 were unanimous, 15 were 3-1 splits and 8 were
+2-2 splits. No other division occurred.
 
-## The initial fit
+## Initial Fit
 
-The 90 findings of the main labeled set ran through the scoring code of the product, which gave each finding
-its adjusted score. The panel labeled the overall impact severity of each finding. Fleiss kappa was 0.897.
-The normalizing maximum was then 16.0: CVSS 10, classification +2.5, exposure tier +0.75, exploitability and
-threat +1.75 and proximate +1.0. G90 reaches 16.0 exactly.
+The scoring code of the product computed the adjusted score of each of the 90 findings of the main labeled
+set. The panel labeled the overall impact severity of each finding. Fleiss kappa was 0.897. The normalizing
+maximum at the initial fit was 16.0, the sum of five parts: 10 for the CVSS base score, +2.5 for
+classification, +0.75 for the exposure tier, +1.75 for exploitability and threat, and +1.0 for proximate
+vulnerabilities. G90 reaches 16.0 exactly.
 
-A parameter sweep selected the offset-scaling rule. Each of seven candidate rules ran through the
-scoring code and was scored by the best threshold fit that it could achieve:
+A parameter sweep selected the offset-scaling rule. Each of seven candidate rules ran through the scoring
+code and was scored by the best threshold fit that it could achieve (Table 2).
 
-| Scaling rule | Ordinal loss | Exact matches | Leave-one-out | Underestimates |
+Table 2. Results of the parameter sweep over the seven candidate scaling rules, 90 findings.
+
+| Scaling rule | Ordinal loss | Exact matches | Leave-one-out accuracy | Underestimates |
 |---|---|---|---|---|
 | No scaling | 11 | 79/90 | 84.4% | 1 (G48, deserialization and tamper, predicted Narrow) |
 | Linear, both signs | 11 | 79/90 | 78.9% | 0 |
@@ -51,18 +59,23 @@ scoring code and was scored by the best threshold fit that it could achieve:
 | Positive offsets only, any of the three curves | 10 | 80/90 | 88.9% | 0 |
 
 The three positive-only rules tie exactly, and the linear curve was selected as the simplest. Scaling both
-signs fails: it also reduces the negative offset of a low-value asset and so raises trivial findings.
+signs was rejected, because it also reduces the negative offset of a low-value asset and so raises trivial
+findings.
 
-The thresholds were fitted by minimizing ordinal loss. Among equal results the fit takes the widest
-margins. The result was 80 of 90 exact (88.9%), the most that any monotone thresholds reach on these labels,
-leave-one-out 88.9%, and every residual error a one-level overestimate. The thresholds of the initial fit,
-and its four 2-2 splits:
+The thresholds were fitted by minimizing ordinal loss. Among equal results, the fit takes the widest
+margins. The initial fit classified 80 of 90 findings exactly (88.9%), which is the most that any monotone
+thresholds reach on these labels. Leave-one-out accuracy was 88.9%, and every residual error was a one-level
+overestimate. Table 3 gives the thresholds of the initial fit, and Table 4 gives its four 2-2 splits.
+
+Table 3. Thresholds of the initial fit.
 
 | Threshold | Normalized score | Adjusted-score units |
 |---|---|---|
 | Narrow | 0.1438 | 2.30 |
 | Disruptive | 0.4047 | 6.47 |
 | Debilitating | 0.6678 | 10.69 |
+
+Table 4. The 2-2 splits of the initial fit, and the ruling on each.
 
 | ID | Finding | Split | Ruling | Reason |
 |---|---|---|---|---|
@@ -77,24 +90,25 @@ findings by finding type, which no monotone function of the base score and the a
 capture. G57 (Narrow predicted Disruptive) and G75 (Disruptive predicted Debilitating) are borderline cases
 and are overestimates. No label was changed.
 
-## The exposure set
+## Exposure Set
 
-The exposure set holds twelve internet-exposed findings with no CVSS score (G91 to G102). Kappa was 0.944,
-with three findings at each severity level and no 2-2 split. Without a substitute base score these findings
-scored near zero, and the best thresholds fit 3 of 12. Under the fit rule the model gained the exposure
-substitute base score: 9.0 for a reported severity of critical or high, 5.0 for medium, 2.0 for low, and 0
-for informational or unknown. A CVSS base score mapped from the reported severity was rejected. At the
-thresholds of the initial fit all 12 classified exactly, the negative controls G99, G100 and G101 were
-Minimal, and no adjusted score in the main labeled set changed.
+The exposure set holds twelve internet-exposed findings with no CVSS score (G91 to G102). Fleiss kappa was
+0.944, with three findings at each severity level and no 2-2 split. Without a substitute base score these
+findings scored near zero, and the best thresholds fit 3 of 12. Under the fit rule the model gained the
+exposure substitute base score: 9.0 for a reported severity of critical or high, 5.0 for medium, 2.0 for
+low, and 0 for informational or unknown. A CVSS base score mapped from the reported severity was rejected.
+At the thresholds of the initial fit all 12 classified exactly, the negative controls G99, G100 and G101
+were Minimal, and no adjusted score in the main labeled set changed.
 
-## The non-host set
+## Non-Host Set
 
 The non-host set holds twenty-two findings on container images, buckets, functions, security groups,
-databases, network devices and web applications (G103 to G124). Kappa was 0.837. It has one 2-2 split: G111,
-a server-side request forgery in a function dependency behind a public function URL, ruled Narrow, because
-a function has no instance-metadata service to take credentials from and the workload is non-federal. At
-the thresholds of the initial fit the set had 14 exact matches, six overestimates (G108, G111, G112, G116,
-G119, G120), and two underestimates against unanimous labels that no thresholds could correct:
+databases, network devices and web applications (G103 to G124). Fleiss kappa was 0.837. The set has one 2-2
+split, G111, a server-side request forgery in a function dependency behind a public function URL. The
+scoring owner ruled it Narrow, because a function has no instance-metadata service to take credentials from
+and the workload is non-federal. At the thresholds of the initial fit the set had 14 exact matches, six
+overestimates (G108, G111, G112, G116, G119, G120), and two underestimates against unanimous labels that no
+thresholds could correct:
 
 - G110, a wildcard execution role, medium severity, on an ancillary internal-routable asset, had an adjusted
   score of -2.75 against a unanimous Narrow.
@@ -110,18 +124,21 @@ finding was kept out of the set: a misconfiguration with no CVSS score and no po
 A medium one on an internal-routable store with offset +2.0 computes 6.0 + 2.0 x 0.6 - 0.75 = 6.45, 0.02
 below the Disruptive threshold, so no thresholds can separate its plausible labels.
 
-## The adversarial set and the probe set
+## Adversarial Set and Probe Set
 
 The four findings of the adversarial set (G125 to G128) probe regions that the main labeled set
-under-samples, and they join the fit. The seven findings of the probe set (G129 to G135) test specific
-design decisions and never join the fit. Kappa was 0.729 on the probe set and 0.293 on the adversarial set,
-which has four findings and two 2-2 splits.
+under-samples, and they are included in the fit. The seven findings of the probe set (G129 to G135) test
+specific design decisions and are never included in a fit. Fleiss kappa was 0.729 on the probe set and 0.293
+on the adversarial set, which has four findings and two 2-2 splits. Table 5 gives the ruling on each 2-2
+split of the two sets.
+
+Table 5. The 2-2 splits of the adversarial set and the probe set, and the ruling on each.
 
 | ID | Finding | Ruling | Reason |
 |---|---|---|---|
 | G125 | Export flaw returns the full report archives of other tenants | Debilitating | A full cross-tenant read of the most sensitive data is not placed a level below G126 because it needs an account |
-| G126 | Admin-console query returns the rows of other tenants; any person can register and assign the role to themselves | Debilitating | Self-registration removes the cost of the high privilege, so this is an unauthenticated cross-tenant read in practice |
-| G131 | Passwordless trust authentication on the federal store, no listening port reported | Disruptive | Severity follows demonstrated reachability; G130 stays above G131 |
+| G126 | Admin-console query returns the rows of other tenants, and any person can register and assign the role to themselves | Debilitating | Self-registration removes the cost of the high privilege, so this is an unauthenticated cross-tenant read in practice |
+| G131 | Passwordless trust authentication on the federal store, no listening port reported | Disruptive | Severity follows demonstrated reachability, and G130 stays above G131 |
 
 G127 (Disruptive) and G128 (Narrow) matched their scores. G125 (normalized score 0.519) and G126 (0.368)
 had the panel label Debilitating against the Debilitating threshold of 0.6678. G126 was below G127 (0.472)
@@ -133,27 +150,37 @@ with no base score) and G130 (a declared misconfiguration that reports a port) c
 computed before two changes to how the scoring code reads its inputs, both near zero. Both were labeled
 Debilitating.
 
-## The constrained fit without a cross-tenant term
+## Constrained Fit Without a Cross-Tenant Term
 
 A constrained search over the merged 94 findings looked for thresholds that meet acceptance bars fixed in
 advance: no underestimate, at most 12 misclassified findings, ordinal loss at most 14, and leave-one-out
-accuracy not below training accuracy. No such thresholds exist. The best constrained result, 0.1438, 0.3673
-and 0.3673, makes the Disruptive and Debilitating thresholds equal to classify G126: 36 misclassified
-against 12, ordinal loss 39 against 14, leave-one-out 59.6% against a training figure of 61.7%. The program
-prints this verdict as FIT BREAKS, and the thresholds were not changed. The cause is in CVSS: the vector
-cannot distinguish a confidentiality breach within one tenant from a cross-tenant one.
+accuracy not below training accuracy. No such thresholds exist. The best constrained result is the
+thresholds 0.1438, 0.3673 and 0.3673, which make the Disruptive and Debilitating thresholds equal in order
+to classify G126. Table 6 compares this result with the acceptance bars. The program prints this verdict as
+FIT BREAKS, and the thresholds were not changed. The cause is a property of CVSS: the vector cannot
+distinguish a confidentiality breach within one tenant from a cross-tenant one.
 
-## The cross-tenant data-access term and the final thresholds
+Table 6. The best constrained result without a cross-tenant term, against the acceptance bars.
+
+| Measure | Thresholds 0.1438, 0.3673 and 0.3673 | Acceptance bar |
+|---|---|---|
+| Misclassified findings | 36 | 12 |
+| Ordinal loss | 39 | 14 |
+| Leave-one-out accuracy | 59.6% | Training accuracy, 61.7% |
+
+## Cross-Tenant Data-Access Term and Final Thresholds
 
 Under the fit rule the model gained a flat term that does not depend on the base score. It applies when
 the scan source declares a demonstrated cross-tenant data read and the winning classification carries a
 High confidentiality requirement. A design that inferred the term from the CVSS confidentiality metric and
 an asset attribute was rejected, because that metric does not carry the cross-tenant distinction. The size
 T was selected by a parameter sweep with the normalizing maximum set to 16.0 + T, graded against the same
-bars. The rule "take the smallest passing T" was fixed before the sweep ran. Only G125 (adjusted score 8.30
-before the term) and G126 (5.88) carry the term.
+bars (Table 7). The rule to take the smallest passing T was fixed before the sweep ran. Only G125 (adjusted
+score 8.30 before the term) and G126 (5.88) carry the term.
 
-| T | Normalizing maximum | Underestimates | Misclassified | Ordinal loss | Leave-one-out | Result |
+Table 7. Parameter sweep over the size T of the cross-tenant data-access term.
+
+| T | Normalizing maximum | Underestimates | Misclassified | Ordinal loss | Leave-one-out accuracy | Result |
 |---|---|---|---|---|---|---|
 | 1.00 to 3.75 | 17.00 to 19.75 | 0 | 33 decreasing to 13 | 34 decreasing to 13 | not reached | fails |
 | 4.00 to 4.75 | 20.00 to 20.75 | 0 | 10 | 10 | 88.3%, below training 89.4% | fails |
@@ -161,7 +188,9 @@ before the term) and G126 (5.88) carry the term.
 | 5.25 to 8.00 | 21.25 to 24.00 | 0 | 10 | 10 | 89.4% | passes |
 
 The passing range is 5.00 to 8.00. Below it, one omitted adversarial finding is misclassified in
-leave-one-out until T reaches 5.0. The final values, over the merged 94 findings:
+leave-one-out until T reaches 5.0. Table 8 gives the final values, over the merged 94 findings.
+
+Table 8. Final values of the fit over the merged 94 findings.
 
 | Quantity | Value |
 |---|---|
@@ -171,11 +200,12 @@ leave-one-out until T reaches 5.0. The final values, over the merged 94 findings
 | Disruptive threshold | 0.3083 normalized (6.47 adjusted-score units) |
 | Debilitating threshold | 0.4924 normalized (10.34 adjusted-score units) |
 
-The fit: 84 of 94 exact (89.4%), the most that any monotone thresholds reach on these labels; ordinal loss
-10; no underestimate; leave-one-out 89.4%, equal to training; Fleiss kappa 0.874. The program prints the
-verdict FIT HOLDS. The interval of each threshold has width 0.0000 on this set. The ten residual errors are
-the same ten overestimates as in the initial fit. In adjusted-score units only the Debilitating threshold
-moved (10.69 to 10.34). G125 now has the normalized score 0.6333 (adjusted score 13.30), G126 0.5181
+The final fit classifies 84 of 94 findings exactly (89.4%), which is the most that any monotone thresholds
+reach on these labels. Ordinal loss is 10, no finding is underestimated, leave-one-out accuracy is 89.4%,
+equal to training accuracy, and Fleiss kappa is 0.874. The program prints the verdict FIT HOLDS. The
+interval of each threshold has width 0.0000 on this set. The ten residual errors are the same ten
+overestimates as in the initial fit. In adjusted-score units only the Debilitating threshold moved (10.69 to
+10.34). At the final thresholds, G125 has the normalized score 0.6333 (adjusted score 13.30), G126 0.5181
 (10.88), G127 0.3595 (7.55) and G128 0.1876 (3.94), and each classifies at its panel label.
 
 All 124 earlier findings (main labeled set 90, exposure 12, non-host 22) kept the same adjusted scores. G125
@@ -185,46 +215,49 @@ Debilitating threshold was lowered. A larger T in the passing range would avoid 
 rule was kept. The tests assert the result for G96, so it cannot become an underestimate without a failed
 test.
 
-## What the fit shows and what it does not
+## Scope of the Fit
 
-Fitted: the three thresholds, the exposure substitute base score and the misconfiguration substitute base
-score. A panel label set only the medium value of the misconfiguration substitute, 6.0, and its other three
-values are those of the exposure substitute. The parameter sweep of the initial fit selected the scaling
-rule. The public-data-exposure term is asserted: a labeled set required the term to exist but did not
-determine its size. The cross-tenant data-access term is author-adjudicated (see Limits). Asserted: every
-offset size, the rating table, the agency-count ceiling, the KEV minimum rating and its relaxation, the
-maximum countermeasure credit (0.90) and the unapproved-credit limit (0.50). Justified: the LEV cutoff and
-the prevalence bucket boundaries. The fit sets where the four severity levels fall on the adjusted score
+Three quantities are fitted: the three thresholds, the exposure substitute base score and the
+misconfiguration substitute base score. A panel label set only the medium value of the misconfiguration
+substitute, 6.0, and its other three values are those of the exposure substitute. The parameter sweep of the
+initial fit selected the scaling rule. The public-data-exposure term is asserted, because a labeled set
+required the term to exist but did not determine its size. The cross-tenant data-access term is
+author-adjudicated (Limitations, item 3). Six constants or groups of constants are asserted: every offset
+size, the rating table, the agency-count ceiling, the KEV minimum rating and its relaxation, the maximum
+countermeasure credit (0.90) and the unapproved-credit limit (0.50). The LEV cutoff and the prevalence
+bucket boundaries are justified. The fit sets where the four severity levels fall on the adjusted score
 given the offset tables. It establishes nothing about the tables or about any step after the severity
-level. The calculation never produces N0: the lowest rating is N1, so a fully mitigated finding rates one
-level high.
+level. The calculation never produces N0. The lowest rating is N1, so a fully mitigated finding is rated
+one level high.
 
-The offset sizes are asserted by decision. The rationale for each value in each factor dossier is their
-whole record. Fitting about twenty free sizes needs a labeled set several times the size of the main
-labeled set that varies one classification, exposure tier or offset condition at a time. A small panel then
-invites overfitting, and no independent human has checked the panel labels. Three events reopen the
-decision: independent human validation finds disagreement concentrated in one classification, tier or
-condition; a panel round isolates one offset and separates it beyond what its size explains; or ratings in use
-show systematic mis-ranking traced to one classification or tier.
+The offset sizes are asserted by decision. The rationale for each value, stated in the factor dossiers, is
+the whole record of the sizes. Fitting about twenty free sizes needs a labeled set several times the size of
+the main labeled set that varies one classification, exposure tier or offset condition at a time. A fit of
+that many sizes to the labels of a small panel risks overfitting, and no independent human has checked the
+panel labels. The decision is reopened when any of the following occurs:
 
-## Limits
+1. Independent human validation finds disagreement concentrated in one classification, tier or condition.
+2. A panel round isolates one offset and separates it beyond what its size explains.
+3. Ratings in use show systematic mis-ranking traced to one classification or tier.
 
-1. The labels are not human judgments, and the scoring owner ruled the splits. Kappa measures the
+## Limitations
+
+1. The labels are not human judgments, and the scoring owner ruled the splits. Fleiss kappa measures the
    consistency of four prompted perspectives of one model family, not human agreement. No independent human
    panel has validated the labels. The fit is internally consistent, not externally validated.
-2. Recorded about the panel: the persona names; separate prompts with the narrative only, without the score
-   and without the labels of the other personas; a sheet order set by a stable hash of the scenario
-   identifier, so position carries no information about the score; every label, ruling and reason. Not
-   recorded: the prompt text of each persona beyond its name, the model and its version, the sampling
-   settings and whether each item had a fresh context, and whether the owner could see the score while
-   ruling. The labels and the fit recompute from this repository, but no independent party can generate the
-   labels again.
-3. The cross-tenant data-access term rests on two labels: G125 and G126, both 2-2 splits that the owner
+2. The record of the labeling is incomplete. Four facts about the panel were recorded: the persona names,
+   the use of separate prompts with the narrative only (without the score and without the labels of the
+   other personas), a sheet order set by a stable hash of the scenario identifier, so that position carries
+   no information about the score, and every label, ruling and reason. Five facts were not recorded: the
+   prompt text of each persona beyond its name, the model and its version, the sampling settings, whether
+   each item had a fresh context, and whether the owner could see the score while ruling. The labels and
+   the fit recompute from this repository, but no independent party can generate the labels again.
+3. The cross-tenant data-access term rests on two labels, G125 and G126, both 2-2 splits that the owner
    ruled. On both, the personas divided into two correlated groups, so the independent label sources number
    closer to two than four. Its class is author-adjudicated.
-4. T = 5.0 and T = 4.0 tie on misclassified findings and ordinal loss. They differ only in leave-one-out,
-   84 of 94 against 83 of 94: one finding, in a statistic that checks stability within the set, not
-   generalization.
+4. T = 5.0 and T = 4.0 tie on misclassified findings and ordinal loss. They differ only in leave-one-out
+   accuracy, 84 of 94 against 83 of 94. The difference is one finding, in a statistic that checks stability
+   within the set, not generalization.
 5. Three cross-tenant findings were not declared. G46 and G82, in the main labeled set, and G115, in the
    non-host set, are cross-tenant reads that were not given the declared cross-tenant class when the term
    was added. The panel label of each is Disruptive: G82 by a 2-2 split that the owner ruled, and G46 and
@@ -238,7 +271,7 @@ show systematic mis-ranking traced to one classification or tier.
 8. Every residual error is an overestimate. The no-underestimate condition places each threshold at the
    most severe panel label at that score. A fit centered on the labels would have errors in both
    directions.
-9. The labeled findings use test inputs set by the fit code. The fit therefore does not show that the
+9. The labeled findings use test inputs set by the fitting code. The fit therefore does not show that the
    inputs that the product derives from real scan data match the inputs that the model specifies.
 10. Countermeasure credit is not tested by the fit. The applied credit is min(credit, max(0.50, validated
     credit)), and the credit is capped at 0.90. Credit from countermeasures that no person has approved can

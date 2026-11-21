@@ -1,6 +1,6 @@
-# Known threats
+# Known Threats
 
-This is the factor dossier for known threats, one of the eight factors that FedRAMP 20x rule
+This dossier documents the treatment of known threats, one of the eight factors that FedRAMP 20x rule
 VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10). Section 6.8 of the white paper
 The PAIN Scale summarizes it. Every constant here is asserted (Section 1.1 of the white paper):
 its sign and order are reasoned and published, and its size is not derived. The fit record
@@ -21,7 +21,9 @@ The exploitability factor holds the forecasts (EPSS, LEV and the CVSS vector), a
 known-threats factor holds the confirmations (KEV and its ransomware campaign flag). Each
 indicator is assigned to one of the two factors.
 
-## Data source
+## Data Source
+
+The factor reads three inputs:
 
 - The CISA KEV catalog, from CISA's public feed.
 - The ransomware campaign flag, read from CISA's knownRansomwareCampaignUse field. CISA's values are
@@ -30,10 +32,14 @@ indicator is assigned to one of the two factors.
 
 ## Formula
 
-The KEV minimum rating. A finding in the KEV catalog rates N4 or higher. The minimum adds nothing
-to the adjusted score. It is a lower bound on the rating. It is applied after the agency-count
-ceiling and takes precedence over it. The validated credit is the countermeasure credit computed
-over the human-approved countermeasures only (Section 3.1, Step 7 of the white paper).
+The factor has three parts: the KEV minimum rating, the ransomware campaign offset and the
+treatment of the deadline.
+
+A finding in the KEV catalog rates N4 or higher. This KEV minimum rating adds nothing to the
+adjusted score. It is a lower bound on the rating. It is applied after the agency-count ceiling
+and takes precedence over it. The minimum depends on the validated credit, which is the
+countermeasure credit computed over the human-approved countermeasures only (Section 3.1, Step 7
+of the white paper):
 
 - Validated credit below 0.50: the minimum is N4.
 - Validated credit of at least 0.50: the minimum is the rating that the credit supports, and never
@@ -42,36 +48,39 @@ over the human-approved countermeasures only (Section 3.1, Step 7 of the white p
 N4 is the default value. A deployment of the product can set another value or disable the
 minimum, and the white paper specifies the default.
 
-The ransomware campaign offset. A positive CISA flag adds +0.25 to the adjusted score at step 4 of
-the rating calculation. The flag exists only on KEV entries, so every finding that receives the
+A positive CISA flag adds the ransomware campaign offset of +0.25 to the adjusted score at step 4
+of the rating calculation. The flag exists only on KEV entries, so every finding that receives the
 +0.25 also has the minimum rating. The offset places a finding associated with ransomware above
 other KEV findings.
 
-The deadline. For a finding in the KEV catalog, the deadline calculation recomputes the rating
-from the same adjusted score with the credit set to zero, so countermeasure credit does not
-lengthen its deadline. The deadline is the earlier of the matrix date and the CISA due date. When
-a KEV entry has no published due date, the matrix date is used. For a finding that is not in the
-KEV catalog, the matrix reads the rating computed with the applied credit.
+For a finding in the KEV catalog, the deadline calculation recomputes the rating from the same
+adjusted score with the credit set to zero, so countermeasure credit does not lengthen its
+deadline. The deadline is the earlier of the matrix date and the CISA due date. When a KEV entry
+has no published due date, the matrix date is used. For a finding that is not in the KEV catalog,
+the matrix reads the rating computed with the applied credit.
 
-## Class of every constant
+## Class of Each Constant
 
-- The minimum of N4: asserted. On FedRAMP's scale, N4 is a debilitating effect on one agency or a
-  disruptive effect on more than one. The minimum is a lower bound and not an offset, because an
-  offset can be cancelled by negative offsets, and an actively exploited finding is not to be
-  rated low. It is N4 and not N5 because KEV listing alone does not establish a debilitating effect
-  on more than one agency. G49 in the main labeled set, an unauthenticated KEV remote code
-  execution on an ancillary segmented asset, was a 2-2 split that the scoring owner ruled
-  Disruptive. That ruling is consistent with a lower bound for KEV findings.
-- The validated credit of 0.50 that relaxes the minimum, and the relaxed minimum of N2: asserted.
-  Relaxing the minimum on an actively exploited finding needs strong evidence, so only validated
-  credit counts toward the 0.50. The relaxed minimum of N2 means that an actively exploited finding
-  is never rated Minimal.
-- The ransomware campaign offset of +0.25: asserted. It is the smallest exploitability or threat
-  offset because the CISA flag overlaps with KEV and EPSS evidence.
-- The labeled sets contain no countermeasures, so no fit tests the 0.50. The fit record states the
-  decision not to fit the offset sizes and the three events that reopen it.
+The minimum of N4 is asserted. On FedRAMP's scale, N4 is a debilitating effect on one agency or a
+disruptive effect on more than one. The minimum is a lower bound and not an offset, because an
+offset can be cancelled by negative offsets, and an actively exploited finding is not to be rated
+low. It is N4 and not N5 because KEV listing alone does not establish a debilitating effect on
+more than one agency. G49 in the main labeled set, an unauthenticated KEV remote code execution on
+an ancillary segmented asset, was a 2-2 split that the scoring owner ruled Disruptive. That ruling
+is consistent with a lower bound for KEV findings.
 
-## Overlap with every other input
+The validated credit of 0.50 that relaxes the minimum, and the relaxed minimum of N2, are
+asserted. Relaxing the minimum on an actively exploited finding needs strong evidence, so only
+validated credit counts toward the 0.50. The relaxed minimum of N2 means that an actively
+exploited finding is never rated Minimal.
+
+The ransomware campaign offset of +0.25 is asserted. It is the smallest exploitability or threat
+offset because the CISA flag overlaps with KEV and EPSS evidence.
+
+The labeled sets contain no countermeasures, so no fit tests the 0.50. The fit record states the
+decision not to fit the offset sizes and the three events that reopen it.
+
+## Overlap With Other Inputs
 
 - Exploitability: a KEV finding often also reaches the EPSS percentile cutoff, so it can receive the
   EPSS offset and the minimum rating. These are two kinds of evidence, a forecast and a
@@ -87,22 +96,22 @@ KEV catalog, the matrix reads the rating computed with the applied credit.
   flag for the scored finding. No proximate offset reads the flag on other findings.
 - Detectability: KEV carries the part of detectability that is awareness of active, publicly
   cataloged exploitation.
-- Prevalence does not change the score.
+- Prevalence: it does not change the score.
 
-## Position against the public frameworks
+## Comparison With Public Frameworks
 
-- BOD 26-04 binds federal agencies to the KEV due dates regardless of CVSS score, and FedRAMP's
+- BOD 26-04: it binds federal agencies to the KEV due dates regardless of CVSS score, and FedRAMP's
   VDR-TFR-KEV states that providers should meet the same dates. The model is consistent with this:
   the minimum does not depend on the score, and the CISA due date can shorten the deadline.
 - SSVC: "Exploitation: active" is the same kind of evidence as KEV membership, and it moves SSVC
   toward its highest-priority outcomes. The N4 minimum has the same function on a rating scale.
-- EPSS is a forecast of exploitation. FIRST describes it as a complement to lists of confirmed
+- EPSS: it is a forecast of exploitation. FIRST describes it as a complement to lists of confirmed
   exploitation such as KEV. The model keeps EPSS under exploitability and KEV here.
-- CVSS carries threat evidence only in its optional Temporal (3.1) and Threat (4.0) metric groups,
-  which most scanner feeds do not populate. The model carries threat evidence in a minimum rating
-  and one offset.
+- CVSS: it carries threat evidence only in its optional Temporal (3.1) and Threat (4.0) metric
+  groups, which most scanner feeds do not populate. The model carries threat evidence in a minimum
+  rating and one offset.
 
-## Limits
+## Limitations
 
 1. Known-threat evidence is the CISA KEV catalog and its ransomware campaign flag only. The model
    reads no actor attribution, no sector targeting and no commercial threat intelligence.

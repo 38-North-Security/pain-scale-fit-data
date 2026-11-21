@@ -1,43 +1,52 @@
-# PAIN Scale fit data
+# PAIN Scale Fit Data
 
 This repository holds the labeled sets, the tie rulings, the fit record, the factor dossiers and
-the code that fits the three PAIN Scale thresholds to the panel labels. Use it to check the
-published threshold figures, or to fit your own thresholds to the same labels.
+the code that fits the three PAIN Scale thresholds to the panel labels. It supports two uses: a
+check of the published threshold figures, and a fit of new thresholds to the same labels.
 
-The white paper The PAIN Scale specifies the model. This repository uses the terms of that paper.
-VER means the product that implements the model. The FedRAMP rule family VER (for example
-VER-EVA-EFA) has the same letters.
+The white paper The PAIN Scale specifies the model, and this repository uses the terms of that
+paper. VER is the product that implements the model. The identifiers of the FedRAMP rule family
+VER (for example VER-EVA-EFA) begin with the same letters and do not refer to the product.
 
-## What the fit does
+## Fitting Procedure
 
 The model maps each finding to one of four severity levels: Minimal, Narrow, Disruptive and
 Debilitating. The rating calculation computes an adjusted score for each finding. The adjusted
 score is divided by 21.0 and limited to the interval 0 to 1, which gives the normalized score.
 Three thresholds on the normalized score separate the four severity levels.
 
-A panel labeled each finding with one severity level, without access to its score. The fit
-searches every monotone set of three thresholds. It keeps the set with the smallest ordinal loss,
-which is the sum over all findings of the number of severity levels between the predicted level
-and the panel label. Among sets with equal loss it keeps the set with the widest margins. The
-constrained fit accepts only thresholds that predict no severity level below the panel label.
+A panel labeled each finding with one severity level, without access to its score. The fitting
+code searches every monotone set of three thresholds. It keeps the set with the smallest ordinal
+loss, which is the sum over all findings of the number of severity levels between the predicted
+level and the panel label. Among sets with equal loss, it keeps the set with the widest margins.
+The constrained fit accepts only thresholds that predict no severity level below the panel label.
 
-## Run the fit
+## Running the Fit
 
-You need Go 1.22 or later. The fit code uses the Go standard library only.
-Run these commands from the repository root:
+The fitting code requires Go 1.22 or later and uses the Go standard library only. The first of
+these commands, run from the repository root, fits the main labeled set. The second runs the
+tests.
 
 ```sh
 go run . fit -set golden -constrained
 go test ./...
 ```
 
-`-out` names the directory that holds the sets. It defaults to `data`.
-`-set` takes `golden` (the default), `exposure`, `non_host` or `probe`.
-`-constrained` adds the fit that permits no underestimate, and its verdict.
+Table 1 lists the options of the fit command.
 
-## The figures
+Table 1. Options of the fit command.
 
-The tests fit the published files and assert these figures:
+| Option | Meaning |
+|---|---|
+| `-out` | The directory that holds the sets. The default is `data`. |
+| `-set` | The set to fit: `golden` (the default), `exposure`, `non_host` or `probe`. |
+| `-constrained` | Adds the fit that permits no underestimate, and its verdict. |
+
+## Published Figures
+
+The tests fit the published files and assert the figures in Table 2.
+
+Table 2. Figures that the tests assert.
 
 | Figure | Value |
 |---|---|
@@ -51,13 +60,15 @@ The tests fit the published files and assert these figures:
 | First 90 findings: exact matches | 80 of 90 (88.9%) |
 
 The first 90 findings are the main labeled set without G125, G126, G127 and G128. Under the race
-detector (`go test -race`) the tests skip the leave-one-out row and log that they skipped it.
+detector (`go test -race`), the tests skip the leave-one-out row and log the skip.
 
-## Names in the files and in the program output
+## Names in the Files and in the Program Output
 
 The file names, the field names and the program output were written before the paper took its
-final terms. They are kept, so that the data files stay byte for byte the files that the fit
-read. This table maps each name to the term of the paper.
+final terms. They are unchanged, so that each data file is byte for byte the file that the fit
+read. Table 3 maps each name to the term of the paper.
+
+Table 3. Names in the files and in the program output, and the corresponding terms of the paper.
 
 | Name in the files or the output | Term in the paper |
 |---|---|
@@ -75,15 +86,20 @@ read. This table maps each name to the term of the paper.
 | denominator, maximum impact scalar | Normalizing maximum |
 | FIT HOLDS, FIT BREAKS | The constrained fit met, or did not meet, the acceptance bars |
 
-## What you can and cannot re-run
+## Results That Can and Cannot Be Recomputed
 
-The threshold fit, the agreement figures and the leave-one-out figures re-run from this tree. Three
-results do not: the parameter sweep over the offset-scaling rules, the parameter sweep over the
-size of the cross-tenant data-access term, and the fits of the two substitute base scores. They
-need the scoring code, which is not published. Each `*_vectors.json` file records the adjusted
-score that the scoring code produced.
+The threshold fit, the agreement figures and the leave-one-out figures can be recomputed from this
+repository. Three results cannot: the parameter sweep over the offset-scaling rules, the parameter
+sweep over the size of the cross-tenant data-access term, and the fits of the two substitute base
+scores. They require the scoring code, which is not published. Each `*_vectors.json` file records
+the adjusted score that the scoring code produced.
 
 ## Files
+
+Table 4 lists the contents of the repository. The sets other than the main labeled set are
+exposure, non_host, quadrant and probe.
+
+Table 4. Contents of the repository.
 
 | Path | Content |
 |---|---|
@@ -92,22 +108,21 @@ score that the scoring code produced.
 | `data/adjudication.json` and `data/non_host_adjudication.json`, `data/probe_adjudication.json`, `data/quadrant_adjudication.json` | The severity level ruled for each 2-2 split |
 | `data/golden_labeling_sheet.md` and one such file per other set | The sheets that the personas labeled, with the score withheld |
 | `data/golden_labels.template.json` and one such file per other set | Empty label templates, one per set |
-| `FIT_RECORD.md` | The fit record: procedure, results, the rulings on 2-2 splits, the refit and the limits |
+| `FIT_RECORD.md` | The fit record: procedure, results, the rulings on 2-2 splits, the refit and the limitations |
 | `dossiers/` | One dossier for each of the eight FedRAMP evaluation factors |
-| `*.go` | The fit code and its tests |
-
-The other sets are exposure, non_host, quadrant and probe.
+| `*.go` | The fitting code and its tests |
 
 The labeling sheets under `data/` are the original sheets that the panel labeled, published
 unchanged below their title line.
 
 The ruling file of the main labeled set is `adjudication.json`. The adversarial set is part of the
-main labeled set, and its own files stay as the record of its labeling round.
+main labeled set, and its own files remain as the record of its labeling round.
 
 Probe findings G129 and G130 carry adjusted scores computed before two changes to how the scoring
-code reads its inputs. The probe set never joins the fit, so no fitted figure depends on them.
+code reads its inputs. The probe set is never included in a fit, so no fitted figure depends on
+these scores.
 
-## The labeling panel
+## Labeling Panel
 
 The panel is four prompted AI-model personas: a strict third-party assessor (`3pao`), a mission
 owner (`mission`), an offensive red-team member (`redteam`) and a FedRAMP PMO reviewer (`pmo`).
@@ -119,7 +134,9 @@ independent human panel has validated the labels.
 
 ## License
 
-Copyright 2026 38North Security.
+Copyright 2026 38North Security. Table 5 states the license of each part of the repository.
+
+Table 5. Licenses.
 
 | Material | License | File |
 |---|---|---|
