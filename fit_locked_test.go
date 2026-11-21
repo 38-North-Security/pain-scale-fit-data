@@ -16,18 +16,18 @@ var quadrantIDs = map[string]bool{"G125": true, "G126": true, "G127": true, "G12
 // and the adjudications. keep selects the vectors to fit; nil keeps all.
 func loadGolden(t *testing.T, keep func(id string) bool) (vectors []fitVector, points []labeledPoint, kappa float64) {
 	t.Helper()
-	all, err := readFitVectors(filepath.Join(calibrationDataDir, "golden_vectors.json"))
+	all, err := readFitVectors(filepath.Join(fitDataDir, "golden_vectors.json"))
 	if err != nil {
 		t.Fatalf("golden vectors: %v", err)
 	}
-	ratings, err := readRatings(filepath.Join(calibrationDataDir, "golden_ratings.json"))
+	ratings, err := readRatings(filepath.Join(fitDataDir, "golden_ratings.json"))
 	if err != nil {
 		t.Fatalf("golden ratings: %v", err)
 	}
 	if len(ratings) != 4 {
 		t.Fatalf("golden ratings carry %d raters, want 4", len(ratings))
 	}
-	adj := readAdjudication(filepath.Join(calibrationDataDir, "adjudication.json"))
+	adj := readAdjudication(filepath.Join(fitDataDir, "adjudication.json"))
 	for _, v := range all {
 		if keep == nil || keep(v.ID) {
 			vectors = append(vectors, v)
@@ -43,16 +43,16 @@ func loadGolden(t *testing.T, keep func(id string) bool) (vectors []fitVector, p
 	return vectors, points, kappa
 }
 
-func f3(v float64) string  { return fmt.Sprintf("%.3f", v) }
-func f4(v float64) string  { return fmt.Sprintf("%.4f", v) }
+func p3(v float64) string  { return fmt.Sprintf("%.3f", v) }
+func p4(v float64) string  { return fmt.Sprintf("%.4f", v) }
 func pct(v float64) string { return fmt.Sprintf("%.1f%%", 100*v) }
 
 func tripleText(tr triple) string {
-	return fmt.Sprintf("{%s, %s, %s}", f4(tr.narrow), f4(tr.disruptive), f4(tr.debilitating))
+	return fmt.Sprintf("{%s, %s, %s}", p4(tr.narrow), p4(tr.disruptive), p4(tr.debilitating))
 }
 
 // TestLockedGoldenFitReproduces fits the merged 94-vector golden set from the
-// shipped files and holds every figure the calibration record states:
+// shipped files and holds every figure the fit record states:
 // the denominator 21.0, the triple {0.1095, 0.3083, 0.4924}, 84/94 exact
 // (89.4%), leave-one-out 89.4%, Fleiss kappa 0.874, and no under-call.
 func TestLockedGoldenFitReproduces(t *testing.T) {
@@ -68,7 +68,7 @@ func TestLockedGoldenFitReproduces(t *testing.T) {
 		}
 	}
 
-	if got := f3(kappa); got != "0.874" {
+	if got := p3(kappa); got != "0.874" {
 		t.Errorf("Fleiss kappa %s, want 0.874", got)
 	}
 
@@ -76,7 +76,7 @@ func TestLockedGoldenFitReproduces(t *testing.T) {
 	_, mismatch := score(points, best)
 	cBest, cOrd, cMis := fitBestConstrained(points)
 	t.Logf("golden 94: kappa %s, fitted %s, exact %d/94 (%s), ordinal %d; constrained %s, %d misclassified, ordinal %d",
-		f3(kappa), tripleText(best), 94-mismatch, pct(float64(94-mismatch)/94), minOrd, tripleText(cBest), cMis, cOrd)
+		p3(kappa), tripleText(best), 94-mismatch, pct(float64(94-mismatch)/94), minOrd, tripleText(cBest), cMis, cOrd)
 
 	want := tripleText(lockedThresholds)
 	if want != "{0.1095, 0.3083, 0.4924}" {
@@ -124,9 +124,9 @@ func TestOriginalNinetyVectorFitReproduces(t *testing.T) {
 	best, minOrd := fitBest(points)
 	_, mismatch := score(points, best)
 	t.Logf("original 90: kappa %s, exact %d/90 (%s), ordinal %d",
-		f3(kappa), 90-mismatch, pct(float64(90-mismatch)/90), minOrd)
+		p3(kappa), 90-mismatch, pct(float64(90-mismatch)/90), minOrd)
 
-	if got := f3(kappa); got != "0.897" {
+	if got := p3(kappa); got != "0.897" {
 		t.Errorf("Fleiss kappa %s, want 0.897", got)
 	}
 	if exact := 90 - mismatch; exact != 80 {

@@ -122,7 +122,7 @@ func TestKappaLabel(t *testing.T) {
 }
 
 // TestReportFit: the fit report says the triple in both units, the flat-loss
-// intervals, the LOOCV, the placeholder comparison, and — when present — the
+// intervals, the LOOCV, the locked-triple comparison, and — when present — the
 // provisional labels and the misclassified list.
 func TestReportFit(t *testing.T) {
 	points := []labeledPoint{
@@ -139,7 +139,7 @@ func TestReportFit(t *testing.T) {
 		"Fitted triple (normalized 0..1",
 		"Identifiable interval per threshold",
 		"LOOCV exact-match accuracy",
-		"Placeholder triple",
+		"Locked triple",
 		"PROVISIONAL labels",
 		"Misclassified",
 	} {
@@ -189,9 +189,9 @@ func TestCmdFitEndToEndOnASmallSet(t *testing.T) {
 	}
 }
 
-// --- The remaining decision crumbs of the fit path ---
+// --- The remaining decision branches of the fit path ---
 
-// TestReadRatingsRejectsTooFewRatersAndBadJSON: a calibration needs at least
+// TestReadRatingsRejectsTooFewRatersAndBadJSON: a fit needs at least
 // two raters; a malformed sheet is a parse error, not an empty consensus.
 func TestReadRatingsRejectsTooFewRatersAndBadJSON(t *testing.T) {
 	dir := t.TempDir()
@@ -307,9 +307,9 @@ func TestOutDirFallsBackWhenTrailingFlagHasNoValue(t *testing.T) {
 	}
 }
 
-// TestCmdFitConstrainedRunsTheU7Verdict: the -constrained switch adds the
+// TestCmdFitConstrainedRunsTheRefitVerdict: the -constrained switch adds the
 // zero-under-call verdict block to the same fit run.
-func TestCmdFitConstrainedRunsTheU7Verdict(t *testing.T) {
+func TestCmdFitConstrainedRunsTheRefitVerdict(t *testing.T) {
 	dir := t.TempDir()
 	vectors := "[{\"id\":\"A\",\"band\":\"floor\",\"title\":\"t a\",\"adjusted\":1.0,\"normalized\":0.10}," +
 		"{\"id\":\"B\",\"band\":\"mid\",\"title\":\"t b\",\"adjusted\":5.0,\"normalized\":0.50}," +
@@ -329,7 +329,7 @@ func TestCmdFitConstrainedRunsTheU7Verdict(t *testing.T) {
 			t.Errorf("cmdFit: %v", err)
 		}
 	})
-	if !strings.Contains(out, "U7 zero-under-call constrained refit") || !strings.Contains(out, "VERDICT: FIT") {
+	if !strings.Contains(out, "zero-under-call constrained refit") || !strings.Contains(out, "VERDICT: FIT") {
 		t.Fatalf("report = %q, want the constrained verdict block", out)
 	}
 }

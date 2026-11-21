@@ -1,4 +1,4 @@
-# PAIN word-threshold calibration — blind labeling sheet
+# PAIN word-threshold fit — blind labeling sheet
 
 For each finding, put one word in the last column, judged on its **overall impact severity in context**. The CVSS, the asset it is on, its exposure, and the exploitability signals all count (they are shown for that reason). What is NOT judged here: how many agencies the system serves (breadth) and any hard asset cap — those are applied separately downstream.
 

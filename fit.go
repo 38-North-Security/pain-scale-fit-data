@@ -19,7 +19,7 @@ var wordRank = map[string]int{
 var rankWord = []string{wordMinimal, wordNarrow, wordDisruptive, wordDebilitating}
 
 // fitVector is the part of one committed vector the fit reads: its ID, its
-// title, and its pipeline-computed scalar, raw and normalized. The vectors
+// title, and its computed scalar, raw and normalized. The vectors
 // files carry the scenario inputs too; the fit ignores them.
 type fitVector struct {
 	ID         string  `json:"id"`
@@ -178,7 +178,7 @@ func readRatings(path string) (map[string]map[string]string, error) {
 		return nil, fmt.Errorf("parse golden_ratings.json: %w", err)
 	}
 	if len(m) < 2 {
-		return nil, fmt.Errorf("need >=2 raters for a calibration, got %d", len(m))
+		return nil, fmt.Errorf("need >=2 raters for a fit, got %d", len(m))
 	}
 	return m, nil
 }
@@ -259,7 +259,7 @@ func resolveConsensus(votes []int, cat [4]int, majority int) (rank int, provisio
 	return votes[(len(votes)-1)/2], true // lower median
 }
 
-// fleissKappa measures inter-rater agreement across all raters/items.
+// fleissKappa measures inter-rater agreement across all raters and items.
 func fleissKappa(counts [][4]int, n int) float64 {
 	N := len(counts)
 	if N == 0 || n < 2 {
@@ -297,7 +297,7 @@ func fleissKappa(counts [][4]int, n int) float64 {
 
 // candidateCuts returns cut positions: midpoints between adjacent distinct
 // scalars, plus sentinels below all and above all. Coincident cuts (an empty
-// interior band) are searched by allowing a<=b<=c in fitBest (fixes F1).
+// interior band) are searched by allowing a<=b<=c in fitBest.
 func candidateCuts(points []labeledPoint) []float64 {
 	uniq := map[float64]bool{}
 	for _, p := range points {
@@ -338,7 +338,7 @@ func clamp01(v float64) float64 {
 // fitBest brute-forces cut triples (a<=b<=c, so an interior band may be empty),
 // minimizing ordinal loss, tie-broken by maximizing total margin so cuts sit in
 // the widest gaps. Cuts are already clamped to [0,1] so the reported triple is
-// the installed classifier (fixes F2).
+// the fitted classifier.
 func fitBest(points []labeledPoint) (triple, int) {
 	cuts := candidateCuts(points)
 	norms := make([]float64, len(points))
@@ -443,8 +443,8 @@ func reportFit(points []labeledPoint, best triple, minOrd int, kappa float64, ra
 	fmt.Printf("labeled findings: %d   raters: %d   Fleiss kappa: %.3f (%s)\n\n",
 		n, len(ratings), kappa, kappaLabel(kappa))
 
-	fmt.Println("Fitted triple (normalized 0..1 — the values for policy.go DefaultPolicy):")
-	fmt.Printf("  WordThresholds{Narrow: %.4f, Disruptive: %.4f, Debilitating: %.4f}\n", best.narrow, best.disruptive, best.debilitating)
+	fmt.Println("Fitted triple (normalized 0..1):")
+	fmt.Printf("  Thresholds{Narrow: %.4f, Disruptive: %.4f, Debilitating: %.4f}\n", best.narrow, best.disruptive, best.debilitating)
 	fmt.Printf("  in Adjusted units (x%.1f): narrow %.2f | disruptive %.2f | debilitating %.2f\n\n",
 		maxImpactScalar, best.narrow*maxImpactScalar, best.disruptive*maxImpactScalar, best.debilitating*maxImpactScalar)
 
@@ -460,10 +460,10 @@ func reportFit(points []labeledPoint, best triple, minOrd int, kappa float64, ra
 	fmt.Printf("Max achievable exact-match with any monotone triple: %d/%d — the rest are label-vs-scalar conflicts a 1-D cut cannot resolve (see below).\n", n-mismatch, n)
 	fmt.Printf("LOOCV exact-match accuracy: %.1f%%\n", 100*loocv(points))
 
-	// Compare to the shipped placeholder triple.
+	// Compare to the locked triple.
 	pt := lockedThresholds
 	po, pm := score(points, pt)
-	fmt.Printf("Placeholder triple {%.4f, %.4f, %.4f}: %d misclassified, ordinal loss %d\n\n", pt.narrow, pt.disruptive, pt.debilitating, pm, po)
+	fmt.Printf("Locked triple {%.4f, %.4f, %.4f}: %d misclassified, ordinal loss %d\n\n", pt.narrow, pt.disruptive, pt.debilitating, pm, po)
 
 	// Per-word consensus scalar ranges; overlaps = irreducible ambiguity.
 	fmt.Printf("Consensus scalar ranges (Adjusted x%.1f) per word:\n", maxImpactScalar)
@@ -487,7 +487,7 @@ func reportFit(points []labeledPoint, best triple, minOrd int, kappa float64, ra
 	}
 
 	if mismatch > 0 {
-		fmt.Println("\nMisclassified (label-vs-scalar conflicts — the model/offset signal, and the boundary noise):")
+		fmt.Println("\nMisclassified (label-vs-scalar conflicts — the model or offset signal, and the boundary noise):")
 		sorted := append([]labeledPoint(nil), points...)
 		sort.Slice(sorted, func(i, j int) bool { return sorted[i].norm < sorted[j].norm })
 		for _, p := range sorted {

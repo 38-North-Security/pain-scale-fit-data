@@ -1,371 +1,130 @@
-# Factor dossier: Known Threats (VER-EVA-EFA)
+# Known threats
 
-Classification: **justified** (all layers; no known-threats constant is calibrated)
+This is the factor dossier for known threats, one of the eight factors that FedRAMP 20x rule
+VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10). Section 6.8 of the white paper
+The PAIN Scale summarizes it. Every constant here is asserted (section 1.1 of the white paper):
+its sign and order are reasoned and published, and its size is not derived from anything. The fit
+record (FIT_RECORD.md) holds the threshold fit and states what it does not cover.
 
 ## Definition
 
-FedRAMP wording (rule VER-EVA-EFA, formerly FRR-VDR-10, FedRAMP Consolidated Rules for
-2026, "Vulnerability Evaluation and Reporting"):
+FedRAMP asks: "How might already known threats leverage the vulnerability and how likely is that?"
+(VER-EVA-EFA). VER reads known threats as evidence of confirmed use: proof that real threat actors
+already use the vulnerability. Two kinds of evidence carry it:
 
-> "Providers SHOULD consider at least the following factors when considering the context
-> of the cloud service offering to evaluate detected vulnerabilities: […]
-> Known Threats: How might already known threats leverage the vulnerability and how
-> likely is that?"
+1. CISA Known Exploited Vulnerabilities (KEV) membership: the U.S. government's curated record of
+   vulnerabilities with reliable evidence of active exploitation.
+2. The ransomware campaign flag: CISA's flag on a KEV entry that the vulnerability is known to be
+   used in ransomware campaigns.
 
-VER's operational reading: Known Threats is **confirmed-use evidence** — proof that real
-threat actors already leverage this vulnerability. Two evidence classes carry it:
-
-1. **CISA KEV membership** — the U.S. government's curated record of vulnerabilities
-   with reliable evidence of active exploitation.
-2. **Ransomware-campaign association** — CISA's per-KEV-entry flag that the
-   vulnerability is known to be used in ransomware campaigns.
-
-**Division of labor with the Exploitability factor** (see `exploitability.md`): this
-program splits threat evidence by kind, and each signal is counted exactly once.
-Exploitability owns *likelihood* evidence — the EPSS-top-5% signal (+0.5,
-`vuln.epss_percentile >= 0.95`) and the LEV-based exploitability inference — because
-EPSS forecasts the probability of exploitation, it does not confirm it. Known Threats
-owns *confirmed-use* evidence: the KEV floor and the ransomware offset. The EPSS signal
-therefore appears in this dossier only as a boundary marker; its formula, derivation,
-and limits live in `exploitability.md`. KEV also crosses over into exploitability (KEV
-membership makes `InferExploitability` return true, feeding the exploitability flag and
-deadline categories); that crossover is a designed shared input, and the *rating floor*
-below is owned solely here.
+Exploitability owns likelihood (EPSS, LEV and the CVSS vector); known threats owns confirmation (KEV
+and the ransomware flag). Each signal is counted once, and both dossiers state the boundary the same way.
 
 ## Data source
 
-- **KEV catalog:** `KEVService.SyncCatalog` (`internal/service/kev.go`) pulls the public
-  CISA feed (`cisaKEVURL`,
-  `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json`)
-  into `vdr.kev_catalog`, then `MarkVulnerabilitiesAsKEV`
-  (`internal/repository/kev.go`) flips `is_kev` and `kev_due_date` on matching
-  vulnerabilities.
-- **Sync cadence:** the `kev_sync` job is the platform's only global (tenant-NULL)
-  recurring schedule, seeded to run daily at 02:00 UTC (cron `0 2 * * *`, migration
-  `000027_add_recurring_schedules`, corrected by `000034`), handled by
-  `KEVSyncHandler` (`internal/scheduler/kev_handler.go`).
-- **Between syncs:** a finding ingested for a CVE already in the stored catalog is
-  flagged synchronously at ingest — the ingestion processor enriches `IsKEV` and
-  floors the ingest-time rating at N4 (`internal/ingestion/processor.go`, KEV
-  enrichment and impact-rating derivation). A CVE newly *added* to CISA's catalog is
-  invisible until the next daily sync, so worst-case staleness for a brand-new KEV
-  entry is about 24 hours.
-- **Ransomware flag:** `vdr.kev_catalog.known_ransomware_campaign` stores CISA's
-  `knownRansomwareCampaignUse` string. The scoring load query
-  (`RiskAnalysisRepository.GetVulnerabilityDataForTenant`,
-  `internal/repository/risk_analysis.go`) derives the boolean as
-  `COALESCE(k.known_ransomware_campaign, '') NOT IN ('', 'Unknown')` — CISA's own
-  vocabulary is "Known"/"Unknown", and only a positive value counts.
-- **Fact map:** `calculator.BuildVulnFacts` (`internal/scoring/calculator/facts.go`)
-  emits `vuln.kev` / `vuln.is_kev` and `vuln.ransomware_campaign`; the round context
-  carries `IsKEV` separately for the floor.
+- The CISA KEV catalog, synced daily from CISA's public feed. A finding for a CVE already in the
+  stored catalog is flagged at ingest. A CVE newly added by CISA is seen at the next daily sync, so
+  the delay for a new entry is about one day at worst.
+- The ransomware flag reads CISA's knownRansomwareCampaignUse field. CISA's values are "Known" and
+  "Unknown". Only a positive value counts.
+- The CISA due date on each KEV entry. It refreshes at every sync. A catalog entry with no due date
+  never clears a date already stored.
 
 ## Formula
 
-Two mechanisms, one signal each.
+The KEV floor. A KEV-listed finding is held at N4 or higher. The floor adds nothing to the scalar;
+it clamps the rating. It applies after the breadth ceiling and overrides it. The validated credit
+is the countermeasure credit computed over the human-approved countermeasures alone (section 3,
+step 7 of the white paper).
 
-**1. KEV floor (profile-resolved; default N4).** The seeded "KEV floor" signal
-(`service.FedRAMP20xDefaults`, `internal/service/risk_profile_defaults.go`) is
-`CELPredicate: "vuln.kev == true"`, `CVSSOffset: 0.0`, `IsFloor: true`,
-`FloorRating: N4`, Enabled, Confidence High. It contributes **no scalar offset**; it
-marks the rating clamp and emits an audit trace entry
-(`applyPredicateRound`, `internal/scoring/calculator/rounds.go`).
+- Validated credit below 0.50: the floor is N4.
+- Validated credit at or above 0.50: the rating drops only to the severity the applied credit
+  supports, and never below N2.
 
-Since the floor-profile change the clamp reads the profile: `ResolveKEVFloor`
-(`internal/scoring/calculator/nrating.go`) resolves the effective floor once per
-evaluation as the maximum `FloorRating` over enabled `IsFloor` signals (nil
-`FloorRating` defaults to N4; no enabled floor signal means NO floor applies), carried
-on `RoundContext.KEVFloorRating` so both clamp sites read one value. The clamp still
-fires only on the finding's stored `is_kev`:
+The floor level is set per tenant. The seeded default is N4. A tenant can turn the floor off, and
+can set its level to any of N1 to N5. A level of N1 clamps nothing. The credit can only lower the
+floor: a floor already set below N2 stays where it is.
 
-- adjusted_cvss path: `ApplyKEVFloor` (`internal/scoring/calculator/nrating.go`) raises
-  any rating below the resolved floor to that floor. Idempotent; ratings at or above
-  pass through; a nil resolved floor is a no-op.
-- pain path: `RatePain` (`internal/scoring/calculator/rounds.go`) applies the same
-  resolved floor **after** the pain ceiling, and the floor wins over the ceiling by design:
-  actively-exploited trumps asset value. The credit policy adds the only relaxation, tightened by the **validated-only rule**: the gate reads
-  the finding's **validated-only compounded credit** (`rc.PainValidatedCredit`,
-  compounding only the human-approved, non-KSI countermeasures applicable to the
-  finding — verified `internal/scoring/calculator/rounds.go` ~491), and that
-  figure alone must clear `MinFloorRelaxCredit = 0.50`
-   (`internal/scoring/calculator/pain_credit.go`). When it does, the floor relaxes
-   to the credited word (computed from the applied credit — since the approval gate the
-   approval-gated `EffectiveFraction`), bottoming
-   out at **N2** — an actively exploited finding is never rated minimal, whatever the
-   operator-entered reductions compound to. Before the validated-only rule the gate compared the
-   **full** compounding credit against 0.50 paired with a bool ("was any contributing
-   countermeasure approved"); that form was launderable — a token-validated
-   countermeasure with a negligible share, compounded with a large unreviewed one,
-   satisfied the old gate on credit that was mostly never validated. Gating on the
-   validated-only figure closes that, and it is a strict tightening: the floor relaxes
-   in a strict subset of the cases it used to. **Approval** now gates the credit itself:
-   the applied credit (`PainCredit.EffectiveFraction`) may exceed
-   `MaxSelfServeCredit = 0.50` only up to the validated-only figure, so unapproved
-   credit alone stops at the threshold. The floor mechanics here are unchanged — the
-   gate already read the validated-only figure, and the credited word it relaxes to
-   now follows the approval-gated applied credit.
-- ingest path: KEV findings enter at N4 or above at ingestion time via a provisional
-  clamp that still hardcodes N4 (`internal/ingestion/processor.go`); the recompute is
-  authoritative and transiently diverges under non-default floors.
-- Unevidenced-N5 cap interaction: KEV membership is one of the three evidences that *permits* an
-  N5 rating under the unevidenced-N5 cap (`capUnevidencedN5`,
-  `internal/scoring/calculator/nrating.go`).
+The ransomware offset. A positive CISA flag adds +0.25 to the scalar at step 4 of the impact
+calculation. The flag exists only on KEV entries, so every finding that takes the +0.25 is also
+floored. The offset lifts a ransomware-linked KEV finding above a plain KEV finding.
 
-**2. Ransomware campaign offset.** Seeded signal
-`CELPredicate: "vuln.ransomware_campaign == true"`, `CVSSOffset: +0.25`, Enabled,
-Confidence High. A flat additive Round-3 offset on the adjusted scalar. Because the
-ransomware flag exists only on KEV catalog entries, every finding that collects the
-+0.25 is also floored at N4; the offset's practical job is to push a
-ransomware-associated KEV finding *within and above* the floor (toward N5/debilitating)
-relative to a plain KEV finding.
+The deadline. For a KEV-listed finding, the deadline calculation rates the same scalar with the credit
+set to zero and no floor relaxation, so credit never lengthens a KEV finding's window. The due date is
+the earlier of the matrix date and CISA's due date. For a finding not on KEV, the matrix reads the
+credited rating.
 
-Constants with shipped values, all verified in code:
+## Provenance of every constant
 
-| Constant | Value | Location |
-|---|---|---|
-| KEV floor rating | Profile-resolved (`ResolveKEVFloor`): max FloorRating over enabled IsFloor signals; N4 default; removable | `ResolveKEVFloor`/`ApplyKEVFloor` in `internal/scoring/calculator/nrating.go`; `RatePain` in `internal/scoring/calculator/rounds.go` |
-| Relaxed floor under credit | N2 (hardcoded) | `RatePain` in `internal/scoring/calculator/rounds.go` |
-| `MinFloorRelaxCredit` | 0.50 | `internal/scoring/calculator/pain_credit.go` |
-| `MaxSelfServeCredit` | 0.50 (approval gate on the credit itself) | `internal/scoring/calculator/pain_credit.go` |
-| Ransomware offset | +0.25 | `FedRAMP20xDefaults` in `internal/service/risk_profile_defaults.go` |
-| Seeded `FloorRating` field | N4 (read by the clamp since the floor-profile change) | `internal/service/risk_profile_defaults.go` |
+- The floor at N4: asserted. On FedRAMP's scale, N4 is a debilitating effect on one agency or a
+  disruptive effect on more than one. Confirmed active exploitation means the threat is real, so
+  VER refuses to rate the finding below that band, whatever the offsets add up to. N5 was rejected:
+  KEV listing alone does not show catastrophic effect on many agencies, and N5 has to be earned by
+  evidence. A large offset was rejected: discounts can cancel an offset, and the intent is to
+  refuse a low rating, not to move the score by a step. Golden vector G49, an unauthenticated KEV
+  remote code execution on an ancillary segmented asset, split the panel 2-2 and was ruled
+  disruptive. That ruling is consistent with a hard floor on KEV.
+- The relaxation bar 0.50 and the bottom N2: asserted. Lifting the floor on an actively exploited
+  finding takes strong evidence, so only validated credit counts toward the bar. An earlier gate
+  paired the full credit with a yes-or-no "was anything approved?" check: an approved 5% countermeasure
+  combined with an unreviewed 60% one reached a full credit of 0.62, of which 0.57 was not validated.
+  The single validated-credit figure replaced it. The N2 bottom encodes "never minimal while actively
+  exploited".
+- The ransomware offset +0.25: asserted, the smallest step in the signal table. When it fires, the floor
+  already carries most of the response, and a larger value would count that evidence again.
+- The labeled sets carry no countermeasures, so no fit tests the 0.50 bar. The fit record states
+  the decision not to fit the offset sizes and its three reopen triggers.
 
-## Derivation
+## Overlap with every other signal
 
-Every known-threats constant is **author judgment**. None is calibrated.
+- Exploitability: a KEV finding often also sits in the top EPSS band, so it can take the EPSS
+  offset and the floor. These are two kinds of evidence, forecast and confirmation, not one signal
+  twice. KEV also satisfies the likely-exploitable trigger. That feeds the deadline column, not an
+  impact offset, so the score counts KEV once.
+- Ransomware against KEV: the flag lives on KEV entries. The floor is a clamp with no scalar
+  movement and the +0.25 is scalar movement, so they combine without repeating.
+- Criticality: the floor overrides the breadth ceiling. Active exploitation outweighs asset value.
+- Countermeasure credit: it touches this factor only through the floor relaxation above, and it
+  cannot pass the N2 bottom.
+- The legacy path: KEV membership is one of three kinds of evidence that let an N5 built from
+  offsets stand.
+- Reachability, privilege and proximate vulnerabilities: none reads KEV or the ransomware flag
+  for the scored finding. No proximate signal reads ransomware on neighbors.
+- Detectability: KEV is the "highest awareness" part of the detectability coverage map.
+- Prevalence: it does not change the score.
 
-- **Floor at N4.** Rationale: on the FedRAMP N scale, N4 is "catastrophic effect on one
-  agency OR serious effect on multiple agencies". Confirmed active exploitation means
-  the threat is no longer hypothetical, so the platform refuses to rate it below the
-  serious band regardless of how the offsets net out. This mirrors U.S. federal KEV
-  practice, where KEV listing triggers mandatory remediation on fixed timelines (CISA
-  BOD 22-01) independent of CVSS score. Alternatives: N5 (rejected: KEV listing alone
-  does not establish multi-agency catastrophic impact; N5 stays evidence-gated under
-  the unevidenced-N5 cap), or a large additive offset instead of a floor (rejected: an offset can be
-  netted away by discounts; the design intent is a refusal, not a nudge). Falsifiable
-  check: golden vector G49 (unauthenticated KEV RCE on an ancillary, segmented box) was
-  panel-split and adjudicated *disruptive* — the panel's treatment is consistent with a
-  hard serious-band floor on KEV (`internal/scoring/pain/calibration/CALIBRATION.md`,
-  adjudications).
-- **Relaxation to N2 at validated-only compounded credit >= 0.50 (the credit policy,
-  tightened by the validated-only rule).** Judgment, recorded at the 2026-08-23 risk-equation delta
-  review: relaxing the floor of an actively-exploited finding is a strong action, so
-  it takes strong evidence. The validated-only rule made the bar a single figure — the **validated-only
-  compounded credit** (compounding only the human-approved, non-KSI countermeasures)
-  must itself clear 0.50; the earlier form (full credit >= 0.50 paired with a
-  "was anything approved" bool) was launderable and is retired. Below the bar the
-  floor holds. The N2 bottom encodes "never minimal while actively exploited".
-  CALIBRATION.md lists both credit-policy constants explicitly as "author judgment, not
-  calibrated".
-- **+0.25 ransomware.** The smallest step unit in the signal table. Rationale: by the
-  time this signal fires, the KEV floor already carries most of the response; the offset
-  only differentiates ransomware-associated KEVs above plain KEVs. A larger value would
-  double-carry evidence the floor already acted on. Judgment.
-- **Review cadence:** any offset or predicate edit on the enabled signals trips the
-  calibration envelope on pain tenants; the credit-policy constants are
-  flagged in CALIBRATION.md as assessor-reviewable alongside the other uncalibrated
-  magnitudes. No scheduled recalibration exists for the floor itself; it is a policy
-  stance, reviewed when FedRAMP or KEV practice changes.
+## Position against the public frameworks
 
-## Orthogonality
-
-- **EPSS-top-5% (+0.5).** Owned by `exploitability.md` (likelihood evidence). A KEV
-  finding frequently also sits in the top EPSS percentiles, so a finding can collect the
-  EPSS offset *and* the KEV floor. This is a designed stack of two different evidence
-  kinds (forecast + confirmation), not the same signal twice: the split rule is
-  "exploitability owns likelihood, known-threats owns confirmed use", each signal counted
-  once, and the boundary is stated identically in both dossiers.
-- **KEV → exploitability inference.** `InferExploitability`
-  (`internal/ingestion/inference.go`) returns true on KEV membership. That feeds
-  `is_exploitable` (deadline categories, inference surfaces), not any seeded scoring
-  offset, so the score counts KEV once (the floor). Designed shared input, disclosed in
-  both dossiers.
-- **Ransomware vs KEV.** Strict subset by construction (the flag lives on KEV entries).
-  No double-count: the floor is a clamp (no scalar movement) and the +0.25 is scalar
-  movement; they compose rather than repeat.
-- **Ransomware asset fact.** The proximate detector aggregates
-  `has_ransomware_campaign` per asset (`internal/proximate/detector.go`), but **no
-  seeded proximate signal reads it** — the fact exists for custom signals. A tenant
-  authoring one would count ransomware twice; flagged in `proximate.md` as well.
-- **KEV due date / SLA machinery.** `kev_due_date` drives remediation deadlines, a
-  response-time consequence, not a second rating input.
-- **Countermeasure credit (Round 4 / pain credit).** The credit interacts with this
-  factor only through the designed relaxation; it cannot erase the N2 bottom.
-
-Designed exceptions named: EPSS+KEV stacking (two evidence kinds), KEV feeding the
-exploitability inference (non-scoring), ransomware stacking above the floor.
-
-## Composition
-
-- **Round/lane:** the ransomware signal sits in Round 3 (Exploitability lane; the
-  seeded signal table is shared). The KEV floor sits **outside the rounds**: it is
-  applied to the runner's output (`ApplyKEVFloor` after threshold mapping on the
-  adjusted_cvss path; inside `RatePain` after the ceiling on the pain path).
-- **What it can move:** the floor moves the N rating up to N4 (or holds it); the
-  ransomware offset moves the scalar by +0.25. KEV membership additionally unlocks N5
-  under the cap.
-- **What it cannot move:** the floor never lowers a rating; the ransomware offset alone
-  cannot cross a band by itself; neither touches the SLA window directly (deadlines key
-  off rating category and KEV due date through separate machinery).
-- **Invariant — the credit relaxation moves the severity word / N-rating
-  only, never the deadline.** The relaxation lowers the floored N-rating (down to the N2
-  bottom); it does not touch the remediation-deadline matrix, which has been
-  **impact-agnostic by design** (the matrix reads `(N-rating, exploit category)` and
-  consults no system-impact axis). The KEV deadline lanes — the CISA-`dueDate` obligation
-  (VDR-TFR-KEV) and the IRV/NIRV column selection — are driven by KEV membership and
-  reachability, not by countermeasure credit, so no amount of credit relaxes a KEV
-  finding's deadline. Word and deadline are separate axes: credit can soften the word,
-  never the clock.
-- **Score-moving vs inert:** both mechanisms are **live** for every tenant. Since
-  the floor-profile change the floor's enforcement is profile-gated: it requires an enabled `IsFloor`
-  signal to resolve a floor at all. The default profile ships one (N4), so out of the
-  box every tenant behaves exactly as before — but the floor is now a tenant lever
-  (see Disclosed limits).
-
-## Code alignment
-
-Checked 2026-09-09 against the live tree (post-merge):
-
-- `internal/service/risk_profile_defaults.go` — "KEV floor" (offset 0.0, IsFloor,
-  FloorRating N4) and "Ransomware campaign" (+0.25) seeds. Match.
-- `internal/scoring/calculator/nrating.go` — `ResolveKEVFloor` (max over enabled
-  IsFloor signals, N4 default, unknown value fails toward N4), `ApplyKEVFloor`
-  (resolved-floor clamp), `capUnevidencedN5` (KEV as N5 evidence). Match.
-- `internal/scoring/calculator/rounds.go` — `RatePain` (resolved floor, N2 relaxed
-  floor absolute, validated-credit gate), `applyPredicateRound` (floor signals emit
-  trace only). Match.
-- `internal/scoring/calculator/pain_credit.go` — `MinFloorRelaxCredit = 0.50`. Match.
-  The approval gate (2026-09-23) adds `MaxSelfServeCredit = 0.50` and
-  `PainCredit.EffectiveFraction` (the approval-gated credit the recalculation
-  applies); the KEV floor gate here is unchanged — it still reads the
-  validated-only figure. Match.
-- `internal/repository/risk_analysis.go` — ransomware truthiness
-  (`NOT IN ('', 'Unknown')`). Match.
-- `internal/service/kev.go` / `internal/scheduler/kev_handler.go` / migration
-  `000027` — CISA URL, daily 02:00 UTC global schedule. Match.
-- **Closed divergence (2026-09-10):** the previously-inert `IsFloor` /
-  `FloorRating` fields are now read by the clamp via `ResolveKEVFloor`. The old
-  fail-safe property (the floor could not be configured away) is deliberately traded
-  for honest configurability; the new lever and its guards are documented under
-  Disclosed limits. One residual: the ingestion-time provisional rating still
-  hardcodes N4-on-KEV (`internal/ingestion/processor.go`) and diverges transiently
-  from a non-default resolved floor until the authoritative recompute.
-
-## External positioning
-
-- **KEV practice** (CISA Known Exploited Vulnerabilities catalog,
-  https://www.cisa.gov/known-exploited-vulnerabilities-catalog; BOD 22-01,
-  https://www.cisa.gov/news-events/directives/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities):
-  KEV listing requires reliable evidence of active exploitation and drives mandatory,
-  score-independent remediation for federal agencies. VER **matches** this posture: the
-  floor is score-independent (a clamp, not an offset), and `kev_due_date` carries the
-  deadline dimension. The ransomware flag maps directly to CISA's
-  `knownRansomwareCampaignUse` field.
-- **SSVC** (CISA SSVC guide, https://www.cisa.gov/ssvc; CERT/CC,
-  https://certcc.github.io/SSVC/): SSVC's *Exploitation: active* decision value is the
-  same evidence class as KEV membership, and active exploitation pushes SSVC decisions
-  toward its highest actions. VER's N4 floor is the rating-scale analogue of that
-  behavior. **Match** in structure; VER expresses it as a rating floor rather than a
-  decision tree.
-- **EPSS** (FIRST.org, https://www.first.org/epss/model): explicitly a *prediction* of
-  exploitation activity, and FIRST's own guidance positions EPSS as complementary to
-  confirmed-exploitation lists like KEV. VER encodes exactly that complement: EPSS under
-  Exploitability (likelihood), KEV/ransomware here (confirmation). **Match** with the
-  published methodology's self-description.
-- **CVSS** (FIRST.org): CVSS v3.1 carries threat evidence only in the optional Temporal
-  group (Exploit Code Maturity), and CVSS v4.0 in the Threat metric group (E), which
-  most scanner feeds do not populate
-  (https://www.first.org/cvss/v4.0/specification-document). VER **diverges** by
-  carrying threat evidence in dedicated signals and a floor instead of temporal/threat
-  metric adjustments. Rationale: scanner data reliably supplies base metrics only, and a
-  floor is auditable per finding where a blended temporal score is not.
+- CISA KEV practice: listing needs reliable evidence of active exploitation, and federal agencies
+  must remediate KEV entries by CISA's due dates whatever the CVSS score. FedRAMP's VDR-TFR-KEV
+  asks providers to meet the same dates. VER matches this: the floor does not depend on the score,
+  and the CISA date bounds the deadline.
+- SSVC: "Exploitation: active" is the same kind of evidence as KEV membership, and it pushes SSVC
+  toward its highest actions. VER's N4 floor does the same on a rating scale.
+- EPSS is a prediction of exploitation. FIRST describes it as a complement to confirmed-exploitation
+  lists such as KEV. VER keeps EPSS under exploitability and KEV here.
+- CVSS carries threat evidence only in its optional Temporal (3.1) and Threat (4.0) groups, which
+  most scanner feeds leave empty. VER carries threat evidence in a floor and a dedicated signal,
+  which can be audited per finding.
 
 ## Disclosed limits
 
-1. **"Known threats" currently means CISA KEV + its ransomware flag, nothing more.** No
-   actor-attribution feeds, no sector-targeting intelligence, no non-CISA exploitation
-   sources (commercial threat intel, vendor advisories) are consulted. The FedRAMP
-   wording ("how might already known threats leverage the vulnerability") invites a
-   richer treatment than membership tests. **Roadmap, not shipped:** a broader
-   known-threats category beyond KEV alone is planned; the scheduler's job-type history
-   (integration job types added and later removed in migrations `000031`/`000038`)
-   shows earlier scaffolding for additional threat-intel integrations that was
-   deliberately removed rather than shipped half-wired. Nothing beyond KEV/EPSS is live
-   today, and this dossier claims nothing else.
-2. **Catalog staleness window.** A CVE newly added to CISA's catalog is unscored as KEV
-   for up to ~24 hours (daily 02:00 UTC sync). CVEs missing from the feed (rare CISA
-   removals) persist until the next sync reconciliation.
-3. **KEV is US-government-curated and conservative.** Real-world exploited
-   vulnerabilities absent from KEV receive no floor; the EPSS signal (exploitability)
-   is the only backstop.
-4. **The ransomware truthiness rule is string-based** (`NOT IN ('', 'Unknown')`). A
-   CISA vocabulary change would silently change signal behavior.
-5. **The floor is a tenant lever since the floor-profile change — one admin edit moves every KEV
-   finding.** Setting `IsFloor=false`, disabling or deleting the KEV signal removes
-   the floor tenant-wide; adding an enabled `IsFloor` signal with `FloorRating: N5`
-   clamps every KEV finding to N5. Each mutation auto-triggers a full tenant
-   recalculation. On the pain path the calibration envelope fails such a
-   recalc closed (the envelope hashes IsFloor and FloorRating); on the adjusted_cvss
-   path no envelope guard exists, so the change takes effect without a
-   recalculation refusal. Since 2026-09-19 every signal create,
-   update and delete writes a general audit entry with its before and after
-   values, and a mutation that moves the KEV floor also writes a
-   `kev_floor_changed` entry. `FloorRating` is a Postgres enum (`N1..N5`), so malformed values cannot
-   persist; an unrecognized in-memory value fails toward N4.
-6. **All magnitudes are judgment** — the floor level, the relaxation bar, and the
-   +0.25 offset. The calibration record covers none of them.
-7. **Sync/backfill interleave window.** Between the KEV catalog sync landing a new
-   entry and the next recalculation of an affected finding, the ransomware signal
-   can fire without the floor being applied yet (one-recalc window). The state
-   self-heals on the next recalculation; no lasting divergence.
-8. **Group view.** The group-context rater (the read-only "affected
-   asset groups" view) carries the CVE's real KEV, ransomware-campaign and
-   live EPSS facts. Before the group-view parity work it hardwired ransomware=false and EPSS=nil,
-   so a tenant-authored Round-3 signal on either fact matched per finding but
-   never in the group view. It reads them through the same joins as the
-   recalc load: the non-delisted KEV row with the shared
-   `ransomwareCampaignKnownSQL` predicate, and the latest `epss_history`
-   percentile, falling back to the `epss_scores` snapshot. The floor is
-   resolved from the same profile signals. The one deliberate known-threat
-   divergence is floor relaxation. The group view carries no countermeasure
-   credit, so the KEV floor never relaxes there, and a KEV finding with a
-   validated 60% credit can rate N2 per finding and N4 in the group view. The
-   full field-by-field disposition is in the exploitability dossier's "Group
-   view" limit.
-
-## Alternates considered
-
-- **An N5 floor instead of N4**: evaluated (Derivation) and rejected — KEV listing alone
-  does not establish multi-agency catastrophic impact, so N5 stays evidence-gated under
-  the unevidenced-N5 cap.
-- **A large additive offset instead of a rating floor**: rejected — an offset can be
-  netted away by discounts; the design intent is a refusal to rate an actively-exploited
-  finding low, which only a clamp expresses.
-- **EPSS-only ranking as the confirmed-use carrier**: rejected by the division-of-labor
-  rule — EPSS is forecast (likelihood, owned by exploitability), KEV/ransomware is
-  confirmation; conflating them would count one evidence kind as two.
-- **Broader threat-intel sources** (actor attribution, sector-targeting, commercial TI,
-  public-PoC feeds): considered as roadmap; earlier scaffolding for extra threat-intel
-  integrations was deliberately **removed rather than shipped half-wired** (Disclosed
-  limits #1). Deferred, not ticketed to a build.
-- **SSVC Exploitation: active** and **FIRST's KEV/EPSS complementarity**: matched
-  (External positioning) — VER's N4 floor is the rating-scale analogue of SSVC's
-  jump-on-active behavior.
-- **A learned/ML known-threats model** was **not formally evaluated**: the KEV and
-  ransomware signals are membership tests against a US-government-curated catalog, chosen
-  for per-finding auditability over a modeled propensity. No structural alternate here is
-  queued, and no magnitude-fitting work is owed: the offset magnitudes stay
-  **justified** by decision (recorded in the dossier README's
-  "Offset-magnitude grounding decision", with its reopen triggers).
-
-## Classification justification
-
-**Justified**, all layers. The KEV floor (N4), the relaxation policy (N2 bottom,
-credit >= 0.50 + validated countermeasure), and the ransomware offset (+0.25) are
-author-judgment policy stances with stated rationales, external anchors (BOD 22-01,
-SSVC's Exploitation point, FIRST's own EPSS/KEV complementarity), falsifiable checks
-(golden vector G49's adjudication; the envelope guard freezing the signal table on pain
-tenants; `TestCountermeasureCredit_GoldenScenarios` pinning the credit path), and
-review cadences. `internal/scoring/pain/calibration/CALIBRATION.md` names the credit
-constants "author judgment, not calibrated" explicitly, and nothing in this factor is
-presented as calibrated.
+1. Known threats means the CISA KEV catalog and its ransomware flag, and nothing else. No actor
+   attribution, no sector targeting and no commercial threat intelligence is read. Earlier support
+   for more feeds was removed rather than left half-built.
+2. A vulnerability exploited in the wild but absent from the KEV list gets no floor. The EPSS
+   signal is the only other evidence that can raise it.
+3. A CVE newly added to the catalog is not treated as KEV for up to about one day.
+4. The ransomware rule compares strings. A change in CISA's vocabulary would change the signal
+   without notice.
+5. The floor is a tenant setting, and one edit to it moves every KEV finding of that tenant. On a
+   tenant scored under the fitted configuration (the tables, signals and terms the fit ran with), the
+   integrity guard hashes the floor setting and recalculation fails closed after a change. On the
+   legacy path no such guard exists. Every change to the floor writes an audit event.
+6. After a sync adds an entry, a finding can carry the ransomware offset without the floor until its
+   next recalculation.
+7. Unapproved credit of up to 0.50 can lower the rating of a finding that is not on the KEV list.
+   The fit record states the credit limits in full.
+8. A read-only view rates a vulnerability across a group of assets (section 3 of the white paper). It
+   applies no countermeasure credit, so the KEV floor never relaxes there: a KEV finding with a validated
+   credit of 0.60 can rate N2 for the finding and N4 in that view. The view never stores a rating.

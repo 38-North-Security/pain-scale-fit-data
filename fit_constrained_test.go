@@ -48,7 +48,7 @@ func TestFitBestConstrained_OrderingConflictBreaksBar(t *testing.T) {
 	}
 }
 
-// orderingConflictPoints models the G126-vs-golden shape: one debilitating
+// orderingConflictPoints models a label-against-score ordering conflict: one debilitating
 // point at a low scalar under a wide band of narrow points, plus a minimal
 // floor. Zero-under-call forces the debilitating cut below 0.30, flipping all
 // twenty narrow points to over-calls.
@@ -116,7 +116,7 @@ func TestReportConstrained_FitHolds(t *testing.T) {
 
 // TestReportConstrained_FitBreaks: an ordering conflict blows the bar; the
 // report must say FIT BREAKS and name every breach (the mechanical fork the
-// campaign requires, never owner judgment).
+// fit rule requires, never owner judgment).
 func TestReportConstrained_FitBreaks(t *testing.T) {
 	out := captureStdout(t, func() { reportConstrained(orderingConflictPoints()) })
 	if !strings.Contains(out, "VERDICT: FIT BREAKS") {

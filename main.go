@@ -1,5 +1,5 @@
-// Command pain-calibrate fits the three PAIN Scale word thresholds to the
-// labeled calibration sets in data/ and reports the fit. See README.md.
+// Command pain-scale-fit fits the three PAIN Scale word thresholds to the
+// labeled sets in data/ and reports the fit. See README.md.
 package main
 
 import (
@@ -7,7 +7,7 @@ import (
 	"os"
 )
 
-const usageText = `usage: pain-calibrate fit [-out DIR] [-set golden|exposure|non_host|probe] [-constrained]
+const usageText = `usage: pain-scale-fit fit [-out DIR] [-set golden|exposure|non_host|probe] [-constrained]
   fit   read <set>_vectors.json, <set>_ratings.json and the adjudication file
         from DIR (default data, so run it from the repository root), fit the
         three word thresholds and report the fit; -constrained adds the
@@ -19,7 +19,7 @@ func main() {
 		os.Exit(2)
 	}
 	if err := cmdFit(withDefaultOut(os.Args[2:])); err != nil {
-		fmt.Fprintln(os.Stderr, "pain-calibrate:", err)
+		fmt.Fprintln(os.Stderr, "pain-scale-fit:", err)
 		os.Exit(1)
 	}
 }

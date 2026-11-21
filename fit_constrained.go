@@ -5,23 +5,23 @@ import (
 	"math"
 )
 
-// The carried refit acceptance bar (refinement campaign, walkthrough F10
-// decision "carry the current bar unchanged"): a compliant triple has zero
+// The carried refit acceptance bar, kept unchanged from the first fit:
+// a compliant triple has zero
 // under-calls, at most barMismatch exact mismatches, and ordinal loss at most
-// barOrdinal — the same margins the locked calibration shipped with, NOT
+// barOrdinal — the same margins the published fit used, NOT
 // scaled as the set grows.
 const (
 	barMismatch = 12
 	barOrdinal  = 14
 )
 
-// fitBestConstrained is the U7 zero-under-call constrained search: the same
+// fitBestConstrained is the zero-under-call constrained search: the same
 // exhaustive monotone-triple enumeration as fitBest, restricted to triples
 // that under-call NO finding (predicted rank below consensus rank). Among the
 // compliant triples it minimizes ordinal loss, then maximizes boundary margin.
 // A compliant triple always exists (all three cuts below the lowest scalar
 // predicts everything debilitating, which can only over-call), so the
-// fit-holds/fit-breaks fork is decided by the returned loss against the bar —
+// fit-holds or fit-breaks fork is decided by the returned loss against the bar —
 // a mechanical output, never owner judgment over an unconstrained optimum.
 func fitBestConstrained(points []labeledPoint) (best triple, ordinal, mismatch int) {
 	cuts := candidateCuts(points)
@@ -81,18 +81,18 @@ func loocvConstrained(points []labeledPoint) float64 {
 	return float64(correct) / float64(len(points))
 }
 
-// reportConstrained prints the U7 verdict block: the constrained optimum, its
-// loss against the carried bar, the delta from the locked DefaultPolicy
+// reportConstrained prints the verdict block: the constrained optimum, its
+// loss against the carried bar, the delta from the locked
 // triple, and every vector the locked triple matched that the constrained
-// optimum flips — the honest-reporting content the campaign plan requires.
+// optimum flips.
 func reportConstrained(points []labeledPoint) {
 	best, ord, mis := fitBestConstrained(points)
 	n := len(points)
 	trainAcc := float64(n-mis) / float64(n)
 	loo := loocvConstrained(points)
 
-	fmt.Println("\n=== U7 zero-under-call constrained refit ===")
-	fmt.Printf("Constrained optimum: WordThresholds{Narrow: %.4f, Disruptive: %.4f, Debilitating: %.4f}\n",
+	fmt.Println("\n=== zero-under-call constrained refit ===")
+	fmt.Printf("Constrained optimum: Thresholds{Narrow: %.4f, Disruptive: %.4f, Debilitating: %.4f}\n",
 		best.narrow, best.disruptive, best.debilitating)
 	fmt.Printf("Loss: %d misclassified (bar <= %d)   ordinal %d (bar <= %d)   under-calls 0 by construction\n",
 		mis, barMismatch, ord, barOrdinal)
@@ -124,7 +124,7 @@ func reportConstrained(points []labeledPoint) {
 		fmt.Println("VERDICT: FIT HOLDS — a compliant zero-under-call triple exists within the carried bar.")
 	} else {
 		fmt.Println("VERDICT: FIT BREAKS — no zero-under-call triple meets the carried bar;")
-		fmt.Println("per the stage-2 rule the base-independent impact term (U8) is mandatory.")
+		fmt.Println("per the fit rule a base-independent impact term is mandatory.")
 		for _, reason := range breakReasons(mis, ord, trainAcc, loo) {
 			fmt.Println("  " + reason)
 		}

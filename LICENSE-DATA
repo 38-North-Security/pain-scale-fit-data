@@ -8,7 +8,7 @@ This license applies to:
   - every file under data/ (the vectors, ratings, adjudication records,
     labeling sheets and label templates);
   - every file under dossiers/;
-  - CALIBRATION.md and README.md.
+  - FIT_RECORD.md and README.md.
 
 The Go source files (*.go) and go.mod are licensed under the Apache License,
 Version 2.0. See LICENSE.
@@ -19,8 +19,8 @@ indicate if you made changes.
 
 Suggested attribution:
 
-  PAIN Scale calibration sets, 38North Security, CC BY 4.0,
-  https://github.com/38-North-Security/pain-scale-calibration
+  PAIN Scale fit data, 38North Security, CC BY 4.0,
+  https://github.com/38-North-Security/pain-scale-fit-data
 
 Human-readable summary: https://creativecommons.org/licenses/by/4.0/
 Full legal code:        https://creativecommons.org/licenses/by/4.0/legalcode
