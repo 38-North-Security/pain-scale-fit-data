@@ -1,29 +1,25 @@
 # PAIN Scale fit data
 
-This repository holds the labeled sets, the adjudication records, the fit
-record, the factor dossiers and the code that fits the PAIN Scale word
-thresholds to the labels. Use it to check the published threshold figures,
-or to fit your own thresholds to the same labels.
+This repository holds the labeled sets, the tie rulings, the fit record, the factor dossiers and
+the code that fits the three PAIN Scale thresholds to the panel labels. Use it to check the
+published threshold figures, or to fit your own thresholds to the same labels.
 
-The record and the dossiers say VER for the product's vulnerability
-evaluation and reporting capability. The FedRAMP rule family VER (for
-example VER-EVA-EFA) has the same letters. The current path is the rating of
-record. The legacy path is kept as a rollback target only.
+The white paper The PAIN Scale specifies the model. This repository uses the terms of that paper.
+VER means the product that implements the model. The FedRAMP rule family VER (for example
+VER-EVA-EFA) has the same letters.
 
 ## What the fit does
 
-The PAIN Scale maps each finding to one of four severity words: minimal,
-narrow, disruptive and debilitating. The impact calculation computes an
-Adjusted impact scalar for each finding. The scalar is divided by 21.0 and clamped to
-[0, 1], which gives the normalized scalar. Three thresholds on the normalized
-scalar separate the four words.
+The model maps each finding to one of four severity levels: Minimal, Narrow, Disruptive and
+Debilitating. The rating calculation computes an adjusted score for each finding. The adjusted
+score is divided by 21.0 and limited to the interval 0 to 1, which gives the normalized score.
+Three thresholds on the normalized score separate the four severity levels.
 
-A panel labeled each vector with one word, blind to its scalar. The fit
-searches every monotone triple of thresholds. It keeps the triple with the
-smallest ordinal loss, which is the sum of the band distances between the
-predicted word and the consensus word. Ties go to the triple with the widest
-margins. The constrained fit accepts only triples that predict no word below
-the consensus word.
+A panel labeled each finding with one severity level, without access to its score. The fit
+searches every monotone set of three thresholds. It keeps the set with the smallest ordinal loss,
+which is the sum over all findings of the number of severity levels between the predicted level
+and the panel label. Among sets with equal loss it keeps the set with the widest margins. The
+constrained fit accepts only thresholds that predict no severity level below the panel label.
 
 ## Run the fit
 
@@ -37,69 +33,89 @@ go test ./...
 
 `-out` names the directory that holds the sets. It defaults to `data`.
 `-set` takes `golden` (the default), `exposure`, `non_host` or `probe`.
-`-constrained` adds the zero-under-call refit and its verdict.
+`-constrained` adds the fit that permits no underestimate, and its verdict.
 
 ## The figures
 
-The tests fit the shipped files and assert these figures:
+The tests fit the published files and assert these figures:
 
 | Figure | Value |
 |---|---|
-| Golden set size | 94 vectors |
-| Denominator | 21.0 |
-| Thresholds (narrow, disruptive, debilitating) | 0.1095, 0.3083, 0.4924 |
-| Exact match | 84 of 94 (89.4%) |
-| Leave-one-out exact match | 89.4% |
+| Main labeled set size | 94 findings |
+| Normalizing maximum | 21.0 |
+| Thresholds (Narrow, Disruptive, Debilitating) | 0.1095, 0.3083, 0.4924 |
+| Exact matches | 84 of 94 (89.4%) |
+| Leave-one-out accuracy | 89.4% |
 | Fleiss kappa | 0.874 |
-| Original 90-vector set: Fleiss kappa | 0.897 |
-| Original 90-vector set: exact match | 80 of 90 (88.9%) |
+| First 90 findings: Fleiss kappa | 0.897 |
+| First 90 findings: exact matches | 80 of 90 (88.9%) |
 
-The original set is the golden set without G125, G126, G127 and G128. Under
-the race detector (`go test -race`) the tests skip the leave-one-out row and
-log that they skipped it.
+The first 90 findings are the main labeled set without G125, G126, G127 and G128. Under the race
+detector (`go test -race`) the tests skip the leave-one-out row and log that they skipped it.
+
+## Names in the files and in the program output
+
+The file names, the field names and the program output were written before the paper took its
+final terms. They are kept, so that the data files stay byte for byte the files that the fit
+read. This table maps each name to the term of the paper.
+
+| Name in the files or the output | Term in the paper |
+|---|---|
+| golden set, `golden_*` files | Main labeled set |
+| quadrant set, `quadrant_*` files | Adversarial set (G125 to G128) |
+| vector | Finding in a labeled set |
+| scalar, adjusted scalar, impact scalar | Adjusted score |
+| normalized scalar | Normalized score |
+| word, band | Severity level |
+| cut, word threshold | Threshold |
+| under-call, over-call | Underestimate, overestimate |
+| consensus | Panel label |
+| adjudication | Ruling of the scoring owner on a 2-2 split |
+| rater | Panel persona |
+| denominator, maximum impact scalar | Normalizing maximum |
+| FIT HOLDS, FIT BREAKS | The constrained fit met, or did not meet, the acceptance bars |
 
 ## What you can and cannot re-run
 
-The threshold fit, the agreement figures and the leave-one-out figures re-run
-from this tree. The scaling-rule sweep, the cross-tenant magnitude sweep and
-the seed magnitude fits do not: they need the scoring code, which is not
-published. Each vectors file records the scalar the scoring code produced.
+The threshold fit, the agreement figures and the leave-one-out figures re-run from this tree. Three
+results do not: the parameter sweep over the offset-scaling rules, the parameter sweep over the
+size of the cross-tenant data-access term, and the fits of the two substitute base scores. They
+need the scoring code, which is not published. Each `*_vectors.json` file records the adjusted
+score that the scoring code produced.
 
 ## Files
 
 | Path | Content |
 |---|---|
-| `data/golden_vectors.json` and one such file per other set | Each vector's inputs, its Adjusted scalar and its normalized scalar |
-| `data/golden_ratings.json` and one such file per other set | Each rater's word for each vector |
-| `data/adjudication.json` and `data/non_host_adjudication.json`, `data/probe_adjudication.json`, `data/quadrant_adjudication.json` | The word chosen for each 2-2 tie |
-| `data/golden_labeling_sheet.md` and one such file per other set | The blind sheets the raters labeled, with the scalar withheld |
+| `data/golden_vectors.json` and one such file per other set | The inputs of each finding, its adjusted score and its normalized score |
+| `data/golden_ratings.json` and one such file per other set | The severity level that each persona assigned to each finding |
+| `data/adjudication.json` and `data/non_host_adjudication.json`, `data/probe_adjudication.json`, `data/quadrant_adjudication.json` | The severity level ruled for each 2-2 split |
+| `data/golden_labeling_sheet.md` and one such file per other set | The sheets that the personas labeled, with the score withheld |
 | `data/golden_labels.template.json` and one such file per other set | Empty label templates, one per set |
-| `FIT_RECORD.md` | The fit record: method, results, the rulings on 2-2 splits, the refit and the disclosures |
-| `dossiers/` | One dossier for each of the eight scoring factors |
+| `FIT_RECORD.md` | The fit record: procedure, results, the rulings on 2-2 splits, the refit and the limits |
+| `dossiers/` | One dossier for each of the eight FedRAMP evaluation factors |
 | `*.go` | The fit code and its tests |
 
 The other sets are exposure, non_host, quadrant and probe.
 
-The labeling sheets under `data/` are the original instruments the panel
-labeled, published unchanged below their title line.
+The labeling sheets under `data/` are the original sheets that the panel labeled, published
+unchanged below their title line.
 
-The golden adjudication file is `adjudication.json`. The quadrant set is now
-part of the golden set, and its files stay as the record of its own labeling
-round.
+The ruling file of the main labeled set is `adjudication.json`. The adversarial set is part of the
+main labeled set, and its own files stay as the record of its labeling round.
 
-Probe vectors G129 and G130 carry the scalars from before two input fixes.
-The probe set never joins the fit, so no fitted figure depends on them.
+Probe findings G129 and G130 carry adjusted scores computed before two changes to how the scoring
+code reads its inputs. The probe set never joins the fit, so no fitted figure depends on them.
 
 ## The labeling panel
 
-The four raters are four prompted AI-model personas: a strict 3PAO assessor
-(`3pao`), a mission owner (`mission`), an offensive red-teamer (`redteam`) and
-a FedRAMP PMO reviewer (`pmo`). They are not human assessors. Each persona
-labeled each set separately and blind to the scalar. The Fleiss kappa
-therefore measures the consistency of four prompts to one model family. It
-does not measure agreement between independent humans. The accountable
-scoring owner, who works for the vendor of the scored product, adjudicated the
-2-2 ties. No independent human panel has validated the labels.
+The panel is four prompted AI-model personas: a strict third-party assessor (`3pao`), a mission
+owner (`mission`), an offensive red-team member (`redteam`) and a FedRAMP PMO reviewer (`pmo`).
+They are not human assessors. Each persona labeled each set separately, without access to the
+score. The Fleiss kappa therefore measures the consistency of four prompts to one model family. It
+does not measure agreement between independent humans. The accountable scoring owner, who works
+for the vendor of the product whose thresholds were fitted, resolved the 2-2 splits. No
+independent human panel has validated the labels.
 
 ## License
 

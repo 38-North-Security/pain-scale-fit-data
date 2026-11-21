@@ -2,40 +2,39 @@
 
 This is the factor dossier for criticality, the first of the eight factors that FedRAMP 20x rule VER-EVA-EFA
 names (the rule's earlier identifier was FRR-VDR-10). Section 6.1 of the white paper The PAIN Scale
-summarizes it. Each constant carries a class from section 1.1 of the white paper. This file calls the
-first class "fitted": the value was fit to a labeled set by a procedure a reader can re-run. The fit record
-(FIT_RECORD.md) holds that procedure.
+summarizes it. Each constant carries a class from Section 1.1 of the white paper. This file calls the
+first class "fitted": the value was fitted to a labeled set by a procedure that a reader can rerun. The fit
+record (FIT_RECORD.md) holds that procedure.
 
 ## Definition
 
-FedRAMP asks how critical the affected part of the cloud service offering is. VER reads criticality as the
-value of the asset the finding sits on, not as a property of the vulnerability. Assets fall into seven
-classes. Each class carries two things, and they do separate jobs:
+FedRAMP asks how critical the affected part of the cloud service offering is. The model reads criticality
+as the value of the asset that the finding is on, not as a property of the vulnerability. An asset can
+carry one or more of seven classifications. Each classification carries two things, which have separate
+functions:
 
-1. A classification offset. It moves the adjusted scalar at step 2 of the impact calculation.
-2. Confidentiality, integrity and availability requirements (CR/IR/AR), from FIPS 199 reasoning. They feed
-   only the breadth ceiling at step 11, and never act as a second discount below the severity word.
+1. A classification offset. It is added to the adjusted score at step 2 of the rating calculation.
+2. Confidentiality, integrity and availability requirements (CR, IR and AR), from FIPS 199 reasoning. They
+   set the agency-count ceiling at step 11, and they never lower a rating below the one-agency rating that
+   the severity level gives.
 
-An earlier design let CR/IR/AR cap the rating outright, a second discount on top of the offset the panel had
-already seen. Golden vector G49, an unauthenticated KEV remote code execution on an ancillary segmented
-asset, has the panel consensus disruptive; the old cap held it at N2, and the current rule replaced the cap.
+The confidentiality requirement of the winning classification also decides whether the two declared-fact
+terms apply (step 6).
 
 ## Data source
 
-- Classification assignments on assets and asset groups. The winning offset is the largest across the
-  assignments, and a direct asset assignment overrides group assignments.
-- The default class table below, which a tenant can edit. Under the fitted configuration (the tables,
-  signals and terms the fit ran with), an edit trips the integrity guard and recalculation fails closed.
-- CR/IR/AR, resolved for each axis by one five-step rule. The first step that gives a value wins: the
-  asset's own override; the strictest override across its groups; the highest value among its
-  classifications (its direct assignments if it has any, else the union of its groups' assignments); the
-  system's FIPS 199 categorization in the active risk profile; a moderate default. The score, the display
-  and ingest all use this one rule.
-- Scores recompute when a countermeasure, vulnerability, asset or asset group changes, and once a night.
+- Classification assignments on assets and asset groups. A classification assigned to the asset directly
+  takes precedence over one assigned through a group. Among the remaining classifications, the one with the
+  largest offset applies, and it is the winning classification.
+- The classification table in this file.
+- The requirements, resolved separately for confidentiality, integrity and availability from the first of
+  five sources that has a value: an override set on the asset; the strictest override among the groups
+  that contain the asset; the highest value among the classifications of the asset; the FIPS 199
+  categorization of the system; Moderate.
 
 ## Formula
 
-| Class | Offset | CR / IR / AR |
+| Classification | Offset | CR / IR / AR |
 |---|---|---|
 | Boundary Asset | +2.5 | High / High / Moderate |
 | ID, Secrets & Control | +2.0 | High / High / High |
@@ -45,86 +44,95 @@ asset, has the panel consensus disruptive; the old cap held it at N2, and the cu
 | Non-Fed Processing | -1.0 | Low / Moderate / Moderate |
 | Ancillary | -2.0 | Low / Low / Low |
 
-The ladder centers on Fed Processing at 0.0, where a finding rates by its own CVSS score alone. The top is
-+2.5 and the bottom is -2.0, so asset value can raise a rating further than it can lower one. On the current
-path a positive offset is multiplied by the finding's own severity divided by 10, clamped to 0 to 1, and a
-negative offset applies in full. On the legacy path every offset applies in full.
+Fed Processing has the neutral value 0.0, at which a finding is rated by its own base score. The highest
+offset is +2.5 and the lowest is -2.0, so asset value can raise the adjusted score further than it can
+lower it. A positive offset is multiplied by the base score divided by 10, and a negative offset is added
+in full.
 
-CR/IR/AR collapse to a grade: High on two or more axes is 5, exactly one High is 4, a Moderate high-water
-mark is 3, all Low is 2. Grade 5 permits N5, 4 permits N4, 3 permits N3 and 2 permits N2. The rating is the
-larger of the one-agency rating and the smaller of the breadth-lifted rating and the ceiling (section 4 of
-the white paper). The KEV floor applies after the ceiling and overrides it (see the known-threats dossier).
+The requirements give a grade: High on two or more objectives is 5, High on exactly one objective is 4, no
+objective High and at least one Moderate is 3, and all objectives Low is 2. Grade 5 permits N5 for more
+than one agency, grade 4 permits N4, grade 3 permits N3 and grade 2 permits N2. The rating is the larger of
+the one-agency rating and the smaller of the multi-agency rating and the ceiling (Equation 7 of the white
+paper). The KEV minimum rating is applied after the ceiling and takes precedence over it (see the
+known-threats dossier).
 
-## Provenance of every constant
+## Class of every constant
 
-- The three word thresholds: fitted. They are 0.1095, 0.3083 and 0.4924 on the normalized scalar, with a
+- The three thresholds: fitted. They are 0.1095, 0.3083 and 0.4924 on the normalized score, with a
   normalizing maximum of 21.0. The fit record holds the labels, the fit and its statistics.
-- The scaling rule: fitted. A sweep compared seven candidate rules. The positive-only family won with
-  ordinal loss 10 against 11 and zero under-calls, and linear was chosen as the simplest tied curve.
+- The scaling rule: selected by a parameter sweep over seven candidate rules. The rules that scale positive
+  offsets only gave ordinal loss 10 against 11 and no underestimate, and the linear curve was selected as
+  the simplest of them.
 - The seven offset sizes: asserted. Each has a recorded rationale for its sign and its place in the order,
-  and none has a derivation for its size: 2.5 against 3.0 for Boundary Asset has no basis. The golden set
-  checks the sizes only in combination. The fit record states the decision not to fit them.
+  and none has a derivation for its size: 2.5 against 3.0 for Boundary Asset has no basis. The main labeled
+  set tests the sizes only in combination. The fit record states the decision not to fit them.
 
-| Class | Rationale |
+| Classification | Rationale |
 |---|---|
-| Boundary Asset | Blast radius plus simultaneity: a compromised trust-zone chokepoint reaches everything behind it at once. |
-| ID, Secrets & Control | Direct access: compromise yields credentials or control outright, with no further pivot. |
-| Multi-Tenant Federal Data Store | Cross-tenant scale: one compromise exposes many tenants' federal data. |
-| Single-Tenant Federal Data Store | Real federal data with a bounded blast radius: one tenant's worth. |
-| Fed Processing | Context-dependent: impact rides on the finding itself. The neutral middle. |
-| Non-Fed Processing | Pivot-only value: no federal data on the asset. Its worth to an attacker is as a stepping stone. |
-| Ancillary | No meaningful pathway to federal data or control. |
+| Boundary Asset | Compromise gives access to every asset behind a trust-zone boundary at once. |
+| ID, Secrets & Control | Compromise gives credentials or control directly. |
+| Multi-Tenant Federal Data Store | One compromise exposes the federal data of many tenants. |
+| Single-Tenant Federal Data Store | Federal data of one tenant only. |
+| Fed Processing | Impact depends on the finding itself. Neutral value. |
+| Non-Fed Processing | No federal data. Value only as a point from which to reach other assets. |
+| Ancillary | No meaningful path to federal data or control. |
 
-- Two orderings are open to expert review: the ladder ranks a chokepoint's reach (+2.5) above direct
-  credential access (+2.0); and the -1.0 for Non-Fed Processing assumes that reachability and proximate
-  vulnerabilities already score an asset's value as a stepping stone. If they do not, the -1.0 removes
-  value that no other factor adds back.
-- The CR/IR/AR triples: asserted, from FIPS 199 reasoning. Boundary Asset, for example, carries High
-  confidentiality and integrity although it holds no federal data, on the pivot rationale. No per-value
-  rationale table exists for the triples.
-- The grade collapse and the ceiling mapping: asserted. Their falsifiable anchor is the guarantee they keep:
-  an all-Low asset can never reach N5 by agency breadth alone. The panel never saw the ceiling.
-- No floor under the low-asset discount. A floor was proposed, because a remote code execution on a
-  low-value asset is still serious. G132, a severe finding on a low-value segmented asset, came back
-  unanimous narrow, the word the discounted score gives. That is consistency with the fit, from the same
-  panel, not an independent check. An example that contradicts G132 reopens the question.
+- Two orderings are open to expert review. The first ranks the reach of a boundary asset (+2.5) above
+  direct access to credentials and control (+2.0). The second is the -1.0 for Non-Fed Processing, which
+  assumes that the reachability and proximate factors already score the value of an asset as a point from
+  which to reach other assets. If they do not, the -1.0 removes value that no other factor adds.
+- The requirements of each classification: asserted, from FIPS 199 reasoning. Boundary Asset, for example,
+  carries High confidentiality and integrity although it holds no federal data, because its compromise
+  gives access to the assets behind it. No rationale is recorded for each single value.
+- The grades and the ceiling: asserted. Their falsifiable anchor is the property that an asset whose
+  requirements are all Low cannot reach N5 through its agency count. The panel labeled severity levels and
+  never ratings, so the fit does not test the ceiling.
+- Negative offsets apply in full, with no minimum other than the KEV minimum rating. A minimum was
+  proposed, because a remote code execution on a low-value asset is still serious. Probe finding G132, a
+  severe finding on a low-value segmented asset, was unanimous Narrow, the severity level that its score
+  gives. That result is consistent with the fit and comes from the same panel, so it is not an independent
+  check. A finding that contradicts G132 reopens the question.
 
-## Overlap with every other signal
+## Overlap with every other input
 
-- CR/IR/AR against the offset: only the offset carries asset value at the word level.
-- Reachability: the tier measures network position, not asset value. A public boundary appliance takes
-  both the Boundary Asset offset and the Public-Unauthenticated tier offset.
+- Requirements and offset: only the offset carries asset value into the severity level.
+- Reachability: the exposure tier measures network position, not asset value. A public boundary appliance
+  receives both the Boundary Asset offset and the Public-Unauthenticated tier offset.
 - Exploitability, privilege, known threats and proximate vulnerabilities: their offsets are evidence about
-  the finding or its neighbors and are never scaled by severity, so asset value cannot amplify them. The
-  KEV floor overrides the ceiling: active exploitation outweighs asset value.
-- Agency breadth enters only through the word-to-N mapping, and the ceiling limits exactly that lift.
-- The public-data-exposure and cross-tenant terms read the winning classification's High confidentiality
-  requirement as a gate, not as a second offset.
-- Countermeasure credit scales the whole adjusted scalar after the offsets and does not read the class.
+  the finding or about the other findings on the asset. They are never multiplied by the base score, so
+  asset value cannot increase them. The KEV minimum rating takes precedence over the ceiling, because
+  active exploitation outweighs asset value.
+- The agency count enters only through the rating table, and the ceiling limits only the multi-agency
+  column of that table.
+- The public-data-exposure term and the cross-tenant data-access term read the High confidentiality
+  requirement of the winning classification as a condition, not as a second offset.
+- Countermeasure credit multiplies the whole adjusted score after the offsets and does not read the
+  classification.
 - Detectability and prevalence do not change the score.
 
 ## Position against the public frameworks
 
-- CVSS Environmental metrics use CR/IR/AR as multipliers on the impact sub-scores. VER uses them as a breadth
-  ceiling, and carries asset value as an additive offset that can be audited step by step in the trace.
-- SSVC: Mission Impact and Human Impact are the closest analogue. VER matches their intent on a continuous
-  scale rather than as a branch in a decision tree.
-- EPSS takes no asset-value input, and VER keeps asset value out of its exploitability signals too.
-- CISA KEV due dates ignore asset criticality. The remediation matrix has no asset-value axis either.
-- FIPS 199 and NIST SP 800-60 are the source of the CR/IR/AR vocabulary and the high-water-mark idea.
+- CVSS Environmental metrics use the confidentiality, integrity and availability requirements as
+  multipliers on the impact sub-scores. The model uses them to set the agency-count ceiling, and carries
+  asset value as an additive offset with a stated maximum.
+- SSVC: Mission Impact and Human Impact are the closest analogue. The model follows their intent on a
+  continuous score, not in a decision tree.
+- EPSS takes no asset-value input, and the model keeps asset value out of its exploitability offsets.
+- CISA KEV due dates do not depend on asset criticality. The Remediation Timeframe Matrix has no
+  asset-value axis.
+- FIPS 199 and NIST SP 800-60 are the source of the requirement vocabulary and of the rule that takes the
+  highest value.
 
-## Disclosed limits
+## Limits
 
-1. The offset sizes, the CR/IR/AR triples, the grade collapse and the ceiling mapping are asserted. Only
-   the thresholds and the scaling rule are fitted.
-2. Classification assignments, requirement overrides and agency counts are ordinary tenant data that move
-   ratings and deadlines. The integrity guard hashes the tables, not the assignments. A later downgrade is a
-   matter for integrity monitoring, not for the score.
-3. A direct asset tag overrides a more-critical group tag, and nothing flags it.
+1. The offset sizes, the requirements of each classification, the grades and the ceiling are asserted. Only
+   the thresholds are fitted, and the scaling rule was selected by a parameter sweep.
+2. The operator enters classification assignments, requirement overrides and agency counts. Each changes
+   ratings and deadlines, and the model does not verify them.
+3. A classification assigned to an asset directly overrides a more critical classification assigned
+   through a group.
 4. The panel is four prompted AI-model personas, not four humans, and the accountable scoring owner ruled
    the 2-2 splits. The fit record states this in full.
-5. On the legacy path the offsets apply in full, so the over-weighting the scaling rule fixes is present
-   there. The legacy cap on unsupported N5 ratings bounds its worst case.
-6. An asset that serves no agency gets a simulated rating, computed as for one agency and labeled
-   simulated (section 3, step 10 of the white paper). A setting, off by default, decides whether an asset
-   can record zero agencies.
+5. An asset that serves no agency receives a simulated rating, computed with an agency count of one and
+   labeled simulated (Section 3.1, Step 10 of the white paper). The basis is a FedRAMP staff reply, not rule
+   text.
