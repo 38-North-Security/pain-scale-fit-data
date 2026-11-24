@@ -26,7 +26,7 @@ Table 1. Terms used in this record.
 | Ordinal loss | The sum over all findings of the number of severity levels between the predicted level and the panel label. |
 | Leave-one-out accuracy | The share of findings that classify exactly when each finding in turn is omitted and the thresholds are fitted to the remaining findings. |
 | Fit rule | A labeled set that no thresholds can fit requires a change to the model, never a changed label or a wider tolerance. |
-| Class | One of the classes that Section 1.1 of the white paper defines. This record calls the first class "fitted". |
+| Class | One of the classes that Section 2.4 of the white paper defines. This record calls the first class "fitted". |
 
 ## Panel
 
@@ -147,16 +147,13 @@ in score and above it in label, which no monotone thresholds can fit. G132 (a se
 segmented asset) was unanimous Narrow, the severity level that its score gives. G133 and G134, which differ
 only in an exposed or hidden version banner, both had the panel label Disruptive. G135, the highest score
 that the offsets produce with no exploitation evidence, was unanimous Debilitating. G129 (a CVSS vector
-with no base score) and G130 (a declared misconfiguration that reports a port) carry adjusted scores
-computed before two changes to how the scoring code reads its inputs, both near zero. Both were labeled
+with no base score) and G130 (a declared misconfiguration that reports a port) were both labeled
 Debilitating, unanimously.
 
-The model as the white paper specifies it gives these two findings other scores. G129 takes its base score
-from its vector, has an adjusted score of 13.985 and classifies Debilitating, its panel label. G130 takes
-the misconfiguration substitute base score, as G131 does, has an adjusted score of 10.05 and classifies
-Disruptive. Its panel label is Debilitating, so the model underestimates G130 by one severity level. The
-other six probe findings classify at their panel labels. These two scores are computed from Section 3.1 of
-the white paper, and the published records of G129 and G130 are unchanged.
+G129 takes its base score from its vector, has an adjusted score of 13.985 and classifies Debilitating, its
+panel label. G130 takes the misconfiguration substitute base score, as G131 does, has an adjusted score of
+10.05 and classifies Disruptive. Its panel label is Debilitating, so the model underestimates
+G130 by one severity level. The other six probe findings classify at their panel labels.
 
 ## Constrained Fit Without a Cross-Tenant Term
 

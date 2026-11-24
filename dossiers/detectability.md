@@ -2,7 +2,7 @@
 
 This dossier documents the treatment of detectability, one of the eight factors that FedRAMP 20x rule
 VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10). Section 6.4 of the white paper
-The PAIN Scale summarizes it. Its class is "carried by an adjacent factor" (Section 1.1 of the
+The PAIN Scale summarizes it. Its class is "carried by an adjacent factor" (Section 2.4 of the
 white paper): the factor has no term of its own, because other factors already score the parts of
 it that can be scored. This dossier is the survey behind that class.
 

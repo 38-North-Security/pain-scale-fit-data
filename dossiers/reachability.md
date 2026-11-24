@@ -2,7 +2,7 @@
 
 This dossier documents the treatment of reachability, the second of the eight factors that FedRAMP 20x rule
 VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10). Section 6.2 of the white paper The PAIN
-Scale summarizes it. Each constant carries a class from Section 1.1 of the white paper. This dossier calls
+Scale summarizes it. Each constant carries a class from Section 2.4 of the white paper. This dossier calls
 the first class "fitted": the value was fitted to a labeled set by a procedure that a reader can rerun. The
 fit record (FIT_RECORD.md) holds that procedure.
 

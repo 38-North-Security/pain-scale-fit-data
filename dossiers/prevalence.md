@@ -2,7 +2,7 @@
 
 This dossier documents the treatment of prevalence, one of the eight factors that FedRAMP 20x rule
 VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10). Section 6.5 of the white paper
-The PAIN Scale summarizes it. Its class is justified (Section 1.1 of the white paper): every
+The PAIN Scale summarizes it. Its class is justified (Section 2.4 of the white paper): every
 constant is a judgment value with a stated derivation, a falsifiable check and a review interval.
 No fit is claimed.
 

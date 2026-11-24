@@ -2,7 +2,7 @@
 
 This dossier documents the treatment of proximate vulnerabilities, one of the eight factors that
 FedRAMP 20x rule VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10). Section 6.7 of
-the white paper The PAIN Scale summarizes it. Every constant here is asserted (Section 1.1 of the
+the white paper The PAIN Scale summarizes it. Every constant here is asserted (Section 2.4 of the
 white paper): its sign and order are reasoned and published, and its size is not derived. The fit
 record (FIT_RECORD.md) holds the threshold fit, which was run with these constants in place.
 

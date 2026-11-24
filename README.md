@@ -123,11 +123,6 @@ unchanged below their title line.
 The ruling file of the main labeled set is `adjudication.json`. The adversarial set is part of the
 main labeled set, and its own files remain as the record of its labeling round.
 
-Probe findings G129 and G130 carry adjusted scores computed before two changes to how the scoring
-code reads its inputs. The probe set is never included in a fit, so no fitted figure depends on
-these scores. The fit record states the scores that the model as specified gives the two findings,
-and that the model underestimates G130 by one severity level.
-
 ## Labeling Panel
 
 The panel is four prompted AI-model personas: a strict third-party assessor (`3pao`), a mission

@@ -16,8 +16,8 @@
     "has_rce_plus_lpe": false,
     "is_stale": false,
     "scanner_severity": "critical",
-    "adjusted": 1,
-    "normalized": 0.047619047619047616
+    "adjusted": 13.985,
+    "normalized": 0.665952380952381
   },
   {
     "id": "G130",
@@ -39,8 +39,8 @@
     "port": 5432,
     "protocol": "TCP",
     "misconfiguration": true,
-    "adjusted": -0.75,
-    "normalized": 0
+    "adjusted": 10.05,
+    "normalized": 0.4785714285714286
   },
   {
     "id": "G131",
