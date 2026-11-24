@@ -94,6 +94,11 @@ sweep over the size of the cross-tenant data-access term, and the fits of the tw
 scores. They require the scoring code, which is not published. Each `*_vectors.json` file records
 the adjusted score that the scoring code produced.
 
+The fit record also reports a baseline: thresholds fitted to the CVSS base score alone. To recompute
+it, replace the adjusted score of each finding of the main labeled set with its base score, replace
+the normalized score with the base score divided by 21.0, and run the fit. The tests do not assert
+the baseline figures.
+
 ## Files
 
 Table 4 lists the contents of the repository. The sets other than the main labeled set are
@@ -120,7 +125,8 @@ main labeled set, and its own files remain as the record of its labeling round.
 
 Probe findings G129 and G130 carry adjusted scores computed before two changes to how the scoring
 code reads its inputs. The probe set is never included in a fit, so no fitted figure depends on
-these scores.
+these scores. The fit record states the scores that the model as specified gives the two findings,
+and that the model underestimates G130 by one severity level.
 
 ## Labeling Panel
 

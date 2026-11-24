@@ -116,7 +116,8 @@ thresholds could correct:
   adjusted score of 10.5625, 0.13 below the Debilitating threshold, against a unanimous Debilitating.
 
 Two changes followed. The misconfiguration substitute base score (9.0, 6.0, 2.0, 0) applies to a declared
-misconfiguration with no CVSS score and no port. Its medium value is 6.0, not 5.0, because any medium value
+misconfiguration with no CVSS score and no CVSS vector, when the exposure substitute base score does not
+apply. Its medium value is 6.0, not 5.0, because any medium value
 at or below 5.05 leaves G110 Minimal, and 6.0 puts it at 3.25, inside Narrow with margin on both sides. The
 public-data-exposure term (+0.5) raises G106 to 11.0625, Debilitating. The result was 16 exact matches, the
 same six overestimates, no underestimate, and no change to the 102 findings fitted before. One kind of
@@ -148,13 +149,21 @@ only in an exposed or hidden version banner, both had the panel label Disruptive
 that the offsets produce with no exploitation evidence, was unanimous Debilitating. G129 (a CVSS vector
 with no base score) and G130 (a declared misconfiguration that reports a port) carry adjusted scores
 computed before two changes to how the scoring code reads its inputs, both near zero. Both were labeled
-Debilitating.
+Debilitating, unanimously.
+
+The model as the white paper specifies it gives these two findings other scores. G129 takes its base score
+from its vector, has an adjusted score of 13.985 and classifies Debilitating, its panel label. G130 takes
+the misconfiguration substitute base score, as G131 does, has an adjusted score of 10.05 and classifies
+Disruptive. Its panel label is Debilitating, so the model underestimates G130 by one severity level. The
+other six probe findings classify at their panel labels. These two scores are computed from Section 3.1 of
+the white paper, and the published records of G129 and G130 are unchanged.
 
 ## Constrained Fit Without a Cross-Tenant Term
 
 A constrained search over the merged 94 findings looked for thresholds that meet acceptance bars fixed in
 advance: no underestimate, at most 12 misclassified findings, ordinal loss at most 14, and leave-one-out
-accuracy not below training accuracy. No such thresholds exist. The best constrained result is the
+accuracy not below training accuracy. The values 12 and 14 are 2 findings and 4 levels above the result of
+the initial fit. The authors chose them, and no derivation of them was recorded. No such thresholds exist. The best constrained result is the
 thresholds 0.1438, 0.3673 and 0.3673, which make the Disruptive and Debilitating thresholds equal in order
 to classify G126. Table 6 compares this result with the acceptance bars. The program prints this verdict as
 FIT BREAKS, and the thresholds were not changed. The cause is a property of CVSS: the vector cannot
@@ -214,6 +223,23 @@ Exposure finding G96 became a one-level overestimate (Disruptive predicted Debil
 Debilitating threshold was lowered. A larger T in the passing range would avoid it, but the smallest-passing
 rule was kept. The tests assert the result for G96, so it cannot become an underestimate without a failed
 test.
+
+## Baseline: Base Score Alone
+
+A baseline fits three thresholds to the CVSS base score alone, with the same fitting code and the same
+panel labels. Table 9 gives the result. On the 94 findings, the offsets and the declared-fact terms account
+for 13 further exact matches and for the removal of every underestimate.
+
+Table 9. Thresholds fitted to the base score alone.
+
+| Fit | First 90 findings | All 94 findings |
+|---|---|---|
+| Without the zero-underestimate rule | 71 of 90 exact (78.9%) | 71 of 94 exact (75.5%), ordinal loss 24, 8 underestimates, leave-one-out accuracy 69.1% |
+| Under the zero-underestimate rule | 58 of 90 exact (64.4%) | 25 of 94 exact (26.6%) |
+
+The baseline is recomputed by replacing the adjusted score of each finding of the main labeled set with its
+base score, replacing the normalized score with the base score divided by 21.0, and running the fit. The
+tests do not assert the baseline figures.
 
 ## Scope of the Fit
 
@@ -281,3 +307,10 @@ panel labels. The decision is reopened when any of the following occurs:
 11. Declared facts are not verified by the equation. The misconfiguration substitute and the two
     declared-fact terms read facts that the scan source declares. An undeclared cross-tenant read is scored
     as if the fact were absent, which underestimates it.
+12. The labeled findings are scenarios that the authors wrote. They are not a sample of findings observed
+    in scans, so the fit figures do not estimate accuracy on a population of real findings.
+13. The model underestimates one probe finding. G130 has a unanimous Debilitating panel label and
+    classifies Disruptive. The probe set is outside the fit, so the no-underestimate condition did not
+    apply to it.
+14. The acceptance bars of the constrained fit, 12 misclassified findings and ordinal loss 14, are values
+    that the authors chose, with no recorded derivation.

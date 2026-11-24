@@ -42,8 +42,8 @@ countermeasure credit computed over the human-approved countermeasures only (Sec
 of the white paper):
 
 - Validated credit below 0.50: the minimum is N4.
-- Validated credit of at least 0.50: the minimum is the rating that the credit supports, and never
-  lower than N2.
+- Validated credit of at least 0.50: the minimum is N2. The finding receives the rating computed with
+  the applied credit, but not lower than N2.
 
 N4 is the default value. A deployment of the product can set another value or disable the
 minimum, and the white paper specifies the default.
