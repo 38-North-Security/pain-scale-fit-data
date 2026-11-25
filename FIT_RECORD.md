@@ -160,7 +160,7 @@ G130 by one severity level. The other six probe findings classify at their panel
 A constrained search over the merged 94 findings looked for thresholds that meet acceptance bars fixed in
 advance: no underestimate, at most 12 misclassified findings, ordinal loss at most 14, and leave-one-out
 accuracy not below training accuracy. The values 12 and 14 are 2 findings and 4 levels above the result of
-the initial fit. The authors chose them, and no derivation of them was recorded. No such thresholds exist. The best constrained result is the
+the initial fit. The author chose them, and no derivation of them was recorded. No such thresholds exist. The best constrained result is the
 thresholds 0.1438, 0.3673 and 0.3673, which make the Disruptive and Debilitating thresholds equal in order
 to classify G126. Table 6 compares this result with the acceptance bars. The program prints this verdict as
 FIT BREAKS, and the thresholds were not changed. The cause is a property of CVSS: the vector cannot
@@ -304,10 +304,10 @@ panel labels. The decision is reopened when any of the following occurs:
 11. Declared facts are not verified by the equation. The misconfiguration substitute and the two
     declared-fact terms read facts that the scan source declares. An undeclared cross-tenant read is scored
     as if the fact were absent, which underestimates it.
-12. The labeled findings are scenarios that the authors wrote. They are not a sample of findings observed
+12. The labeled findings are scenarios that the author wrote. They are not a sample of findings observed
     in scans, so the fit figures do not estimate accuracy on a population of real findings.
 13. The model underestimates one probe finding. G130 has a unanimous Debilitating panel label and
     classifies Disruptive. The probe set is outside the fit, so the no-underestimate condition did not
     apply to it.
 14. The acceptance bars of the constrained fit, 12 misclassified findings and ordinal loss 14, are values
-    that the authors chose, with no recorded derivation.
+    that the author chose, with no recorded derivation.

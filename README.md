@@ -114,6 +114,7 @@ Table 4. Contents of the repository.
 | `data/golden_labeling_sheet.md` and one such file per other set | The sheets that the personas labeled, with the score withheld |
 | `data/golden_labels.template.json` and one such file per other set | Empty label templates, one per set |
 | `FIT_RECORD.md` | The fit record: procedure, results, the rulings on 2-2 splits, the refit and the limitations |
+| `VALIDATION_PLAN.md` | The validation plan: the method and the acceptance criteria of each study that tests a limit of the fit |
 | `dossiers/` | One dossier for each of the eight FedRAMP evaluation factors |
 | `*.go` | The fitting code and its tests |
 
@@ -142,4 +143,4 @@ Table 5. Licenses.
 | Material | License | File |
 |---|---|---|
 | Go source (`*.go`) and `go.mod` | Apache License 2.0 | `LICENSE` |
-| `data/`, `dossiers/`, `FIT_RECORD.md` and this README | Creative Commons Attribution 4.0 International (CC BY 4.0) | `LICENSE-DATA` |
+| `data/`, `dossiers/`, `FIT_RECORD.md`, `VALIDATION_PLAN.md` and this README | Creative Commons Attribution 4.0 International (CC BY 4.0) | `LICENSE-DATA` |

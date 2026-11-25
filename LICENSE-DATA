@@ -8,7 +8,7 @@ This license applies to:
   - every file under data/ (the vectors, ratings, adjudication records,
     labeling sheets and label templates);
   - every file under dossiers/;
-  - FIT_RECORD.md and README.md.
+  - FIT_RECORD.md, VALIDATION_PLAN.md and README.md.
 
 The Go source files (*.go) and go.mod are licensed under the Apache License,
 Version 2.0. See LICENSE.
