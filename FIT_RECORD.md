@@ -92,7 +92,8 @@ and are overestimates. No label was changed.
 
 ## Exposure Set
 
-The exposure set holds twelve internet-exposed findings with no CVSS score (G91 to G102). Fleiss kappa was
+The exposure set holds twelve findings with no CVSS score (G91 to G102). Eleven are internet-exposed, and
+G101 is on an internal-routable asset. Fleiss kappa was
 0.944, with three findings at each severity level and no 2-2 split. Without a substitute base score these
 findings scored near zero, and the best thresholds fit 3 of 12. Under the fit rule the model gained the
 exposure substitute base score: 9.0 for a reported severity of critical or high, 5.0 for medium, 2.0 for
@@ -245,8 +246,9 @@ misconfiguration substitute base score. A panel label set only the medium value 
 substitute, 6.0, and its other three values are those of the exposure substitute. The parameter sweep of the
 initial fit selected the scaling rule. The public-data-exposure term is asserted, because a labeled set
 required the term to exist but did not determine its size. The cross-tenant data-access term is
-author-adjudicated (Limitations, item 3). Six constants or groups of constants are asserted: every offset
-size, the rating table, the agency-count ceiling, the KEV minimum rating and its relaxation, the maximum
+author-adjudicated (Limitations, item 3). The rating table is transcribed from the rule
+VER-EVA-EPA. Five constants or groups of constants are asserted: every offset
+size, the agency-count ceiling, the KEV minimum rating and its relaxation, the maximum
 countermeasure credit (0.90) and the unapproved-credit limit (0.50). The LEV cutoff and the prevalence
 bucket boundaries are justified. The fit sets where the four severity levels fall on the adjusted score
 given the offset tables. It establishes nothing about the tables or about any step after the severity

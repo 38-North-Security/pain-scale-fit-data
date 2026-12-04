@@ -59,8 +59,8 @@ Prevalence does not enter the adjusted score, the severity level, the rating or 
 The bucket boundaries 0.01, 0.05, 0.20 and 0.50 are justified. Observed prevalence ratios are
 concentrated near zero. Most CVEs affect one host, one image or one small service, and only a
 base-image or platform-wide CVE comes near the whole inventory. Evenly spaced boundaries at 0.2,
-0.4, 0.6 and 0.8 would place nearly every CVE in bucket 1. Logarithmically spaced boundaries
-place the bounds where the values are. The values are round numbers chosen so that each bound
+0.4, 0.6 and 0.8 would place nearly every CVE in bucket 1. Boundaries that are closer together
+near zero place the bounds where the values are. The values are round numbers chosen so that each bound
 can be stated in plain words ("more than one in five active assets"). No industry-validated
 prevalence scale exists to fit against.
 

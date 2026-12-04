@@ -11,7 +11,7 @@ later result with the criteria that were set for it.
 
 The following rules were fixed before any study began.
 
-1. The model is frozen at version 1.0 of the paper. The thresholds, the offsets, the declared-fact
+1. The model is frozen at version 1.3 of the paper. The thresholds, the offsets, the declared-fact
    terms, the substitute base scores and the normalizing maximum keep the values that the paper states.
    Study 4 computes scores under other offset values in order to compare them with the frozen values.
    Those computations change no constant of the model.
