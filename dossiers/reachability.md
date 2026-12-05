@@ -98,8 +98,9 @@ so they carry no class. The cells were checked against the rule text.
   offset is then added to it as to a CVSS base score. On a Public-Unauthenticated asset both express
   internet exposure. Ten of the twelve exposure findings are on Public-Unauthenticated assets, so the fit
   covered that case.
-- Misconfiguration substitute: it cannot apply together with the exposure substitute, because one requires
-  a reported port and the other requires none.
+- Misconfiguration substitute: it cannot apply together with the exposure substitute, because it applies
+  only when the exposure substitute does not. A declared misconfiguration that reports a port receives the
+  misconfiguration substitute unless a scanner observed that the finding is internet-reachable.
 - Exploitability: reachability changes the deadline only for a finding that is likely exploitable. The two
   determinations are the two column axes that FedRAMP defines.
 - Known threats, privilege and proximate vulnerabilities: none reads reachability.

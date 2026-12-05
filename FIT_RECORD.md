@@ -300,8 +300,8 @@ panel labels. The decision is reopened when any of the following occurs:
    inputs that the product derives from real scan data match the inputs that the model specifies.
 10. Countermeasure credit is not tested by the fit. The applied credit is min(credit, max(0.50, validated
     credit)), and the credit is capped at 0.90. Credit from countermeasures that no person has approved can
-    reach 0.50 on a finding not listed in KEV, which can lower its severity level by one and lengthen its
-    deadline. The equation does not verify that a countermeasure is deployed or covers the asset. No
+    reach 0.50 on a finding not listed in KEV, which can lower the finding by up to two severity levels and
+    lengthen its deadline. The equation does not verify that a countermeasure is deployed or covers the asset. No
     labeled finding has a countermeasure, so no fit tests 0.50 or 0.90.
 11. Declared facts are not verified by the equation. The misconfiguration substitute and the two
     declared-fact terms read facts that the scan source declares. An undeclared cross-tenant read is scored

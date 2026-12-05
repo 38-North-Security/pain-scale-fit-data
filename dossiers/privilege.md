@@ -43,11 +43,11 @@ UI:R receives -0.5 and -0.5, -1.0 in total. The offsets in Table 1 change the ad
 
 ## Class of Each Constant
 
-The offsets of +0.5 for PR:N and -0.5 for PR:H are asserted. An offset of 0.5 is about a quarter of
+The offsets of +0.5 for PR:N and -0.5 for PR:H are asserted. An offset of 0.5 is about an eighth of
 the width of a severity level in adjusted-score units. The two are symmetric. Two alternatives
 were rejected. The weighting of PR inside CVSS adds nothing, because it is already in the base
-score. A larger +1.0 would let privilege alone move a finding across a whole severity level
-without other evidence.
+score. A larger +1.0 would let privilege alone move a finding by about a quarter of the width of a
+severity level without other evidence.
 
 The offset of 0.0 for PR:L is the explicit neutral value. It is stated so that the treatment of
 every PR value is visible.

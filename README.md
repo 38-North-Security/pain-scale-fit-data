@@ -1,8 +1,8 @@
 # PAIN Scale Fit Data
 
 This repository holds the labeled sets, the tie rulings, the fit record, the factor dossiers and
-the code that fits the three PAIN Scale thresholds to the panel labels. It supports two primary use cases as of 1.0: a
-check of the published threshold figures, and a fit of new thresholds to the same labels.
+the code that fits the three PAIN Scale thresholds to the panel labels. It supports two uses: a check
+of the published threshold figures, and a fit of new thresholds to the same labels.
 
 The white paper The PAIN Scale specifies the model, and this repository uses the terms of that
 paper. VER is the product that implements the model. The identifiers of the FedRAMP rule family
