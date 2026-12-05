@@ -53,11 +53,18 @@ of the rating calculation. The flag exists only on KEV entries, so every finding
 +0.25 also has the minimum rating. The offset places a finding associated with ransomware above
 other KEV findings.
 
-For a finding in the KEV catalog, the deadline calculation recomputes the rating from the same
-adjusted score with the credit set to zero, so countermeasure credit does not lengthen its
-deadline. The deadline is the earlier of the matrix date and the CISA due date. When a KEV entry
-has no published due date, the matrix date is used. For a finding that is not in the KEV catalog,
-the matrix reads the rating computed with the applied credit.
+The deadline matrix reads the rating computed with the applied credit, for a finding in the KEV
+catalog and for a finding that is not. Unapproved credit counts toward the applied credit up to the
+limit of 0.50, so a KEV finding rated above its minimum rating can move down to that minimum, and
+its deadline follows the rating. Unapproved credit does not lower a KEV finding below its minimum
+rating, for two reasons. The minimum relaxes only on validated credit of at least 0.50. Once the
+validated credit reaches 0.50, the applied credit equals the validated credit, so unapproved credit
+adds nothing to the relaxed rating. The second reason holds because the limit on unapproved credit
+(0.50) is not above the validated credit that relaxes the minimum (0.50). Without that validated
+credit, the deadline of a KEV finding is therefore no later than the matrix date of the minimum
+rating. For a finding in the KEV catalog, the deadline is the earlier of the matrix date and the CISA due date, so no credit moves the
+deadline past the CISA due date. When a KEV entry has no published due date, the matrix date is
+used.
 
 ## Class of Each Constant
 
@@ -118,12 +125,14 @@ decision not to fit the offset sizes and the three events that reopen it.
 2. A vulnerability exploited in the wild but not listed in KEV receives no minimum rating. The EPSS
    offset is the only other evidence that can raise it.
 3. The model does not read how a KEV-listed vulnerability is exploited. For a KEV-listed finding,
-   the deadline calculation therefore sets all countermeasure credit to zero, and the minimum
-   rating ignores all unapproved credit. Both rules include the credit of a countermeasure that
-   blocks the known method of exploitation.
+   unapproved credit can lower the rating only as far as the minimum rating, and the deadline
+   follows the rating. Only validated credit of at least 0.50 relaxes the minimum, and the CISA
+   due date bounds the deadline whatever the credit. These rules treat the credit of a
+   countermeasure that blocks the known method of exploitation like any other credit.
 4. The ransomware campaign rule compares the text of a CISA field. A change in CISA's vocabulary
    would change the offset.
 5. The operator enters the KEV minimum rating setting, and a change to it changes the rating of
    every KEV finding.
-6. Unapproved credit of up to 0.50 can lower the rating of a finding that is not listed in KEV. The
-   fit record states the credit limits in full.
+6. Unapproved credit of up to 0.50 can lower the rating, and so lengthen the deadline, of a finding
+   that is not listed in KEV, and of a KEV-listed finding rated above its minimum rating. The fit
+   record states the credit limits in full.
