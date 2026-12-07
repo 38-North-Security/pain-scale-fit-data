@@ -91,7 +91,8 @@ Table 3. Names in the files and in the program output, and the corresponding ter
 The threshold fit, the agreement figures and the leave-one-out figures can be recomputed from this
 repository. Three results cannot: the parameter sweep over the offset-scaling rules, the parameter
 sweep over the size of the cross-tenant data-access term, and the fits of the two substitute base
-scores. They require the scoring code, which is not published. Each `*_vectors.json` file records
+scores, which the assumed vectors later replaced. They require the scoring code, which is not
+published. Each `*_vectors.json` file records
 the adjusted score that the scoring code produced.
 
 The fit record also reports a baseline: thresholds fitted to the CVSS base score alone. To recompute

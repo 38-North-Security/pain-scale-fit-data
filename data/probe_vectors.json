@@ -39,8 +39,8 @@
     "port": 5432,
     "protocol": "TCP",
     "misconfiguration": true,
-    "adjusted": 10.05,
-    "normalized": 0.4785714285714286
+    "adjusted": 11.17,
+    "normalized": 0.5319047619047619
   },
   {
     "id": "G131",
@@ -60,8 +60,8 @@
     "is_stale": false,
     "scanner_severity": "critical",
     "misconfiguration": true,
-    "adjusted": 10.05,
-    "normalized": 0.4785714285714286
+    "adjusted": 11.17,
+    "normalized": 0.5319047619047619
   },
   {
     "id": "G132",

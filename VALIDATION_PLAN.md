@@ -15,6 +15,13 @@ The following rules were fixed before any study began.
    terms, the substitute base scores and the normalizing maximum keep the values that the paper states.
    Study 4 computes scores under other offset values in order to compare them with the frozen values.
    Those computations change no constant of the model.
+
+   Amendment of 6 December 2026. The exposure substitute base score and the misconfiguration
+   substitute base score were removed from the model. A finding with no CVSS score and no CVSS vector
+   takes an assumed CVSS v3.1 vector chosen by its reported severity, as the fit record states in the
+   section Assumed Vectors in Place of the Substitute Base Scores. The three thresholds, the offsets,
+   the declared-fact terms and the normalizing maximum are unchanged. The fit record names the 19
+   labeled findings that the change affects.
 2. No panel label and no human label is changed after it is recorded.
 3. No finding is removed from a study after its labels are recorded.
 4. Every result is published in this repository, whether or not it meets its acceptance criteria.

@@ -32,7 +32,8 @@ The factor reads three inputs:
   recorded as inferred: the two public tiers imply reachable and the two internal tiers imply not
   reachable. Otherwise reachability is unknown, and the finding is determined not reachable and is flagged.
   An observed determination is reset when the scanner evidence for it is removed.
-- A reported open port and the reported severity, which the exposure substitute base score reads.
+- The reported severity of a finding with no CVSS score, which sets its assumed vector. The port and the
+  reachability of such a finding do not change its base score.
 
 ## Formula
 
@@ -55,16 +56,12 @@ white paper gives the matrix: rows N2 to N5 are transcribed from VDR-TFR-PVR, an
 days for N1. When a combination of inputs has no cell, the model assigns the shortest timeframe in the
 matrix, computed from the cells.
 
-The exposure substitute base score (step 1 of the rating calculation) gives a finding with no CVSS score a
-base score of 9.0 for a reported severity of critical or high, 5.0 for medium, 2.0 for low and 0 for
-informational or unknown. The scaling rule then uses that value as the base score. The substitute applies
-when all of the following hold:
-
-1. The finding has no stored CVSS score.
-2. The finding has no stored CVSS vector.
-3. The finding is recorded as internet-reachable.
-4. A scanner observed the reachability, and it is not inferred from the tier.
-5. The finding reports an open port.
+A finding with no CVSS score and no CVSS vector takes an assumed vector at step 1 of the rating
+calculation. Its attack vector is network, and the reported severity sets the impact metrics (fit record,
+section Assumed Vectors in Place of the Substitute Base Scores). The scaling rule then uses the base score
+of that vector. The assumed vector replaced the exposure substitute base score, which gave an
+internet-reachable finding with an observed open port a base score of 9.0 for a reported severity of
+critical or high, 5.0 for medium, 2.0 for low and 0 for informational or unknown.
 
 ## Class of Each Constant
 
@@ -76,13 +73,15 @@ instead of one internet-facing flag, because a flag cannot distinguish an authen
 from an open port, or an internal service from a segmented one. The fit record states the decision not to
 fit the offset sizes and the events that reopen it.
 
-The exposure substitute base score is fitted. Twelve labeled exposure findings with no CVSS score (G91 to
-G102) support it, with Fleiss kappa 0.944 and no 2-2 split. Without a substitute these findings scored near
-zero, and the best thresholds fit 3 of 12, which under the fit rule (defined in the fit record) required a
-change to the model. At the thresholds of the initial fit all 12 classified exactly. At the final
-thresholds 11 of 12 classify exactly: G96 is a one-level overestimate, Disruptive predicted Debilitating,
-and none is an underestimate. The three negative controls (an intended HTTPS listener, a redirect listener
-and an internal-only SSH port) are Minimal.
+The exposure substitute base score was fitted, and the model no longer uses it. Twelve labeled exposure
+findings with no CVSS score (G91 to G102) supported it, with Fleiss kappa 0.944 and no 2-2 split. Without a
+substitute these findings scored near zero, and the best thresholds fit 3 of 12, which under the fit rule
+(defined in the fit record) required a change to the model. At the thresholds of the initial fit all 12
+classified exactly. The assumed vectors that replaced it are asserted. Under them, at the final thresholds,
+8 of 12 classify exactly and none is an underestimate. G92 is a one-level overestimate. The three negative
+controls (an intended HTTPS listener, a redirect listener and an internal-only SSH port) have the panel
+label Minimal and classify one level above it, Narrow. The scanner reported the HTTPS listener G99 as
+informational, so it takes the vector of a low severity.
 
 The deadline columns are transcribed. FedRAMP set the timeframes in VDR-TFR-PVR and the model copies them,
 so they carry no class. The cells were checked against the rule text.
@@ -94,13 +93,12 @@ so they carry no class. The cells were checked against the rule text.
   inferred reachable, which selects the shorter column.
 - Criticality: the classification measures asset value and the tier measures network position, at separate
   steps.
-- Exposure substitute and tier offset: the substitute stands in for a missing CVSS score, and the tier
-  offset is then added to it as to a CVSS base score. On a Public-Unauthenticated asset both express
-  internet exposure. Ten of the twelve exposure findings are on Public-Unauthenticated assets, so the fit
-  covered that case.
-- Misconfiguration substitute: it cannot apply together with the exposure substitute, because it applies
-  only when the exposure substitute does not. A declared misconfiguration that reports a port receives the
-  misconfiguration substitute unless a scanner observed that the finding is internet-reachable.
+- Assumed vector and tier offset: the assumed vector stands in for a missing CVSS score, and the tier
+  offset is then added to its base score as to any CVSS base score. Its attack vector is network, so on a
+  Public-Unauthenticated asset both express internet exposure. Ten of the twelve exposure findings are on
+  Public-Unauthenticated assets.
+- Declared misconfiguration: a misconfiguration with no CVSS score takes the same assumed vector as any
+  other finding with the same reported severity, whatever its port and reachability.
 - Exploitability: reachability changes the deadline only for a finding that is likely exploitable. The two
   determinations are the two column axes that FedRAMP defines.
 - Known threats, privilege and proximate vulnerabilities: none reads reachability.
@@ -133,9 +131,12 @@ so they carry no class. The cells were checked against the rule text.
 5. Public-Authenticated and an asset with no tier have the same effect on the adjusted score (both 0.0). At
    a base score near 0 the +0.75 of Public-Unauthenticated approaches zero, because positive offsets are
    multiplied by the base score divided by 10.
-6. The exposure substitute covers one case: no CVSS score, a reported port and observed reachability. The
-   exposure set holds mostly Public-Unauthenticated assets. A finding with no CVSS score that meets neither
-   substitute condition receives a base score of zero, a known false negative.
+6. A finding with no CVSS score takes the assumed vector of its reported severity, so its port and its
+   reachability do not change its base score. An intended public listener whose scanner reported the
+   severity informational takes the vector of a low severity: G99, panel label Minimal, classifies
+   Narrow at the adjusted score 4.9775, above the Narrow exposure finding G102, so no thresholds
+   classify it Minimal without an underestimate. An informational severity that no scanner reported
+   takes the vector of a high severity. The exposure set holds mostly Public-Unauthenticated assets.
 7. Internal or lateral reachability is not modeled.
 8. The exposure labels come from the same AI-persona panel as the rest of the fit, with the limits that
    the fit record states.

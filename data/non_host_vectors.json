@@ -99,9 +99,10 @@
     "has_rce_plus_lpe": false,
     "is_stale": false,
     "scanner_severity": "info",
+    "scanner_severity_reported": true,
     "misconfiguration": true,
-    "adjusted": -2.75,
-    "normalized": 0
+    "adjusted": 1.9500000000000002,
+    "normalized": 0.09285714285714286
   },
   {
     "id": "G108",
@@ -163,8 +164,8 @@
     "is_stale": false,
     "scanner_severity": "medium",
     "misconfiguration": true,
-    "adjusted": 3.25,
-    "normalized": 0.15476190476190477
+    "adjusted": 3.55,
+    "normalized": 0.16904761904761903
   },
   {
     "id": "G111",
@@ -208,8 +209,8 @@
     "protocol": "TCP",
     "is_internet_reachable": true,
     "misconfiguration": true,
-    "adjusted": 11.475000000000001,
-    "normalized": 0.5464285714285715
+    "adjusted": 10.5625,
+    "normalized": 0.5029761904761905
   },
   {
     "id": "G113",
@@ -229,12 +230,13 @@
     "has_rce_plus_lpe": false,
     "is_stale": false,
     "scanner_severity": "info",
+    "scanner_severity_reported": true,
     "port": 443,
     "protocol": "TCP",
     "is_internet_reachable": true,
     "misconfiguration": true,
-    "adjusted": 0,
-    "normalized": 0
+    "adjusted": 4.9775,
+    "normalized": 0.23702380952380953
   },
   {
     "id": "G114",
@@ -258,8 +260,8 @@
     "protocol": "TCP",
     "is_internet_reachable": true,
     "misconfiguration": true,
-    "adjusted": 4.375,
-    "normalized": 0.20833333333333334
+    "adjusted": 5.6975,
+    "normalized": 0.2713095238095238
   },
   {
     "id": "G115",

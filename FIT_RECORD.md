@@ -99,7 +99,9 @@ findings scored near zero, and the best thresholds fit 3 of 12. Under the fit ru
 exposure substitute base score: 9.0 for a reported severity of critical or high, 5.0 for medium, 2.0 for
 low, and 0 for informational or unknown. A CVSS base score mapped from the reported severity was rejected.
 At the thresholds of the initial fit all 12 classified exactly, the negative controls G99, G100 and G101
-were Minimal, and no adjusted score in the main labeled set changed.
+were Minimal, and no adjusted score in the main labeled set changed. The model no longer uses the
+exposure substitute base score. The section Assumed Vectors in Place of the Substitute Base Scores
+states the rule that replaced it and how the set classifies under that rule.
 
 ## Non-Host Set
 
@@ -116,15 +118,16 @@ thresholds could correct:
 - G106, a bucket policy that grants public read of the multi-tenant federal record set, CVSS 7.5, had an
   adjusted score of 10.5625, 0.13 below the Debilitating threshold, against a unanimous Debilitating.
 
-Two changes followed. The misconfiguration substitute base score (9.0, 6.0, 2.0, 0) applies to a declared
-misconfiguration with no CVSS score and no CVSS vector, when the exposure substitute base score does not
-apply. Its medium value is 6.0, not 5.0, because any medium value
-at or below 5.05 leaves G110 Minimal, and 6.0 puts it at 3.25, inside Narrow with margin on both sides. The
+Two changes followed. The misconfiguration substitute base score (9.0, 6.0, 2.0, 0) applied to a declared
+misconfiguration with no CVSS score and no CVSS vector, when the exposure substitute base score did not
+apply. Its medium value was 6.0, not 5.0, because any medium value
+at or below 5.05 left G110 Minimal, and 6.0 put it at 3.25, inside Narrow with margin on both sides. The
 public-data-exposure term (+0.5) raises G106 to 11.0625, Debilitating. The result was 16 exact matches, the
 same six overestimates, no underestimate, and no change to the 102 findings fitted before. One kind of
 finding was kept out of the set: a misconfiguration with no CVSS score and no port on a federal data store.
-A medium one on an internal-routable store with offset +2.0 computes 6.0 + 2.0 x 0.6 - 0.75 = 6.45, 0.02
-below the Disruptive threshold, so no thresholds can separate its plausible labels.
+A medium one on an internal-routable store with offset +2.0 computed 6.0 + 2.0 x 0.6 - 0.75 = 6.45, 0.02
+below the Disruptive threshold, so no thresholds could separate its plausible labels. The model no longer
+uses the misconfiguration substitute base score. The public-data-exposure term remains.
 
 ## Adversarial Set and Probe Set
 
@@ -152,9 +155,13 @@ with no base score) and G130 (a declared misconfiguration that reports a port) w
 Debilitating, unanimously.
 
 G129 takes its base score from its vector, has an adjusted score of 13.985 and classifies Debilitating, its
-panel label. G130 takes the misconfiguration substitute base score, as G131 does, has an adjusted score of
-10.05 and classifies Disruptive. Its panel label is Debilitating, so the model underestimates
-G130 by one severity level. The other six probe findings classify at their panel labels.
+panel label. G130 and G131 carry no CVSS score and take the assumed vector of a critical severity, base
+score 9.1. Each has an adjusted score of 11.17 and classifies Debilitating. G130 classifies at its panel
+label. G131, panel label Disruptive, is a one-level overestimate. The ruling on G131 placed it below G130
+because severity follows demonstrated reachability, and the two findings, which differ only in a reported
+port, have the same score. Under the misconfiguration substitute base score both had the adjusted score
+10.05 and classified Disruptive, an underestimate of G130 by one severity level. The other five probe
+findings classify at their panel labels.
 
 ## Constrained Fit Without a Cross-Tenant Term
 
@@ -220,7 +227,7 @@ and G126 rose by exactly 5.0, and raising the maximum to 21.0 reduced no adjuste
 Exposure finding G96 became a one-level overestimate (Disruptive predicted Debilitating) because the
 Debilitating threshold was lowered. A larger T in the passing range would avoid it, but the smallest-passing
 rule was kept. The tests assert the result for G96, so it cannot become an underestimate without a failed
-test.
+test. Under the assumed vectors G96 classifies at its panel label.
 
 ## Baseline: Base Score Alone
 
@@ -239,11 +246,70 @@ The baseline is recomputed by replacing the adjusted score of each finding of th
 base score, replacing the normalized score with the base score divided by 21.0, and running the fit. The
 tests do not assert the baseline figures.
 
+## Assumed Vectors in Place of the Substitute Base Scores
+
+The scoring owner later ruled that a finding with no CVSS score and no CVSS vector takes an assumed
+vector, and that the two substitute base scores no longer set a base. An assumed vector is a CVSS v3.1
+vector with the worst-case exploitability metrics (attack vector network, no privileges required, no user
+interaction, scope unchanged) and availability impact none. The reported severity sets the other metrics
+(Table 10). A finding whose reported severity is informational takes the vector of a low severity when the
+scanner reported that value. A finding whose severity is informational because the scanner has not rated
+it or because the parser set a default, and a finding whose reported severity is empty or unknown, takes
+the vector of a high severity. An assumed vector carries no privileges required and no user interaction, so the finding
+also takes the two privilege offsets of +0.5 each, which a substitute base score did not receive. The
+fitting code gives a labeled finding with no CVSS score its assumed vector by the same rule that the
+product applies.
+
+Table 10. The assumed vectors.
+
+| Reported severity | Attack complexity | Confidentiality | Integrity | Base score |
+|---|---|---|---|---|
+| Critical | Low | High | High | 9.1 |
+| High, informational that no scanner reported, empty or unknown | Low | High | None | 7.5 |
+| Medium | Low | Low | None | 5.3 |
+| Low, and informational that the scanner reported | High | Low | None | 3.7 |
+
+The thresholds were not fitted again. Every finding of the main labeled set carries a CVSS score, so no
+adjusted score of the 94 findings changed, and the fit of Table 8 is unchanged: 84 exact matches, ordinal
+loss 10, no underestimate, leave-one-out accuracy 89.4% and Fleiss kappa 0.874. Nineteen labeled findings
+carry no CVSS score: the twelve findings of the exposure set, five of the non-host set (G107, G110, G112,
+G113 and G114) and two of the probe set (G130 and G131). Three of them carry an informational severity
+that the scanner reported: G99 and G113, intended public HTTPS listeners, and G107, a hygiene finding for
+encryption at rest. Each takes the vector of a low severity. Table 11 gives the classification of the
+three sets at the final thresholds with the substitute base scores, and with the assumed vectors before
+and after that rule for a reported informational severity.
+
+Table 11. Classification at the final thresholds with the substitute base scores and with the assumed
+vectors. The column "assumed vector" gives the rule in force, and the column "high vector for every
+informational severity" gives the rule before it.
+
+| Set | Misclassified, substitute | Misclassified, high vector for every informational severity | Misclassified, assumed vector | Ordinal loss, substitute | Ordinal loss, high vector for every informational severity | Ordinal loss, assumed vector | Underestimates, assumed vector |
+|---|---|---|---|---|---|---|---|
+| Exposure, 12 findings | 1 (G96) | 4 (G92, G99 by two levels, G100, G101) | 4 (G92, G99, G100, G101) | 1 | 5 | 4 | 0 |
+| Non-host, 22 findings | 6 | 8 (the six, G107, and G113 by two levels) | 7 (the six and G113) | 6 | 9 | 7 | 0 |
+| Probe, 7 findings | 1 (G130, an underestimate) | 1 (G131) | 1 (G131) | 1 | 1 | 1 | 0 |
+
+Every residual error under the assumed vectors is a one-level overestimate. G96 and G130 classify at
+their panel labels. G99 and G113 have the panel label Minimal. Under the high vector each had the adjusted
+score 9.0625, the same as G91 and G97, whose panel label is Disruptive, and no monotone thresholds can
+separate equal scores with different labels. Under the low vector each has the adjusted score 4.9775
+(normalized 0.2370) and classifies Narrow. No other labeled finding has that score. G102, panel label
+Narrow, has the lower score 4.6975, so no monotone thresholds classify G99 and G113 Minimal without an
+underestimate. G107 has the adjusted score 1.95 (normalized 0.0929) and classifies Minimal, its panel
+label. G92, G100 and G101 are one-level overestimates. G130 and G131 both have the adjusted score 11.17
+under the assumed vector, so the statement of Table 5 that G130 stays above G131 does not hold under the
+assumed vector.
+
+The public-data-exposure term does not read the base score, so it applies on top of an assumed vector as
+it does on top of a CVSS score from a scan. Among the labeled findings it applies only to G106. Without the
+term, G106 has the adjusted score 10.5625, normalized 0.5030, which is above the Debilitating threshold of
+the final fit, so the term changes no labeled severity level at the final thresholds.
+
 ## Scope of the Fit
 
-Three quantities are fitted: the three thresholds, the exposure substitute base score and the
-misconfiguration substitute base score. A panel label set only the medium value of the misconfiguration
-substitute, 6.0, and its other three values are those of the exposure substitute. The parameter sweep of the
+The three thresholds are fitted. The exposure substitute base score and the misconfiguration substitute
+base score were also fitted, and the model no longer uses them. The assumed vectors are asserted: the
+scoring owner ruled their shape, and no labeled set determined them. The parameter sweep of the
 initial fit selected the scaling rule. The public-data-exposure term is asserted, because a labeled set
 required the term to exist but did not determine its size. The cross-tenant data-access term is
 author-adjudicated (Limitations, item 3). The rating table is transcribed from the rule
@@ -252,7 +318,7 @@ size, the agency-count ceiling, the KEV minimum rating and its relaxation, the m
 countermeasure credit (0.90) and the unapproved-credit limit (0.50). The LEV cutoff and the prevalence
 bucket boundaries are justified. The fit sets where the four severity levels fall on the adjusted score
 given the offset tables. It establishes nothing about the tables or about any step after the severity
-level. The calculation never produces N0. The lowest rating is N1, so a fully mitigated finding is rated
+level. The calculation does not produce N0. The lowest rating is N1, so a fully mitigated finding is rated
 one level high.
 
 The offset sizes are asserted by decision. The rationale for each value, stated in the factor dossiers, is
@@ -289,8 +355,8 @@ panel labels. The decision is reopened when any of the following occurs:
    G115 unanimously. With the class declared, the adjusted score of G82 rises from 7.55 to 12.55, and the
    adjusted scores of G46 and G115 rise from 6.80 to 11.80. The model then rates each of the three
    Debilitating, a one-level overestimate. The fit was not rerun with those inputs.
-6. Three quantities were fitted and no more: the thresholds, the exposure substitute base score and the
-   misconfiguration substitute base score.
+6. The thresholds are the only fitted quantity that the model uses. The two substitute base scores were
+   also fitted, and the assumed vectors replaced them.
 7. No set was held out. Every labeled finding informed the model, so no figure here is an out-of-sample
    result. The probe set was never fitted, but it was written to test decisions, not held out.
 8. Every residual error is an overestimate. The no-underestimate condition places each threshold at the
@@ -305,13 +371,14 @@ panel labels. The decision is reopened when any of the following occurs:
     is no later than the CISA due date when the entry carries one. The equation does not verify that a
     countermeasure is deployed or covers the asset. No labeled finding has a countermeasure, so no fit
     tests 0.50 or 0.90.
-11. Declared facts are not verified by the equation. The misconfiguration substitute and the two
-    declared-fact terms read facts that the scan source declares. An undeclared cross-tenant read is scored
+11. Declared facts are not verified by the equation. The two declared-fact terms read facts that the
+    scan source declares. An undeclared cross-tenant read is scored
     as if the fact were absent, which underestimates it.
 12. The labeled findings are scenarios that the author wrote. They are not a sample of findings observed
     in scans, so the fit figures do not estimate accuracy on a population of real findings.
-13. The model underestimates one probe finding. G130 has a unanimous Debilitating panel label and
-    classifies Disruptive. The probe set is outside the fit, so the no-underestimate condition did not
-    apply to it.
+13. Two labeled findings with no CVSS score classify one level above their panel label. G99 and G113,
+    with the panel label Minimal and a reported informational severity, classify Narrow at a score above
+    a finding with the panel label Narrow. The exposure, non-host and probe sets are outside the fit, so
+    their residual errors did not move the thresholds.
 14. The acceptance bars of the constrained fit, 12 misclassified findings and ordinal loss 14, are values
     that the author chose, with no recorded derivation.

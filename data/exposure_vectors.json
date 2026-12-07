@@ -18,8 +18,8 @@
     "port": 22,
     "protocol": "TCP",
     "is_internet_reachable": true,
-    "adjusted": 9.675,
-    "normalized": 0.46071428571428574
+    "adjusted": 9.0625,
+    "normalized": 0.43154761904761907
   },
   {
     "id": "G92",
@@ -40,8 +40,8 @@
     "port": 22,
     "protocol": "TCP",
     "is_internet_reachable": true,
-    "adjusted": 6.25,
-    "normalized": 0.2976190476190476
+    "adjusted": 7.625,
+    "normalized": 0.3630952380952381
   },
   {
     "id": "G93",
@@ -62,8 +62,8 @@
     "port": 3389,
     "protocol": "TCP",
     "is_internet_reachable": true,
-    "adjusted": 11.475000000000001,
-    "normalized": 0.5464285714285715
+    "adjusted": 10.5625,
+    "normalized": 0.5029761904761905
   },
   {
     "id": "G94",
@@ -84,8 +84,8 @@
     "port": 5432,
     "protocol": "TCP",
     "is_internet_reachable": true,
-    "adjusted": 11.475000000000001,
-    "normalized": 0.5464285714285715
+    "adjusted": 10.5625,
+    "normalized": 0.5029761904761905
   },
   {
     "id": "G95",
@@ -106,8 +106,8 @@
     "port": 6379,
     "protocol": "TCP",
     "is_internet_reachable": true,
-    "adjusted": 11.475000000000001,
-    "normalized": 0.5464285714285715
+    "adjusted": 10.5625,
+    "normalized": 0.5029761904761905
   },
   {
     "id": "G96",
@@ -128,8 +128,8 @@
     "port": 3306,
     "protocol": "TCP",
     "is_internet_reachable": true,
-    "adjusted": 10.575000000000001,
-    "normalized": 0.5035714285714287
+    "adjusted": 9.8125,
+    "normalized": 0.46726190476190477
   },
   {
     "id": "G97",
@@ -150,8 +150,8 @@
     "port": 445,
     "protocol": "TCP",
     "is_internet_reachable": true,
-    "adjusted": 9.675,
-    "normalized": 0.46071428571428574
+    "adjusted": 9.0625,
+    "normalized": 0.43154761904761907
   },
   {
     "id": "G98",
@@ -172,8 +172,8 @@
     "port": 9200,
     "protocol": "TCP",
     "is_internet_reachable": true,
-    "adjusted": 4.375,
-    "normalized": 0.20833333333333334
+    "adjusted": 5.6975,
+    "normalized": 0.2713095238095238
   },
   {
     "id": "G99",
@@ -191,11 +191,12 @@
     "has_rce_plus_lpe": false,
     "is_stale": false,
     "scanner_severity": "info",
+    "scanner_severity_reported": true,
     "port": 443,
     "protocol": "TCP",
     "is_internet_reachable": true,
-    "adjusted": 0,
-    "normalized": 0
+    "adjusted": 4.9775,
+    "normalized": 0.23702380952380953
   },
   {
     "id": "G100",
@@ -216,8 +217,8 @@
     "port": 80,
     "protocol": "TCP",
     "is_internet_reachable": true,
-    "adjusted": 0.15000000000000002,
-    "normalized": 0.0071428571428571435
+    "adjusted": 2.9775,
+    "normalized": 0.1417857142857143
   },
   {
     "id": "G101",
@@ -237,8 +238,8 @@
     "scanner_severity": "medium",
     "port": 22,
     "protocol": "TCP",
-    "adjusted": -0.75,
-    "normalized": 0
+    "adjusted": 5.55,
+    "normalized": 0.2642857142857143
   },
   {
     "id": "G102",
@@ -259,7 +260,7 @@
     "port": 5432,
     "protocol": "TCP",
     "is_internet_reachable": true,
-    "adjusted": 3.375,
-    "normalized": 0.16071428571428573
+    "adjusted": 4.6975,
+    "normalized": 0.2236904761904762
   }
 ]
