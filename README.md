@@ -32,6 +32,10 @@ go run . fit -set golden -constrained
 go test ./...
 ```
 
+The subcommand `study5`, given in place of `fit`, computes the scores of Study 5 of the validation
+plan. It reads the panel labels of that study from `data/`, and it fails until those labels are
+published.
+
 Table 1 lists the options of the fit command.
 
 Table 1. Options of the fit command.

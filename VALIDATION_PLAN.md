@@ -3,9 +3,11 @@
 This plan states how four limits of the PAIN Scale fit will be tested. The paper states the limits in
 its Limitations section: no labeled set was held out, the panel is four prompted AI-model personas of
 one model family, no independent human validation exists, and the offset sizes are asserted. Studies
-1 to 3 test the first three limits, and Study 4 tests the fourth. The plan fixes the method and the
-acceptance criteria of each study before any new data exist. A reader can therefore compare each
-later result with the criteria that were set for it.
+1 to 3 test the first three limits, and Study 4 tests the fourth. Study 5 tests a fifth limit, which
+a review of the paper raised after its release: the labels were recorded with reachability and
+exploitability in view. The plan fixes the method and the acceptance criteria of each study before
+any new data exist. A reader can therefore compare each later result with the criteria that were set
+for it.
 
 ## Rules That Apply to Every Study
 
@@ -14,7 +16,8 @@ The following rules were fixed before any study began.
 1. The model is frozen at version 1.3 of the paper. The thresholds, the offsets, the declared-fact
    terms, the substitute base scores and the normalizing maximum keep the values that the paper states.
    Study 4 computes scores under other offset values in order to compare them with the frozen values.
-   Those computations change no constant of the model.
+   Those computations change no constant of the model. Study 5 computes scores with another base and
+   with fewer terms, under the same condition.
 
    Amendment of 6 December 2026. The exposure substitute base score and the misconfiguration
    substitute base score were removed from the model. A finding with no CVSS score and no CVSS vector
@@ -81,8 +84,14 @@ The second study measures how far the panel labels depend on the model family th
 Two panels label all 135 findings of the five labeled sets from the narrative only. The first panel
 repeats the four personas on the original model family with the full configuration recorded under rule
 5. The second panel uses the same four personas on a model family from a different developer, also
-under rule 5. A panel label is the severity level that three or four personas choose. A 2-2 split
-receives no panel label and is reported as a split.
+under rule 5. The prompt text of the published labels was not recorded, so both panels use the
+persona paragraphs and the arm 1 instruction of Study 5. Arm 1 of Study 5 is the first panel. Each
+panel reads the entry of a finding in the published sheet of its labeled set, as the published
+panel did. That entry holds the narrative and the context of the finding, and it does not hold
+the adjusted score. Both panels follow the rules of Study 5 for the three replies, for a reply
+that is not valid and for a finding on which no level has three votes. A panel label is the
+severity level that three or four personas choose. A 2-2 split receives no panel label and is
+reported as a split.
 
 The study reports the following for each of the two panels against the published panel labels.
 
@@ -348,9 +357,339 @@ following occurs.
 A fit of an offset uses a new labeled set in which one input varies at a time. That set is held to the
 rules of this plan, and a part of it is held out.
 
+## Study 5. Impact If Exploited
+
+The fifth study measures whether a score that excludes reachability and exploitability classifies
+labels that were recorded under the same exclusion. It was added on 8 December 2026, before any of
+its data existed.
+
+The study answers a difference between the model and a FedRAMP staff reply. The model reads
+reachability and exploitability as inputs to the rating: the exposure-tier offset, the Privileges
+Required and User Interaction offsets, the EPSS offset and the ransomware campaign offset, and the
+exploitability metrics inside the CVSS base score. A FedRAMP staff reply of 28 September 2026, in
+discussion 146 of the FedRAMP community forum, states that the rating is not adjusted by
+reachability or exploitability, and that the rating is the potential agency impact if the
+vulnerability is exploited. The reply is not rule text. A reviewer of the paper holds the same
+reading.
+
+The published panel labels cannot test this difference. The labeling sheet of each labeled set showed
+the CVSS base score, the exposure tier and the exploitability signals of each finding, and instructed
+the labeler that all of them count. A score without those inputs therefore fits the published labels
+worse for that reason alone.
+
+### Labels
+
+A panel labels all 135 findings of the five labeled sets under a second instruction. The instruction
+states that the labeler assumes the vulnerability has been exploited, and grades the effect on the
+agencies that the asset serves. It states that the difficulty of exploitation, the likelihood of
+exploitation and the route by which an attacker reaches the asset do not count.
+
+The sheet of this study shows the following for each finding.
+
+- The narrative of the finding, unchanged.
+- The asset kind and the asset context, where the labeled set carries them.
+- The classification of the asset.
+- The proximate-vulnerability facts.
+
+The sheet does not show the CVSS base score, the exposure tier, KEV membership, the EPSS percentile,
+the ransomware campaign flag, any adjusted score, or any published label. The order of the findings
+is set by a stable hash.
+
+The narratives are not rewritten, so some state facts that the instruction excludes, such as
+"unauthenticated" or "segmented". The study reports this as a limit of its labels. Arm 4 of the
+section Arms, Replicates and Replies measures the effect of those facts.
+
+The panel is the four personas of the published labels, on the original model family, under rule 5.
+A panel label is the severity level that three or four personas choose. A finding on which no level
+has three votes receives no panel label. That covers a 2-2 split and a vote spread over three or four
+levels. The scoring owner does not resolve such findings in this study. They are counted and listed,
+with the 2-2 splits counted separately, and they are left out of the fit figures. A second panel
+on a model family from a different developer labels the four arms of this study when the second
+panel of Study 2 runs. It uses the same prompts and the same rules.
+
+### Persona Prompts
+
+The prompt text of the published panel labels was not recorded, as the fit record states in its
+Limitations section. The four prompts of this study were written on 8 December 2026, before any
+label of this study existed. They keep the four persona names of the published labels. They are not
+the original prompts, and the result of the study states this.
+
+Each request to the model holds one system prompt and one user message. The system prompt is the
+paragraph of one persona followed by the instruction of the arm, which Table 3 composes from the
+five parts below. A blank line separates each part from the next. The user message is the entry of
+one finding. Each finding is labeled in a fresh context, so a request holds no other finding and no
+earlier reply.
+
+The paragraph of the persona `3pao` is the following text.
+
+```text
+You are an assessor at an independent third-party assessment organization. You assess cloud
+services for FedRAMP authorization. You grade a finding from the stated facts alone. You do not
+lower a grade because a consequence is unwelcome to the provider, and you do not raise a grade on
+a fact that the finding does not state.
+```
+
+The paragraph of the persona `mission` is the following text.
+
+```text
+You are the owner of an agency mission that depends on the cloud service. You are accountable for
+the work that the agency does with the service and for the agency data that the service holds. You
+grade a finding by what the agency loses: the use of the service, and the confidentiality and
+integrity of its data.
+```
+
+The paragraph of the persona `redteam` is the following text.
+
+```text
+You are a member of an offensive security team that tests cloud services under authorization. You
+know what an attacker does after an exploit has succeeded. You grade a finding by what the attacker
+then holds: the data that the attacker can read or change, and the service that the attacker can
+stop, on the asset and on what the asset controls.
+```
+
+The paragraph of the persona `pmo` is the following text.
+
+```text
+You are a reviewer in the FedRAMP program management office. You review vulnerability reports from
+many cloud service providers and apply one standard to all of them. You read the classification of
+an asset as a statement of the federal data that the asset holds or protects, and of the FIPS 199
+impact level of that data. You grade a finding by the definitions as they are written.
+```
+
+The published reading is the following text. It restates the instruction of the published sheets
+for one finding.
+
+```text
+The task is to grade one vulnerability finding in a cloud service that federal agencies use.
+
+Grade the overall impact severity of the finding in its context. The CVSS score, the asset, the
+exposure of the asset and the exploitability signals all count.
+
+The number of agencies that use the service does not count, and a limit set by the asset does not
+count. They are applied separately.
+
+Choose one of four levels.
+```
+
+The impact-if-exploited reading is the following text.
+
+```text
+The task is to grade one vulnerability finding in a cloud service that federal agencies use.
+
+Assume that the vulnerability has been exploited. Grade the effect of that exploitation on the
+agencies that the asset serves.
+
+Three things do not count: how difficult the exploitation is, how likely the exploitation is, and
+the route by which an attacker reaches the asset. A finding may state such a fact. It may state
+that the asset is segmented, or that the flaw needs no authentication. Do not let such a fact
+change the grade.
+
+The number of agencies that use the service does not count. It is applied separately.
+
+Choose one of four levels.
+```
+
+The published definitions are the following text. They are the four lines of the published sheets.
+
+```text
+minimal: negligible effect
+
+narrow: contained / limited effect
+
+disruptive: serious effect on the system or its mission
+
+debilitating: catastrophic / mission-ending effect
+```
+
+The FedRAMP definitions are the following text.
+
+```text
+The definitions are those of the FedRAMP Consolidated Rules for 2026.
+
+minimal: An unwanted customer effect that is only noticeable by some users. This includes minor
+inconveniences such as reduced performance.
+
+narrow: An unwanted customer effect that interrupts use of the cloud service for some users for
+less than 12 hours, or that compromises the integrity or confidentiality of an extremely limited
+amount and type of federal customer data.
+
+disruptive: An unwanted customer effect that interrupts use of the cloud service for many users
+for less than 24 hours, or that compromises the integrity or confidentiality of large amounts or
+many types of federal customer data.
+
+debilitating: An unwanted customer effect that interrupts use of the cloud service for most users
+or compromises the integrity or confidentiality of most federal customer data.
+```
+
+The closing is the following text.
+
+```text
+Use the facts that the entry of the finding states, and no others.
+
+Reply with two lines. The first line is one word: minimal, narrow, disruptive or debilitating. The
+second line is one sentence that states the reason.
+```
+
+The FedRAMP definitions are quoted from the FedRAMP Consolidated Rules for
+2026, version 33 of 3 December 2026. They are the definitions of the Minimal, Narrow, Disruptive
+and Debilitating Customer Effect. The line breaks inside a definition are added. One sentence of
+the source is left out. The definition of the Debilitating Customer Effect ends with the sentence
+"If the adverse customer effect is unknown then it should be treated as if it is debilitating until
+proven otherwise." The instruction omits it, because the entry of a finding is the complete
+statement of its facts, and the sentence would grade a short narrative Debilitating for its length.
+
+### Arms, Replicates and Replies
+
+The labels of this study could differ from the published labels for three reasons: the prompt text
+of the personas, the instruction with its sheet, and the definitions of the levels. The panel
+therefore labels the 135 findings in four arms, which Table 3 defines. Arm 4 measures a fourth
+effect, that of the excluded facts that an entry states. One model version labels all four arms.
+Arm 1 also differs from the published labels in the model version, which was not recorded for the
+published labels, and in the three replies for each label. The study cannot separate those two
+effects from the effect of the prompt text.
+
+Table 3. Arms of the Study 5 panel.
+
+| Arm | Instruction | Entry of a finding | Parts of the instruction, in order |
+|---|---|---|---|
+| 1 | Published | The entry in the published sheet of its labeled set | The published reading, the published definitions, the closing |
+| 2 | Impact if exploited | The entry in the sheet of this study | The impact-if-exploited reading, the published definitions, the closing |
+| 3 | Impact if exploited | The entry in the sheet of this study | The impact-if-exploited reading, the FedRAMP definitions, the closing |
+| 4 | Impact if exploited | The entry in the sheet of this study, with the listed terms removed | The impact-if-exploited reading, the FedRAMP definitions, the closing |
+
+The labels of arm 3 are the panel labels of this study. The fits and the candidate verdict use
+them, and so does each figure of the section Figures and Criteria that names no arm. Arm 1 measures whether the four prompts of
+this study reproduce the published labels. It is also the first panel of Study 2, and it is
+reported with the figures and the criteria of Study 2. The difference between arm 1 and arm 2 is
+the effect of the instruction and its sheet. The difference between arm 2 and arm 3 is the effect
+of the definitions. The difference between arm 3 and arm 4 is the effect of the listed terms.
+
+Each persona labels each finding three times in each arm, in three separate requests. Each request
+uses the default sampling settings of the model, and the result records them. The label of a
+persona for a finding is the median of the levels of its three replies. Every reply is published.
+
+A reply is valid when its first line, in lower case and without surrounding spaces or a final full
+stop, is one of the four words. After a reply that is not valid, the same request is sent again, at
+most twice. A request with no valid reply after three attempts has no level. The label of the
+persona is then the median of the levels that remain, and the higher level when two remain and
+differ. When no level remains for a persona and a finding, the run of that arm stops, and the
+failure is reported as a departure from this plan. The study reports the number of replies that
+were not valid.
+
+Some entries state a fact that the impact-if-exploited reading excludes. An entry is marked when
+its narrative or its asset context holds one of the following terms as a whole word, in any case. A
+word joined by hyphens also matches by each of its parts.
+
+```text
+unauthenticated authenticated pre-auth privileged admin-only local requiring requires victim click
+segmented internal public internet internet-facing reachable exposed firewall bastion behind
+wormable exploited exploit exploits kev epss ransomware
+```
+
+The list marks 125 of the 135 findings: 86 of the 94 findings of the main labeled set, all 12 of
+the exposure set, all 22 of the non-host set and 5 of the 7 of the probe set. The 10 unmarked
+findings are too few to support a fit of their own. The study reports them as a check and draws no
+verdict from them. An unmarked entry can still state an excluded fact in words that the list does
+not hold.
+
+Arm 4 labels every entry with the listed terms removed. A fixed rule removes them, and no person
+edits an entry. The rule deletes each word of the narrative and of the asset context that matches
+a listed term. A word joined by hyphens that matches by one of its parts is deleted whole. The
+rule then reduces each run of spaces to one space, deletes a space before a comma, and deletes
+spaces and commas at the start and at the end. The asset kind, the classification and the
+proximate-vulnerability facts are unchanged. The entries of arm 4 are published beside the sheet
+of this study.
+
+The rule deletes words, and it does not delete every statement of an excluded fact. An entry can
+still imply one, as the name of an asset can, and an entry can read as incomplete after a
+deletion. The study reports both as limits of arm 4.
+
+### Scores
+
+Table 4 defines the scores that the study compares. The plan fixes them before any label of this
+study is recorded. Each score is computed by code that is published in this repository. A finding
+with no CVSS v3.0 or v3.1 vector from a source takes its assumed vector, as in the model.
+
+Table 4. Scores compared in Study 5.
+
+| Score | Base | Terms added to the base |
+|---|---|---|
+| A | CVSS base score | Every offset and declared-fact term of the frozen model. This is the adjusted score. |
+| B | CVSS base score | The classification offset, the proximate-vulnerability offsets and the declared-fact terms |
+| C | CVSS v3.1 Impact sub score, multiplied by 10 / 6.1 | The same terms as score B |
+| D | CVSS v3.1 Impact sub score | The same terms as score B |
+| E | CVSS base score | None |
+| F | CVSS v3.1 Impact sub score, multiplied by 10 / 6.1 | None |
+
+The public-data-exposure term has a condition on the exposure tier. Scores B, C and D omit that term
+and keep the cross-tenant data-access term. A positive classification offset is multiplied by the
+base of the score divided by 10, as in the model. An Impact sub score below 0 is taken as 0. Each
+score is divided by 21.0, and the result is limited to the interval from 0 to 1, as in the model.
+
+Scores C and D are also computed with a requirement limit, as scores C-R and D-R. Under the limit, a
+finding on an asset with no confidentiality, integrity or availability requirement of High does not
+classify above Disruptive. The limit tests the position that a Debilitating effect requires
+high-impact data. When the panel labels such a finding Debilitating, no thresholds classify it
+without an underestimate. Score C-R or D-R then has no fit under the zero-underestimate condition,
+the study lists the findings that cause it, and the score is not a candidate. The limit is applied
+to each asset, from the requirements of the classification of that asset. A limit taken from the
+FIPS 199 categorization of the system is not tested.
+
+Four clarifications of 8 December 2026 were made before any label of this study existed: the rule for
+a finding on which no level has three votes, the outcome of a requirement limit that has no fit, the
+limits on a score below 0 and above 21.0, and the rule that selects the score with the most exact
+matches. Two additions of the same date were also made before any label existed: the statement that
+the requirement limit is applied to each asset, and the section Persona Prompts. The section Arms,
+Replicates and Replies was added on 9 December 2026, also before any label existed. It adds arms 1,
+2 and 4, the three replies for each label, the rule for a reply that is not valid, and the list of
+terms that marks an entry. Two further changes of 9 December 2026 were made before any label
+existed. The section Persona Prompts now states the instruction as five parts, with a closing
+that all arms share. Study 2 now names arm 1 as its first panel and takes the persona paragraphs
+and the rules of this study.
+
+### Figures and Criteria
+
+The study reports the following.
+
+- The Fleiss kappa of the panel, and the number of 2-2 splits.
+- The table of the new panel labels against the published panel labels, with the number of findings
+  whose label rose, fell or stayed.
+- For each score, after the fitting code fits three thresholds to the new panel labels under the
+  zero-underestimate condition: the exact matches, the overestimates, the ordinal loss and the
+  leave-one-out accuracy. The same figures are reported with underestimates permitted, beside the
+  number of underestimates.
+- For score A, the same figures at the frozen thresholds.
+- Every figure above for the 94 findings of the main labeled set alone.
+- The table of the labels of arm 1 against the labels of arm 2, of arm 2 against arm 3, and of
+  arm 3 against arm 4, with the number of findings whose label rose, fell or stayed.
+- The Fleiss kappa and the fit figures of each score for the labels of arm 2 and for the labels of
+  arm 4. They carry no verdict.
+- For each persona in each arm, the number of findings on which its three replies were not the
+  same level.
+- The number of exact matches, overestimates and underestimates of score A and of each candidate
+  on the 10 unmarked findings, at the thresholds fitted to the labels of arm 3.
+- A table of every finding whose severity level differs between score A and the score with the most
+  exact matches, with both panel labels. The score with the most exact matches is chosen among scores
+  B, C, D, C-R and D-R, by the fit under the zero-underestimate condition on the 135 findings. The
+  lower ordinal loss decides a tie, and then the order of Table 4. Both levels in the table come from
+  thresholds fitted to the labels of this study under that condition. The table includes a finding
+  with no panel label of this study, and states that it has none.
+
+A score among B, C, D, C-R and D-R is reported as a candidate when both of the following hold on the
+135 findings, under the zero-underestimate condition.
+
+- Its number of exact matches is at least that of score A.
+- Its ordinal loss is no greater than that of score A.
+
+The panel labels of this study come from prompted AI-model personas, and the narratives state some
+excluded facts. The study can therefore rank the scores, and it cannot validate one. Study 5 changes
+no constant, whatever its result. When a candidate exists, the human assessors of Study 3 label the
+same sheet under the same instruction in each round, and the second round decides. A change to the
+base or to the terms of the rating is a new version of the model, with the thresholds fitted again.
+
 ## Order and Reporting
 
-The studies run after the paper is released. Studies 1 and 2 and Part A of Study 4 need no outside
+The studies run after the paper is released. Studies 1, 2 and 5 and Part A of Study 4 need no outside
 party. The first round of Study 3 runs when the internal assessors are engaged, and the second round
 runs when the open call has produced at least three assessors. Each round of Part B of Study 4 runs
 after the same round of Study 3, with the same assessors. Each study, each part and each round is

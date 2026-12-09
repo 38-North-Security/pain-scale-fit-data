@@ -69,6 +69,7 @@ type labeledPoint struct {
 	norm        float64 // normalized impact scalar in [0,1]
 	rank        int     // consensus word rank
 	provisional bool    // consensus was a non-majority tie-break, awaiting adjudication
+	limited     bool    // the predicted word is held at or below disruptive
 }
 
 // triple is a candidate (Narrow, Disruptive, Debilitating) lower-bound set.
@@ -87,11 +88,23 @@ func (t triple) predictRank(norm float64) int {
 	}
 }
 
+// predict returns the rank t predicts for p. A limited point is not
+// predicted above disruptive (rank 2), whatever its scalar. A point that is
+// not limited takes predictRank unchanged, so a set without limited points
+// fits exactly as before the limit existed.
+func (t triple) predict(p labeledPoint) int {
+	r := t.predictRank(p.norm)
+	if p.limited && r > 2 {
+		return 2
+	}
+	return r
+}
+
 // score returns the ordinal loss (sum of band-distance |predicted-actual|, the
 // right objective for an ordinal target) and the exact-mismatch count.
 func score(points []labeledPoint, t triple) (ordinal, mismatch int) {
 	for _, p := range points {
-		d := t.predictRank(p.norm) - p.rank
+		d := t.predict(p) - p.rank
 		if d < 0 {
 			d = -d
 		}
@@ -117,11 +130,7 @@ func cmdFit(args []string) error {
 	if vsErr != nil {
 		return vsErr
 	}
-	// The golden set's adjudication file predates the -set naming; keep it.
-	adjName := "adjudication.json"
-	if set != setGolden {
-		adjName = set + "_adjudication.json"
-	}
+	adjName := adjudicationFile(set)
 	vectors, err = readFitVectors(filepath.Join(dir, set+"_vectors.json"))
 	if err != nil {
 		return err
@@ -143,6 +152,15 @@ func cmdFit(args []string) error {
 		reportConstrained(points)
 	}
 	return nil
+}
+
+// adjudicationFile returns the name of a set's adjudication file. The golden
+// set's file predates the -set naming, so it keeps its original name.
+func adjudicationFile(set string) string {
+	if set == setGolden {
+		return "adjudication.json"
+	}
+	return set + "_adjudication.json"
 }
 
 func hasFlag(args []string, name string) bool {
@@ -428,7 +446,7 @@ func loocv(points []labeledPoint) float64 {
 		train = append(train, points[:i]...)
 		train = append(train, points[i+1:]...)
 		t, _ := fitBest(train)
-		if t.predictRank(points[i].norm) == points[i].rank {
+		if t.predict(points[i]) == points[i].rank {
 			correct++
 		}
 	}
@@ -491,7 +509,7 @@ func reportFit(points []labeledPoint, best triple, minOrd int, kappa float64, ra
 		sorted := append([]labeledPoint(nil), points...)
 		sort.Slice(sorted, func(i, j int) bool { return sorted[i].norm < sorted[j].norm })
 		for _, p := range sorted {
-			if pr := best.predictRank(p.norm); pr != p.rank {
+			if pr := best.predict(p); pr != p.rank {
 				flag := ""
 				if p.provisional {
 					flag = " (provisional)"

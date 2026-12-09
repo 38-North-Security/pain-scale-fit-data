@@ -8,17 +8,32 @@ import (
 )
 
 const usageText = `usage: pain-scale-fit fit [-out DIR] [-set golden|exposure|non_host|probe] [-constrained]
-  fit   read <set>_vectors.json, <set>_ratings.json and the adjudication file
-        from DIR (default data, so run it from the repository root), fit the
-        three word thresholds and report the fit; -constrained adds the
-        zero-under-call refit and its verdict`
+       pain-scale-fit study5 [-out DIR]
+  fit     read <set>_vectors.json, <set>_ratings.json and the adjudication file
+          from DIR (default data, so run it from the repository root), fit the
+          three word thresholds and report the fit; -constrained adds the
+          zero-under-call refit and its verdict
+  study5  compute the scores of Study 5 of the validation plan for the 135
+          labeled findings and fit each score to the panel labels of that
+          study; DIR must hold study5_ratings.json, and the command fails
+          when it does not`
 
 func main() {
-	if len(os.Args) < 2 || os.Args[1] != "fit" {
+	if len(os.Args) < 2 {
 		fmt.Fprintln(os.Stderr, usageText)
 		os.Exit(2)
 	}
-	if err := cmdFit(withDefaultOut(os.Args[2:])); err != nil {
+	var err error
+	switch os.Args[1] {
+	case "fit":
+		err = cmdFit(withDefaultOut(os.Args[2:]))
+	case "study5":
+		err = cmdStudy5(withDefaultOut(os.Args[2:]))
+	default:
+		fmt.Fprintln(os.Stderr, usageText)
+		os.Exit(2)
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, "pain-scale-fit:", err)
 		os.Exit(1)
 	}

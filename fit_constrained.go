@@ -19,10 +19,13 @@ const (
 // exhaustive monotone-triple enumeration as fitBest, restricted to triples
 // that under-call NO finding (predicted rank below consensus rank). Among the
 // compliant triples it minimizes ordinal loss, then maximizes boundary margin.
-// A compliant triple always exists (all three cuts below the lowest scalar
-// predicts everything debilitating, which can only over-call), so the
-// fit-holds or fit-breaks fork is decided by the returned loss against the bar —
-// a mechanical output, never owner judgment over an unconstrained optimum.
+// When no point is limited, a compliant triple exists (all three cuts below
+// the lowest scalar predicts everything debilitating, which can only
+// over-call), so the fit-holds or fit-breaks fork is decided by the returned
+// loss against the bar — a mechanical output, never owner judgment over an
+// unconstrained optimum. A limited point labeled debilitating cannot be
+// predicted at its label, so a set that holds one has no compliant triple,
+// and the search returns the largest int as its ordinal loss.
 func fitBestConstrained(points []labeledPoint) (best triple, ordinal, mismatch int) {
 	cuts := candidateCuts(points)
 	norms := make([]float64, len(points))
@@ -55,7 +58,7 @@ func fitBestConstrained(points []labeledPoint) (best triple, ordinal, mismatch i
 func underCalls(points []labeledPoint, t triple) int {
 	n := 0
 	for _, p := range points {
-		if t.predictRank(p.norm) < p.rank {
+		if t.predict(p) < p.rank {
 			n++
 		}
 	}
@@ -74,7 +77,7 @@ func loocvConstrained(points []labeledPoint) float64 {
 		train = append(train, points[:i]...)
 		train = append(train, points[i+1:]...)
 		t, _, _ := fitBestConstrained(train)
-		if t.predictRank(points[i].norm) == points[i].rank {
+		if t.predict(points[i]) == points[i].rank {
 			correct++
 		}
 	}
@@ -87,11 +90,15 @@ func loocvConstrained(points []labeledPoint) float64 {
 // optimum flips.
 func reportConstrained(points []labeledPoint) {
 	best, ord, mis := fitBestConstrained(points)
+	fmt.Println("\n=== zero-under-call constrained refit ===")
+	if ord == math.MaxInt {
+		fmt.Println("No compliant triple: a limited point labeled debilitating cannot be predicted at its label.")
+		return
+	}
 	n := len(points)
 	trainAcc := float64(n-mis) / float64(n)
 	loo := loocvConstrained(points)
 
-	fmt.Println("\n=== zero-under-call constrained refit ===")
 	fmt.Printf("Constrained optimum: Thresholds{Narrow: %.4f, Disruptive: %.4f, Debilitating: %.4f}\n",
 		best.narrow, best.disruptive, best.debilitating)
 	fmt.Printf("Loss: %d misclassified (bar <= %d)   ordinal %d (bar <= %d)   under-calls 0 by construction\n",
@@ -106,13 +113,13 @@ func reportConstrained(points []labeledPoint) {
 
 	flips := 0
 	for _, p := range points {
-		if locked.predictRank(p.norm) == p.rank && best.predictRank(p.norm) != p.rank {
+		if locked.predict(p) == p.rank && best.predict(p) != p.rank {
 			if flips == 0 {
 				fmt.Println("Previously-matched vectors the constrained optimum flips:")
 			}
 			flips++
 			fmt.Printf("  %-5s norm %.3f  consensus %-12s -> predicted %s\n",
-				p.id, p.norm, rankWord[p.rank], rankWord[best.predictRank(p.norm)])
+				p.id, p.norm, rankWord[p.rank], rankWord[best.predict(p)])
 		}
 	}
 	if flips == 0 {
