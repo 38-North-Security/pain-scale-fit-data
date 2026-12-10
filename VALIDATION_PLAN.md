@@ -391,13 +391,13 @@ The sheet of this study shows the following for each finding.
 - The classification of the asset.
 - The proximate-vulnerability facts.
 
-The sheet does not show the CVSS base score, the exposure tier, KEV membership, the EPSS percentile,
-the ransomware campaign flag, any adjusted score, or any published label. The order of the findings
-is set by a stable hash.
+The sheet has no field for the CVSS base score, the exposure tier, KEV membership, the EPSS
+percentile, the ransomware campaign flag, any adjusted score, or any published label. The order of
+the findings is set by a stable hash.
 
-The narratives are not rewritten, so some state facts that the instruction excludes, such as
-"unauthenticated" or "segmented". The study reports this as a limit of its labels. Arm 4 of the
-section Arms, Replicates and Replies measures the effect of those facts.
+The narratives and the asset contexts are not rewritten, so some state facts that the instruction
+excludes, such as "unauthenticated", "segmented" or "not in KEV". The study reports this as a limit
+of its labels. Arm 4 of the section Arms, Replicates and Replies measures the effect of those facts.
 
 The panel is the four personas of the published labels, on the original model family, under rule 5.
 A panel label is the severity level that three or four personas choose. A finding on which no level
@@ -417,8 +417,9 @@ the original prompts, and the result of the study states this.
 Each request to the model holds one system prompt and one user message. The system prompt is the
 paragraph of one persona followed by the instruction of the arm, which Table 3 composes from the
 five parts below. A blank line separates each part from the next. The user message is the entry of
-one finding. Each finding is labeled in a fresh context, so a request holds no other finding and no
-earlier reply.
+one finding, in two lines. The first line is "Finding: " followed by the narrative, and the second
+line is "Context: " followed by the context of the entry. Each finding is labeled in a fresh
+context, so a request holds no other finding and no earlier reply.
 
 The paragraph of the persona `3pao` is the following text.
 
@@ -601,8 +602,9 @@ proximate-vulnerability facts are unchanged. The entries of arm 4 are published 
 of this study.
 
 The rule deletes words, and it does not delete every statement of an excluded fact. An entry can
-still imply one, as the name of an asset can, and an entry can read as incomplete after a
-deletion. The study reports both as limits of arm 4.
+still imply one, as the name of an asset can. An entry can read as incomplete after a deletion, and
+a deletion can change the fact that an entry states: "no public access" becomes "no access". The
+study reports each of these as a limit of arm 4.
 
 ### Scores
 
@@ -645,7 +647,11 @@ Replicates and Replies was added on 9 December 2026, also before any label exist
 terms that marks an entry. Two further changes of 9 December 2026 were made before any label
 existed. The section Persona Prompts now states the instruction as five parts, with a closing
 that all arms share. Study 2 now names arm 1 as its first panel and takes the persona paragraphs
-and the rules of this study.
+and the rules of this study. Three statements of the same date were added before any label
+existed: the form of the user message, the statement that the asset contexts are not rewritten,
+and the statement that a deletion of arm 4 can change the fact that an entry states. Also on 9
+December 2026, before any label existed, the sentence on the values that the sheet withholds was
+changed to state that the sheet has no field for them.
 
 ### Figures and Criteria
 

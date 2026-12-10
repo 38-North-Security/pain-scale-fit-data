@@ -36,6 +36,10 @@ The subcommand `study5`, given in place of `fit`, computes the scores of Study 5
 plan. It reads the panel labels of that study from `data/`, and it fails until those labels are
 published.
 
+The subcommand `study5-sheet` writes the labeling sheet of Study 5 to `data/study5_labeling_sheet.md`
+and the entries of the four arms of that study to `data/study5_entries.json`. It reads the labeled
+sets and their published sheets from `data/`. A test holds both files equal to a fresh run.
+
 Table 1 lists the options of the fit command.
 
 Table 1. Options of the fit command.
@@ -118,13 +122,15 @@ Table 4. Contents of the repository.
 | `data/adjudication.json` and `data/non_host_adjudication.json`, `data/probe_adjudication.json`, `data/quadrant_adjudication.json` | The severity level ruled for each 2-2 split |
 | `data/golden_labeling_sheet.md` and one such file per other set | The sheets that the personas labeled, with the score withheld |
 | `data/golden_labels.template.json` and one such file per other set | Empty label templates, one per set |
+| `data/study5_labeling_sheet.md` | The sheet of Study 5. It shows no CVSS score, exposure tier, KEV, EPSS or ransomware field, and it shows each narrative and asset context unchanged |
+| `data/study5_entries.json` | The entry of each finding in each of the four arms of Study 5, and the listed terms that mark it |
 | `FIT_RECORD.md` | The fit record: procedure, results, the rulings on 2-2 splits, the refit and the limitations |
 | `VALIDATION_PLAN.md` | The validation plan: the method and the acceptance criteria of each study that tests a limit of the fit |
 | `dossiers/` | One dossier for each of the eight FedRAMP evaluation factors |
 | `*.go` | The fitting code and its tests |
 
-The labeling sheets under `data/` are the original sheets that the panel labeled, published
-unchanged below their title line.
+The labeling sheets under `data/`, except the sheet of Study 5, are the original sheets that the
+panel labeled, published unchanged below their title line.
 
 The ruling file of the main labeled set is `adjudication.json`. The adversarial set is part of the
 main labeled set, and its own files remain as the record of its labeling round.

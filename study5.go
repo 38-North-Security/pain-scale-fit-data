@@ -24,6 +24,9 @@ import (
 // against the files.
 var study5Sets = []string{setGolden, setExposure, setNonHost, setProbe}
 
+// study5VectorsSuffix follows the set name in the file of its findings.
+const study5VectorsSuffix = "_vectors.json"
+
 const (
 	// study5RatingsFile holds the Study 5 panel labels, {rater: {id: word}}.
 	study5RatingsFile = "study5_ratings.json"
@@ -392,35 +395,45 @@ func study5WithTerms(f study5Finding, class study5Class, base float64) float64 {
 // study5Norm normalizes a raw scalar as the fit does.
 func study5Norm(v float64) float64 { return clamp01(v / maxImpactScalar) }
 
-// readStudy5Findings reads the labeled sets. It fails when an id is in two
+// study5ReadSets reads the file <set>_vectors.json of each set of study5Sets,
+// in that order, into rows of type T. idOf returns the id of a row, and tag
+// records on a row the set it was read from. It fails when an id is in two
 // sets, or in one set twice, and unless the sets hold study5FindingCount
 // distinct ids.
-func readStudy5Findings(dir string) ([]study5Finding, error) {
-	var out []study5Finding
+func study5ReadSets[T any](dir string, idOf func(T) string, tag func(*T, string)) ([]T, error) {
+	var out []T
 	seen := map[string]string{}
 	for _, set := range study5Sets {
-		path := filepath.Join(dir, set+"_vectors.json")
+		path := filepath.Join(dir, set+study5VectorsSuffix)
 		b, err := os.ReadFile(path) // #nosec G703 -- a fixed file name in the data directory the operator names on the command line
 		if err != nil {
 			return nil, fmt.Errorf("read %s: %w", path, err)
 		}
-		var rows []study5Finding
+		var rows []T
 		if err := json.Unmarshal(b, &rows); err != nil {
 			return nil, fmt.Errorf("parse %s: %w", path, err)
 		}
-		for _, r := range rows {
-			if prev, dup := seen[r.ID]; dup {
-				return nil, fmt.Errorf("finding %s is in both the %s set and the %s set", r.ID, prev, set)
+		for i := range rows {
+			id := idOf(rows[i])
+			if prev, dup := seen[id]; dup {
+				return nil, fmt.Errorf("finding %s is in both the %s set and the %s set", id, prev, set)
 			}
-			seen[r.ID] = set
-			r.set = set
-			out = append(out, r)
+			seen[id] = set
+			tag(&rows[i], set)
 		}
+		out = append(out, rows...)
 	}
 	if len(out) != study5FindingCount {
 		return nil, fmt.Errorf("the labeled sets hold %d distinct findings, want %d", len(out), study5FindingCount)
 	}
 	return out, nil
+}
+
+// readStudy5Findings reads the labeled sets for the scores of the study.
+func readStudy5Findings(dir string) ([]study5Finding, error) {
+	return study5ReadSets(dir,
+		func(f study5Finding) string { return f.ID },
+		func(f *study5Finding, set string) { f.set = set })
 }
 
 // study5Label is the Study 5 panel label of one finding: the rank that

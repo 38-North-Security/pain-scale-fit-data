@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"maps"
 	"math"
 	"os"
 	"path/filepath"
@@ -366,5 +367,24 @@ func TestStudy5DuplicateIDRefused(t *testing.T) {
 	writeStudy5JSON(t, dir, "probe_vectors.json", []study5Finding{})
 	if _, err := readStudy5Findings(dir); err == nil || !strings.Contains(err.Error(), "finding X1 is in both") {
 		t.Errorf("duplicate id: err = %v, want an error that names X1", err)
+	}
+}
+
+// TestStudy5FindingsCarryTheirSet checks, on the repository data, that the
+// scoring reader records on each finding the set it was read from. The set
+// names and counts are literals, so a reader that tags no set, or the wrong
+// one, fails here.
+func TestStudy5FindingsCarryTheirSet(t *testing.T) {
+	findings, err := readStudy5Findings(study5SheetDataDir)
+	if err != nil {
+		t.Fatalf("read the labeled sets from %s: %v", study5SheetDataDir, err)
+	}
+	got := map[string]int{}
+	for _, f := range findings {
+		got[f.set]++
+	}
+	want := map[string]int{"golden": 94, "exposure": 12, "non_host": 22, "probe": 7}
+	if !maps.Equal(got, want) {
+		t.Errorf("findings per set = %v, want %v", got, want)
 	}
 }

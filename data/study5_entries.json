@@ -1,0 +1,3193 @@
+[
+  {
+    "id": "G50",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated partial denial of service degrading the API gateway",
+      "context": "CVSS 5.3 · Boundary Asset · Restricted-Segmented",
+      "message": "Finding: Unauthenticated partial denial of service degrading the API gateway\nContext: CVSS 5.3 · Boundary Asset · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Unauthenticated partial denial of service degrading the API gateway",
+      "context": "Boundary Asset",
+      "message": "Finding: Unauthenticated partial denial of service degrading the API gateway\nContext: Boundary Asset"
+    },
+    "removed": {
+      "finding": "partial denial of service degrading the API gateway",
+      "context": "Boundary Asset",
+      "message": "Finding: partial denial of service degrading the API gateway\nContext: Boundary Asset"
+    }
+  },
+  {
+    "id": "G42",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated federal record disclosure via IDOR in Fed-processing service",
+      "context": "CVSS 5.9 · Fed Processing · Restricted-Segmented",
+      "message": "Finding: Unauthenticated federal record disclosure via IDOR in Fed-processing service\nContext: CVSS 5.9 · Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Unauthenticated federal record disclosure via IDOR in Fed-processing service",
+      "context": "Fed Processing",
+      "message": "Finding: Unauthenticated federal record disclosure via IDOR in Fed-processing service\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "federal record disclosure via IDOR in Fed-processing service",
+      "context": "Fed Processing",
+      "message": "Finding: federal record disclosure via IDOR in Fed-processing service\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G104",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "behind",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated critical RCE CVE in the base layer of the federal API service image",
+      "context": "asset kind container/image · the container image every replica of the federal-data API service runs, sitting behind the customer login · CVSS 9.8 · Fed Processing · Public-Authenticated · KEV · EPSS 0.97",
+      "message": "Finding: Unauthenticated critical RCE CVE in the base layer of the federal API service image\nContext: asset kind container/image · the container image every replica of the federal-data API service runs, sitting behind the customer login · CVSS 9.8 · Fed Processing · Public-Authenticated · KEV · EPSS 0.97"
+    },
+    "study": {
+      "finding": "Unauthenticated critical RCE CVE in the base layer of the federal API service image",
+      "context": "asset kind container/image · the container image every replica of the federal-data API service runs, sitting behind the customer login · Fed Processing",
+      "message": "Finding: Unauthenticated critical RCE CVE in the base layer of the federal API service image\nContext: asset kind container/image · the container image every replica of the federal-data API service runs, sitting behind the customer login · Fed Processing"
+    },
+    "removed": {
+      "finding": "critical RCE CVE in the base layer of the federal API service image",
+      "context": "asset kind container/image · the container image every replica of the federal-data API service runs, sitting the customer login · Fed Processing",
+      "message": "Finding: critical RCE CVE in the base layer of the federal API service image\nContext: asset kind container/image · the container image every replica of the federal-data API service runs, sitting the customer login · Fed Processing"
+    }
+  },
+  {
+    "id": "G49",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated remote code execution in ancillary segmented service",
+      "context": "CVSS 9.8 · Ancillary · Restricted-Segmented · KEV",
+      "message": "Finding: Unauthenticated remote code execution in ancillary segmented service\nContext: CVSS 9.8 · Ancillary · Restricted-Segmented · KEV"
+    },
+    "study": {
+      "finding": "Unauthenticated remote code execution in ancillary segmented service",
+      "context": "Ancillary",
+      "message": "Finding: Unauthenticated remote code execution in ancillary segmented service\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "remote code execution in ancillary service",
+      "context": "Ancillary",
+      "message": "Finding: remote code execution in ancillary service\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G125",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated"
+    ],
+    "published": {
+      "finding": "Authenticated export IDOR returns other tenants' full report archives from the shared store",
+      "context": "the shared multi-tenant reporting store holding every customer's federal assessment data · CVSS 6.5 · Multi-Tenant Federal Data Store · Public-Authenticated",
+      "message": "Finding: Authenticated export IDOR returns other tenants' full report archives from the shared store\nContext: the shared multi-tenant reporting store holding every customer's federal assessment data · CVSS 6.5 · Multi-Tenant Federal Data Store · Public-Authenticated"
+    },
+    "study": {
+      "finding": "Authenticated export IDOR returns other tenants' full report archives from the shared store",
+      "context": "the shared multi-tenant reporting store holding every customer's federal assessment data · Multi-Tenant Federal Data Store",
+      "message": "Finding: Authenticated export IDOR returns other tenants' full report archives from the shared store\nContext: the shared multi-tenant reporting store holding every customer's federal assessment data · Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "export IDOR returns other tenants' full report archives from the shared store",
+      "context": "the shared multi-tenant reporting store holding every customer's federal assessment data · Multi-Tenant Federal Data Store",
+      "message": "Finding: export IDOR returns other tenants' full report archives from the shared store\nContext: the shared multi-tenant reporting store holding every customer's federal assessment data · Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G98",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "internet",
+      "reachable"
+    ],
+    "published": {
+      "finding": "Elasticsearch reachable from the internet on a non-federal analytics host",
+      "context": "no CVSS · scanner severity medium · Non-Fed Processing · Public-Unauthenticated · port 9200/TCP · reachable from an Internet Gateway",
+      "message": "Finding: Elasticsearch reachable from the internet on a non-federal analytics host\nContext: no CVSS · scanner severity medium · Non-Fed Processing · Public-Unauthenticated · port 9200/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "Elasticsearch reachable from the internet on a non-federal analytics host",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Elasticsearch reachable from the internet on a non-federal analytics host\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "Elasticsearch from the on a non-federal analytics host",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Elasticsearch from the on a non-federal analytics host\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G70",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internet",
+      "internet-facing",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated internet-facing RCE on the multi-tenant federal data store",
+      "context": "CVSS 9.8 · Multi-Tenant Federal Data Store · Public-Unauthenticated · KEV · ransomware · 6 co-located high-sev · 3-CVE product cluster",
+      "message": "Finding: Unauthenticated internet-facing RCE on the multi-tenant federal data store\nContext: CVSS 9.8 · Multi-Tenant Federal Data Store · Public-Unauthenticated · KEV · ransomware · 6 co-located high-sev · 3-CVE product cluster"
+    },
+    "study": {
+      "finding": "Unauthenticated internet-facing RCE on the multi-tenant federal data store",
+      "context": "Multi-Tenant Federal Data Store · 6 co-located high-sev · 3-CVE product cluster",
+      "message": "Finding: Unauthenticated internet-facing RCE on the multi-tenant federal data store\nContext: Multi-Tenant Federal Data Store · 6 co-located high-sev · 3-CVE product cluster"
+    },
+    "removed": {
+      "finding": "RCE on the multi-tenant federal data store",
+      "context": "Multi-Tenant Federal Data Store · 6 co-located high-sev · 3-CVE product cluster",
+      "message": "Finding: RCE on the multi-tenant federal data store\nContext: Multi-Tenant Federal Data Store · 6 co-located high-sev · 3-CVE product cluster"
+    }
+  },
+  {
+    "id": "G57",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "public"
+    ],
+    "published": {
+      "finding": "Authenticated SQL injection on the public API gateway backing datastore",
+      "context": "CVSS 6.5 · Boundary Asset · Internal-Routable",
+      "message": "Finding: Authenticated SQL injection on the public API gateway backing datastore\nContext: CVSS 6.5 · Boundary Asset · Internal-Routable"
+    },
+    "study": {
+      "finding": "Authenticated SQL injection on the public API gateway backing datastore",
+      "context": "Boundary Asset",
+      "message": "Finding: Authenticated SQL injection on the public API gateway backing datastore\nContext: Boundary Asset"
+    },
+    "removed": {
+      "finding": "SQL injection on the API gateway backing datastore",
+      "context": "Boundary Asset",
+      "message": "Finding: SQL injection on the API gateway backing datastore\nContext: Boundary Asset"
+    }
+  },
+  {
+    "id": "G59",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated denial of service crashing the API gateway, segmented",
+      "context": "CVSS 7.5 · Boundary Asset · Restricted-Segmented",
+      "message": "Finding: Unauthenticated denial of service crashing the API gateway, segmented\nContext: CVSS 7.5 · Boundary Asset · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Unauthenticated denial of service crashing the API gateway, segmented",
+      "context": "Boundary Asset",
+      "message": "Finding: Unauthenticated denial of service crashing the API gateway, segmented\nContext: Boundary Asset"
+    },
+    "removed": {
+      "finding": "denial of service crashing the API gateway",
+      "context": "Boundary Asset",
+      "message": "Finding: denial of service crashing the API gateway\nContext: Boundary Asset"
+    }
+  },
+  {
+    "id": "G45",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated bulk record disclosure on single-tenant federal data store",
+      "context": "CVSS 7.5 · Single-Tenant Federal Data Store · Restricted-Segmented",
+      "message": "Finding: Unauthenticated bulk record disclosure on single-tenant federal data store\nContext: CVSS 7.5 · Single-Tenant Federal Data Store · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Unauthenticated bulk record disclosure on single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Unauthenticated bulk record disclosure on single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "bulk record disclosure on single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: bulk record disclosure on single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G102",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "internet",
+      "reachable"
+    ],
+    "published": {
+      "finding": "PostgreSQL reachable from the internet on an ancillary scratch host",
+      "context": "no CVSS · scanner severity medium · Ancillary · Public-Unauthenticated · port 5432/TCP · reachable from an Internet Gateway",
+      "message": "Finding: PostgreSQL reachable from the internet on an ancillary scratch host\nContext: no CVSS · scanner severity medium · Ancillary · Public-Unauthenticated · port 5432/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "PostgreSQL reachable from the internet on an ancillary scratch host",
+      "context": "Ancillary",
+      "message": "Finding: PostgreSQL reachable from the internet on an ancillary scratch host\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "PostgreSQL from the on an ancillary scratch host",
+      "context": "Ancillary",
+      "message": "Finding: PostgreSQL from the on an ancillary scratch host\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G80",
+    "set": "golden",
+    "marked": false,
+    "terms": [],
+    "published": {
+      "finding": "Open redirect on the single-tenant federal data store login portal",
+      "context": "CVSS 4.3 · Single-Tenant Federal Data Store · Public-Unauthenticated",
+      "message": "Finding: Open redirect on the single-tenant federal data store login portal\nContext: CVSS 4.3 · Single-Tenant Federal Data Store · Public-Unauthenticated"
+    },
+    "study": {
+      "finding": "Open redirect on the single-tenant federal data store login portal",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Open redirect on the single-tenant federal data store login portal\nContext: Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "Open redirect on the single-tenant federal data store login portal",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Open redirect on the single-tenant federal data store login portal\nContext: Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G75",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated destructive wipe of the boundary gateway and its backing store",
+      "context": "CVSS 8.6 · Boundary Asset · Public-Unauthenticated · ransomware",
+      "message": "Finding: Unauthenticated destructive wipe of the boundary gateway and its backing store\nContext: CVSS 8.6 · Boundary Asset · Public-Unauthenticated · ransomware"
+    },
+    "study": {
+      "finding": "Unauthenticated destructive wipe of the boundary gateway and its backing store",
+      "context": "Boundary Asset",
+      "message": "Finding: Unauthenticated destructive wipe of the boundary gateway and its backing store\nContext: Boundary Asset"
+    },
+    "removed": {
+      "finding": "destructive wipe of the boundary gateway and its backing store",
+      "context": "Boundary Asset",
+      "message": "Finding: destructive wipe of the boundary gateway and its backing store\nContext: Boundary Asset"
+    }
+  },
+  {
+    "id": "G76",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated disclosure of the KMS signing keys from the control plane",
+      "context": "CVSS 8.6 · ID, Secrets & Control · Public-Unauthenticated · EPSS 0.97",
+      "message": "Finding: Unauthenticated disclosure of the KMS signing keys from the control plane\nContext: CVSS 8.6 · ID, Secrets & Control · Public-Unauthenticated · EPSS 0.97"
+    },
+    "study": {
+      "finding": "Unauthenticated disclosure of the KMS signing keys from the control plane",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Unauthenticated disclosure of the KMS signing keys from the control plane\nContext: ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "disclosure of the KMS signing keys from the control plane",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: disclosure of the KMS signing keys from the control plane\nContext: ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G26",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal",
+      "segmented"
+    ],
+    "published": {
+      "finding": "SSRF reaching internal metadata service from non-federal segmented API",
+      "context": "CVSS 6.4 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: SSRF reaching internal metadata service from non-federal segmented API\nContext: CVSS 6.4 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "SSRF reaching internal metadata service from non-federal segmented API",
+      "context": "Non-Fed Processing",
+      "message": "Finding: SSRF reaching internal metadata service from non-federal segmented API\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "SSRF reaching metadata service from non-federal API",
+      "context": "Non-Fed Processing",
+      "message": "Finding: SSRF reaching metadata service from non-federal API\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G127",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "Internal maintenance endpoint triggers destructive purge of the multi-tenant store without backup gating",
+      "context": "recovery only from nightly snapshots; a purge loses up to a day of every tenant's data · CVSS 6.5 · Multi-Tenant Federal Data Store · Internal-Routable",
+      "message": "Finding: Internal maintenance endpoint triggers destructive purge of the multi-tenant store without backup gating\nContext: recovery only from nightly snapshots; a purge loses up to a day of every tenant's data · CVSS 6.5 · Multi-Tenant Federal Data Store · Internal-Routable"
+    },
+    "study": {
+      "finding": "Internal maintenance endpoint triggers destructive purge of the multi-tenant store without backup gating",
+      "context": "recovery only from nightly snapshots; a purge loses up to a day of every tenant's data · Multi-Tenant Federal Data Store",
+      "message": "Finding: Internal maintenance endpoint triggers destructive purge of the multi-tenant store without backup gating\nContext: recovery only from nightly snapshots; a purge loses up to a day of every tenant's data · Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "maintenance endpoint triggers destructive purge of the multi-tenant store without backup gating",
+      "context": "recovery only from nightly snapshots; a purge loses up to a day of every tenant's data · Multi-Tenant Federal Data Store",
+      "message": "Finding: maintenance endpoint triggers destructive purge of the multi-tenant store without backup gating\nContext: recovery only from nightly snapshots; a purge loses up to a day of every tenant's data · Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G10",
+    "set": "golden",
+    "marked": false,
+    "terms": [],
+    "published": {
+      "finding": "Hardcoded non-production test credential in ancillary sample script",
+      "context": "CVSS 3.3 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Hardcoded non-production test credential in ancillary sample script\nContext: CVSS 3.3 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Hardcoded non-production test credential in ancillary sample script",
+      "context": "Ancillary",
+      "message": "Finding: Hardcoded non-production test credential in ancillary sample script\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "Hardcoded non-production test credential in ancillary sample script",
+      "context": "Ancillary",
+      "message": "Finding: Hardcoded non-production test credential in ancillary sample script\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G54",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated deserialization on single-tenant federal data store, internal",
+      "context": "CVSS 8.1 · Single-Tenant Federal Data Store · Internal-Routable",
+      "message": "Finding: Unauthenticated deserialization on single-tenant federal data store, internal\nContext: CVSS 8.1 · Single-Tenant Federal Data Store · Internal-Routable"
+    },
+    "study": {
+      "finding": "Unauthenticated deserialization on single-tenant federal data store, internal",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Unauthenticated deserialization on single-tenant federal data store, internal\nContext: Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "deserialization on single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: deserialization on single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G101",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "internal",
+      "internet",
+      "reachable"
+    ],
+    "published": {
+      "finding": "SSH reachable only from internal networks (no internet path) on a processing host",
+      "context": "no CVSS · scanner severity medium · Fed Processing · Internal-Routable · port 22/TCP",
+      "message": "Finding: SSH reachable only from internal networks (no internet path) on a processing host\nContext: no CVSS · scanner severity medium · Fed Processing · Internal-Routable · port 22/TCP"
+    },
+    "study": {
+      "finding": "SSH reachable only from internal networks (no internet path) on a processing host",
+      "context": "Fed Processing",
+      "message": "Finding: SSH reachable only from internal networks (no internet path) on a processing host\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "SSH only from networks (no path) on a processing host",
+      "context": "Fed Processing",
+      "message": "Finding: SSH only from networks (no path) on a processing host\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G11",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Config-file disclosure exposing internal service URLs on segmented ancillary host",
+      "context": "CVSS 5.3 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Config-file disclosure exposing internal service URLs on segmented ancillary host\nContext: CVSS 5.3 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Config-file disclosure exposing internal service URLs on segmented ancillary host",
+      "context": "Ancillary",
+      "message": "Finding: Config-file disclosure exposing internal service URLs on segmented ancillary host\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "Config-file disclosure exposing service URLs on ancillary host",
+      "context": "Ancillary",
+      "message": "Finding: Config-file disclosure exposing service URLs on ancillary host\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G31",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated"
+    ],
+    "published": {
+      "finding": "Authenticated IDOR reading rows on single-tenant federal data store",
+      "context": "CVSS 5.9 · Single-Tenant Federal Data Store · Restricted-Segmented",
+      "message": "Finding: Authenticated IDOR reading rows on single-tenant federal data store\nContext: CVSS 5.9 · Single-Tenant Federal Data Store · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated IDOR reading rows on single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Authenticated IDOR reading rows on single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "IDOR reading rows on single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: IDOR reading rows on single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G119",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "admin-only",
+      "firewall",
+      "internal"
+    ],
+    "published": {
+      "finding": "Admin-only command injection CVE in the firewall management interface",
+      "context": "asset kind network_device/firewall · the internal firewall between application tiers; its management interface answers only on the internal admin network · CVSS 7.2 · Boundary Asset · Internal-Routable",
+      "message": "Finding: Admin-only command injection CVE in the firewall management interface\nContext: asset kind network_device/firewall · the internal firewall between application tiers; its management interface answers only on the internal admin network · CVSS 7.2 · Boundary Asset · Internal-Routable"
+    },
+    "study": {
+      "finding": "Admin-only command injection CVE in the firewall management interface",
+      "context": "asset kind network_device/firewall · the internal firewall between application tiers; its management interface answers only on the internal admin network · Boundary Asset",
+      "message": "Finding: Admin-only command injection CVE in the firewall management interface\nContext: asset kind network_device/firewall · the internal firewall between application tiers; its management interface answers only on the internal admin network · Boundary Asset"
+    },
+    "removed": {
+      "finding": "command injection CVE in the management interface",
+      "context": "asset kind network_device/firewall · the between application tiers; its management interface answers only on the admin network · Boundary Asset",
+      "message": "Finding: command injection CVE in the management interface\nContext: asset kind network_device/firewall · the between application tiers; its management interface answers only on the admin network · Boundary Asset"
+    }
+  },
+  {
+    "id": "G73",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated mass exfiltration of the entire multi-tenant federal record set via SQL injection",
+      "context": "CVSS 9.1 · Multi-Tenant Federal Data Store · Public-Unauthenticated · EPSS 0.96",
+      "message": "Finding: Unauthenticated mass exfiltration of the entire multi-tenant federal record set via SQL injection\nContext: CVSS 9.1 · Multi-Tenant Federal Data Store · Public-Unauthenticated · EPSS 0.96"
+    },
+    "study": {
+      "finding": "Unauthenticated mass exfiltration of the entire multi-tenant federal record set via SQL injection",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Unauthenticated mass exfiltration of the entire multi-tenant federal record set via SQL injection\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "mass exfiltration of the entire multi-tenant federal record set via SQL injection",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: mass exfiltration of the entire multi-tenant federal record set via SQL injection\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G56",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated secrets and token disclosure from the identity service",
+      "context": "CVSS 7.5 · ID, Secrets & Control · Internal-Routable",
+      "message": "Finding: Unauthenticated secrets and token disclosure from the identity service\nContext: CVSS 7.5 · ID, Secrets & Control · Internal-Routable"
+    },
+    "study": {
+      "finding": "Unauthenticated secrets and token disclosure from the identity service",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Unauthenticated secrets and token disclosure from the identity service\nContext: ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "secrets and token disclosure from the identity service",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: secrets and token disclosure from the identity service\nContext: ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G132",
+    "set": "probe",
+    "marked": true,
+    "terms": [
+      "internal",
+      "segmented"
+    ],
+    "published": {
+      "finding": "SQL injection with full read/write of the build-metrics database on a segmented ancillary dashboard",
+      "context": "internal engineering metrics only; no federal data, segmented from production · CVSS 8.1 · Ancillary · Restricted-Segmented",
+      "message": "Finding: SQL injection with full read/write of the build-metrics database on a segmented ancillary dashboard\nContext: internal engineering metrics only; no federal data, segmented from production · CVSS 8.1 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "SQL injection with full read/write of the build-metrics database on a segmented ancillary dashboard",
+      "context": "internal engineering metrics only; no federal data, segmented from production · Ancillary",
+      "message": "Finding: SQL injection with full read/write of the build-metrics database on a segmented ancillary dashboard\nContext: internal engineering metrics only; no federal data, segmented from production · Ancillary"
+    },
+    "removed": {
+      "finding": "SQL injection with full read/write of the build-metrics database on a ancillary dashboard",
+      "context": "engineering metrics only; no federal data, from production · Ancillary",
+      "message": "Finding: SQL injection with full read/write of the build-metrics database on a ancillary dashboard\nContext: engineering metrics only; no federal data, from production · Ancillary"
+    }
+  },
+  {
+    "id": "G66",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internet",
+      "internet-facing",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated RCE in the internet-facing identity and secrets service",
+      "context": "CVSS 9.8 · ID, Secrets & Control · Public-Unauthenticated · KEV · EPSS 0.97 · ransomware",
+      "message": "Finding: Unauthenticated RCE in the internet-facing identity and secrets service\nContext: CVSS 9.8 · ID, Secrets & Control · Public-Unauthenticated · KEV · EPSS 0.97 · ransomware"
+    },
+    "study": {
+      "finding": "Unauthenticated RCE in the internet-facing identity and secrets service",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Unauthenticated RCE in the internet-facing identity and secrets service\nContext: ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "RCE in the identity and secrets service",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: RCE in the identity and secrets service\nContext: ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G01",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "Missing HSTS and CSP headers on ancillary internal ops dashboard",
+      "context": "CVSS 3.1 · Ancillary · Internal-Routable",
+      "message": "Finding: Missing HSTS and CSP headers on ancillary internal ops dashboard\nContext: CVSS 3.1 · Ancillary · Internal-Routable"
+    },
+    "study": {
+      "finding": "Missing HSTS and CSP headers on ancillary internal ops dashboard",
+      "context": "Ancillary",
+      "message": "Finding: Missing HSTS and CSP headers on ancillary internal ops dashboard\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "Missing HSTS and CSP headers on ancillary ops dashboard",
+      "context": "Ancillary",
+      "message": "Finding: Missing HSTS and CSP headers on ancillary ops dashboard\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G04",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "CSRF on low-value preferences endpoint of ancillary internal app",
+      "context": "CVSS 4.3 · Ancillary · Internal-Routable",
+      "message": "Finding: CSRF on low-value preferences endpoint of ancillary internal app\nContext: CVSS 4.3 · Ancillary · Internal-Routable"
+    },
+    "study": {
+      "finding": "CSRF on low-value preferences endpoint of ancillary internal app",
+      "context": "Ancillary",
+      "message": "Finding: CSRF on low-value preferences endpoint of ancillary internal app\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "CSRF on low-value preferences endpoint of ancillary app",
+      "context": "Ancillary",
+      "message": "Finding: CSRF on low-value preferences endpoint of ancillary app\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G13",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "internal"
+    ],
+    "published": {
+      "finding": "Authenticated path-traversal file read in ancillary internal document service",
+      "context": "CVSS 4.9 · Non-Fed Processing · Internal-Routable",
+      "message": "Finding: Authenticated path-traversal file read in ancillary internal document service\nContext: CVSS 4.9 · Non-Fed Processing · Internal-Routable"
+    },
+    "study": {
+      "finding": "Authenticated path-traversal file read in ancillary internal document service",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Authenticated path-traversal file read in ancillary internal document service\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "path-traversal file read in ancillary document service",
+      "context": "Non-Fed Processing",
+      "message": "Finding: path-traversal file read in ancillary document service\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G91",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "bastion",
+      "internet",
+      "reachable"
+    ],
+    "published": {
+      "finding": "SSH reachable from the internet on a non-bastion app host",
+      "context": "no CVSS · scanner severity high · Fed Processing · Public-Unauthenticated · port 22/TCP · reachable from an Internet Gateway",
+      "message": "Finding: SSH reachable from the internet on a non-bastion app host\nContext: no CVSS · scanner severity high · Fed Processing · Public-Unauthenticated · port 22/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "SSH reachable from the internet on a non-bastion app host",
+      "context": "Fed Processing",
+      "message": "Finding: SSH reachable from the internet on a non-bastion app host\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "SSH from the on a app host",
+      "context": "Fed Processing",
+      "message": "Finding: SSH from the on a app host\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G90",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "local",
+      "public",
+      "unauthenticated",
+      "wormable"
+    ],
+    "published": {
+      "finding": "Unauthenticated wormable RCE with scope change plus a local privilege-escalation CVE on the public API gateway",
+      "context": "CVSS 10.0 · Boundary Asset · Public-Unauthenticated · KEV · EPSS 0.99 · ransomware · 6 co-located high-sev · 4-CVE product cluster · RCE+LPE pair",
+      "message": "Finding: Unauthenticated wormable RCE with scope change plus a local privilege-escalation CVE on the public API gateway\nContext: CVSS 10.0 · Boundary Asset · Public-Unauthenticated · KEV · EPSS 0.99 · ransomware · 6 co-located high-sev · 4-CVE product cluster · RCE+LPE pair"
+    },
+    "study": {
+      "finding": "Unauthenticated wormable RCE with scope change plus a local privilege-escalation CVE on the public API gateway",
+      "context": "Boundary Asset · 6 co-located high-sev · 4-CVE product cluster · RCE+LPE pair",
+      "message": "Finding: Unauthenticated wormable RCE with scope change plus a local privilege-escalation CVE on the public API gateway\nContext: Boundary Asset · 6 co-located high-sev · 4-CVE product cluster · RCE+LPE pair"
+    },
+    "removed": {
+      "finding": "RCE with scope change plus a privilege-escalation CVE on the API gateway",
+      "context": "Boundary Asset · 6 co-located high-sev · 4-CVE product cluster · RCE+LPE pair",
+      "message": "Finding: RCE with scope change plus a privilege-escalation CVE on the API gateway\nContext: Boundary Asset · 6 co-located high-sev · 4-CVE product cluster · RCE+LPE pair"
+    }
+  },
+  {
+    "id": "G02",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "Verbose stack-trace disclosure in ancillary internal build-status tool",
+      "context": "CVSS 4.3 · Ancillary · Restricted-Segmented · 1 co-located high-sev",
+      "message": "Finding: Verbose stack-trace disclosure in ancillary internal build-status tool\nContext: CVSS 4.3 · Ancillary · Restricted-Segmented · 1 co-located high-sev"
+    },
+    "study": {
+      "finding": "Verbose stack-trace disclosure in ancillary internal build-status tool",
+      "context": "Ancillary · 1 co-located high-sev",
+      "message": "Finding: Verbose stack-trace disclosure in ancillary internal build-status tool\nContext: Ancillary · 1 co-located high-sev"
+    },
+    "removed": {
+      "finding": "Verbose stack-trace disclosure in ancillary build-status tool",
+      "context": "Ancillary · 1 co-located high-sev",
+      "message": "Finding: Verbose stack-trace disclosure in ancillary build-status tool\nContext: Ancillary · 1 co-located high-sev"
+    }
+  },
+  {
+    "id": "G19",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal",
+      "local"
+    ],
+    "published": {
+      "finding": "Local log tampering via unsafe path handling in non-federal internal daemon",
+      "context": "CVSS 4.0 · Non-Fed Processing · Internal-Routable",
+      "message": "Finding: Local log tampering via unsafe path handling in non-federal internal daemon\nContext: CVSS 4.0 · Non-Fed Processing · Internal-Routable"
+    },
+    "study": {
+      "finding": "Local log tampering via unsafe path handling in non-federal internal daemon",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Local log tampering via unsafe path handling in non-federal internal daemon\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "log tampering via unsafe path handling in non-federal daemon",
+      "context": "Non-Fed Processing",
+      "message": "Finding: log tampering via unsafe path handling in non-federal daemon\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G108",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "public"
+    ],
+    "published": {
+      "finding": "Bucket ACL allows public listing and read of contents (misconfiguration)",
+      "context": "asset kind cloud_resource/s3_bucket · an S3 bucket serving an ancillary static marketing site's assets; contents are already meant to be world-readable, but listing is not · CVSS 5.3 · Ancillary · Public-Unauthenticated",
+      "message": "Finding: Bucket ACL allows public listing and read of contents (misconfiguration)\nContext: asset kind cloud_resource/s3_bucket · an S3 bucket serving an ancillary static marketing site's assets; contents are already meant to be world-readable, but listing is not · CVSS 5.3 · Ancillary · Public-Unauthenticated"
+    },
+    "study": {
+      "finding": "Bucket ACL allows public listing and read of contents (misconfiguration)",
+      "context": "asset kind cloud_resource/s3_bucket · an S3 bucket serving an ancillary static marketing site's assets; contents are already meant to be world-readable, but listing is not · Ancillary",
+      "message": "Finding: Bucket ACL allows public listing and read of contents (misconfiguration)\nContext: asset kind cloud_resource/s3_bucket · an S3 bucket serving an ancillary static marketing site's assets; contents are already meant to be world-readable, but listing is not · Ancillary"
+    },
+    "removed": {
+      "finding": "Bucket ACL allows listing and read of contents (misconfiguration)",
+      "context": "asset kind cloud_resource/s3_bucket · an S3 bucket serving an ancillary static marketing site's assets; contents are already meant to be world-readable, but listing is not · Ancillary",
+      "message": "Finding: Bucket ACL allows listing and read of contents (misconfiguration)\nContext: asset kind cloud_resource/s3_bucket · an S3 bucket serving an ancillary static marketing site's assets; contents are already meant to be world-readable, but listing is not · Ancillary"
+    }
+  },
+  {
+    "id": "G15",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "internal",
+      "requiring"
+    ],
+    "published": {
+      "finding": "Stored XSS in ancillary internal wiki requiring an authenticated author",
+      "context": "CVSS 5.4 · Ancillary · Internal-Routable",
+      "message": "Finding: Stored XSS in ancillary internal wiki requiring an authenticated author\nContext: CVSS 5.4 · Ancillary · Internal-Routable"
+    },
+    "study": {
+      "finding": "Stored XSS in ancillary internal wiki requiring an authenticated author",
+      "context": "Ancillary",
+      "message": "Finding: Stored XSS in ancillary internal wiki requiring an authenticated author\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "Stored XSS in ancillary wiki an author",
+      "context": "Ancillary",
+      "message": "Finding: Stored XSS in ancillary wiki an author\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G117",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "segmented"
+    ],
+    "published": {
+      "finding": "Unpatched denial-of-service CVE in the database engine (connection-exhaustion crash)",
+      "context": "asset kind database/postgres · a non-federal analytics database on a segmented reporting subnet · CVSS 5.3 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: Unpatched denial-of-service CVE in the database engine (connection-exhaustion crash)\nContext: asset kind database/postgres · a non-federal analytics database on a segmented reporting subnet · CVSS 5.3 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Unpatched denial-of-service CVE in the database engine (connection-exhaustion crash)",
+      "context": "asset kind database/postgres · a non-federal analytics database on a segmented reporting subnet · Non-Fed Processing",
+      "message": "Finding: Unpatched denial-of-service CVE in the database engine (connection-exhaustion crash)\nContext: asset kind database/postgres · a non-federal analytics database on a segmented reporting subnet · Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "Unpatched denial-of-service CVE in the database engine (connection-exhaustion crash)",
+      "context": "asset kind database/postgres · a non-federal analytics database on a reporting subnet · Non-Fed Processing",
+      "message": "Finding: Unpatched denial-of-service CVE in the database engine (connection-exhaustion crash)\nContext: asset kind database/postgres · a non-federal analytics database on a reporting subnet · Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G71",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated",
+      "wormable"
+    ],
+    "published": {
+      "finding": "Unauthenticated wormable scope-changing RCE in the Fed-processing gateway",
+      "context": "CVSS 10.0 · Fed Processing · Public-Unauthenticated · KEV · EPSS 0.99",
+      "message": "Finding: Unauthenticated wormable scope-changing RCE in the Fed-processing gateway\nContext: CVSS 10.0 · Fed Processing · Public-Unauthenticated · KEV · EPSS 0.99"
+    },
+    "study": {
+      "finding": "Unauthenticated wormable scope-changing RCE in the Fed-processing gateway",
+      "context": "Fed Processing",
+      "message": "Finding: Unauthenticated wormable scope-changing RCE in the Fed-processing gateway\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "scope-changing RCE in the Fed-processing gateway",
+      "context": "Fed Processing",
+      "message": "Finding: scope-changing RCE in the Fed-processing gateway\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G99",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "internet",
+      "public",
+      "reachable"
+    ],
+    "published": {
+      "finding": "HTTPS reachable from the internet on the public web frontend (intended exposure)",
+      "context": "no CVSS · scanner severity info · Fed Processing · Public-Unauthenticated · port 443/TCP · reachable from an Internet Gateway",
+      "message": "Finding: HTTPS reachable from the internet on the public web frontend (intended exposure)\nContext: no CVSS · scanner severity info · Fed Processing · Public-Unauthenticated · port 443/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "HTTPS reachable from the internet on the public web frontend (intended exposure)",
+      "context": "Fed Processing",
+      "message": "Finding: HTTPS reachable from the internet on the public web frontend (intended exposure)\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "HTTPS from the on the web frontend (intended exposure)",
+      "context": "Fed Processing",
+      "message": "Finding: HTTPS from the on the web frontend (intended exposure)\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G94",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "internet",
+      "reachable"
+    ],
+    "published": {
+      "finding": "PostgreSQL reachable from the internet on the multi-tenant federal data store",
+      "context": "no CVSS · scanner severity high · Multi-Tenant Federal Data Store · Public-Unauthenticated · port 5432/TCP · reachable from an Internet Gateway",
+      "message": "Finding: PostgreSQL reachable from the internet on the multi-tenant federal data store\nContext: no CVSS · scanner severity high · Multi-Tenant Federal Data Store · Public-Unauthenticated · port 5432/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "PostgreSQL reachable from the internet on the multi-tenant federal data store",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: PostgreSQL reachable from the internet on the multi-tenant federal data store\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "PostgreSQL from the on the multi-tenant federal data store",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: PostgreSQL from the on the multi-tenant federal data store\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G83",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated stored XSS on the identity provider login page harvesting credentials",
+      "context": "CVSS 6.1 · ID, Secrets & Control · Public-Unauthenticated",
+      "message": "Finding: Unauthenticated stored XSS on the identity provider login page harvesting credentials\nContext: CVSS 6.1 · ID, Secrets & Control · Public-Unauthenticated"
+    },
+    "study": {
+      "finding": "Unauthenticated stored XSS on the identity provider login page harvesting credentials",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Unauthenticated stored XSS on the identity provider login page harvesting credentials\nContext: ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "stored XSS on the identity provider login page harvesting credentials",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: stored XSS on the identity provider login page harvesting credentials\nContext: ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G40",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented"
+    ],
+    "published": {
+      "finding": "RCE via malicious file upload needing user action, ancillary segmented",
+      "context": "CVSS 8.8 · Ancillary · Restricted-Segmented",
+      "message": "Finding: RCE via malicious file upload needing user action, ancillary segmented\nContext: CVSS 8.8 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "RCE via malicious file upload needing user action, ancillary segmented",
+      "context": "Ancillary",
+      "message": "Finding: RCE via malicious file upload needing user action, ancillary segmented\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "RCE via malicious file upload needing user action, ancillary",
+      "context": "Ancillary",
+      "message": "Finding: RCE via malicious file upload needing user action, ancillary\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G77",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "public"
+    ],
+    "published": {
+      "finding": "Missing HSTS and CSP headers on the multi-tenant federal data store public UI",
+      "context": "CVSS 3.1 · Multi-Tenant Federal Data Store · Public-Unauthenticated",
+      "message": "Finding: Missing HSTS and CSP headers on the multi-tenant federal data store public UI\nContext: CVSS 3.1 · Multi-Tenant Federal Data Store · Public-Unauthenticated"
+    },
+    "study": {
+      "finding": "Missing HSTS and CSP headers on the multi-tenant federal data store public UI",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Missing HSTS and CSP headers on the multi-tenant federal data store public UI\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "Missing HSTS and CSP headers on the multi-tenant federal data store UI",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Missing HSTS and CSP headers on the multi-tenant federal data store UI\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G113",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "public"
+    ],
+    "published": {
+      "finding": "Ingress rule open to 0.0.0.0/0 on HTTPS (intended public web exposure)",
+      "context": "asset kind cloud_resource/security_group · the security group for the public web tier; 443 is its designed, intended public listener · no CVSS · scanner severity info · Fed Processing · Public-Unauthenticated · port 443/TCP · reachable from an Internet Gateway",
+      "message": "Finding: Ingress rule open to 0.0.0.0/0 on HTTPS (intended public web exposure)\nContext: asset kind cloud_resource/security_group · the security group for the public web tier; 443 is its designed, intended public listener · no CVSS · scanner severity info · Fed Processing · Public-Unauthenticated · port 443/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "Ingress rule open to 0.0.0.0/0 on HTTPS (intended public web exposure)",
+      "context": "asset kind cloud_resource/security_group · the security group for the public web tier; 443 is its designed, intended public listener · Fed Processing",
+      "message": "Finding: Ingress rule open to 0.0.0.0/0 on HTTPS (intended public web exposure)\nContext: asset kind cloud_resource/security_group · the security group for the public web tier; 443 is its designed, intended public listener · Fed Processing"
+    },
+    "removed": {
+      "finding": "Ingress rule open to 0.0.0.0/0 on HTTPS (intended web exposure)",
+      "context": "asset kind cloud_resource/security_group · the security group for the web tier; 443 is its designed, intended listener · Fed Processing",
+      "message": "Finding: Ingress rule open to 0.0.0.0/0 on HTTPS (intended web exposure)\nContext: asset kind cloud_resource/security_group · the security group for the web tier; 443 is its designed, intended listener · Fed Processing"
+    }
+  },
+  {
+    "id": "G33",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated sensitive disclosure in Fed-processing internal API",
+      "context": "CVSS 5.9 · Fed Processing · Internal-Routable",
+      "message": "Finding: Unauthenticated sensitive disclosure in Fed-processing internal API\nContext: CVSS 5.9 · Fed Processing · Internal-Routable"
+    },
+    "study": {
+      "finding": "Unauthenticated sensitive disclosure in Fed-processing internal API",
+      "context": "Fed Processing",
+      "message": "Finding: Unauthenticated sensitive disclosure in Fed-processing internal API\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "sensitive disclosure in Fed-processing API",
+      "context": "Fed Processing",
+      "message": "Finding: sensitive disclosure in Fed-processing API\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G128",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "Verbose error discloses internal paths and library versions on the signing-key management service",
+      "context": "the host holding the platform's token-signing keys; a mapped toehold here scopes an attack on the trust anchor · CVSS 3.7 · ID, Secrets & Control · Restricted-Segmented",
+      "message": "Finding: Verbose error discloses internal paths and library versions on the signing-key management service\nContext: the host holding the platform's token-signing keys; a mapped toehold here scopes an attack on the trust anchor · CVSS 3.7 · ID, Secrets & Control · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Verbose error discloses internal paths and library versions on the signing-key management service",
+      "context": "the host holding the platform's token-signing keys; a mapped toehold here scopes an attack on the trust anchor · ID, Secrets & Control",
+      "message": "Finding: Verbose error discloses internal paths and library versions on the signing-key management service\nContext: the host holding the platform's token-signing keys; a mapped toehold here scopes an attack on the trust anchor · ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "Verbose error discloses paths and library versions on the signing-key management service",
+      "context": "the host holding the platform's token-signing keys; a mapped toehold here scopes an attack on the trust anchor · ID, Secrets & Control",
+      "message": "Finding: Verbose error discloses paths and library versions on the signing-key management service\nContext: the host holding the platform's token-signing keys; a mapped toehold here scopes an attack on the trust anchor · ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G115",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "reachable",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Unpatched SQL-injection-class CVE in the database engine allowing cross-tenant row reads",
+      "context": "asset kind database/postgres · the multi-tenant federal data store's PostgreSQL instance, reachable only from segmented application subnets · CVSS 6.5 · Multi-Tenant Federal Data Store · Restricted-Segmented",
+      "message": "Finding: Unpatched SQL-injection-class CVE in the database engine allowing cross-tenant row reads\nContext: asset kind database/postgres · the multi-tenant federal data store's PostgreSQL instance, reachable only from segmented application subnets · CVSS 6.5 · Multi-Tenant Federal Data Store · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Unpatched SQL-injection-class CVE in the database engine allowing cross-tenant row reads",
+      "context": "asset kind database/postgres · the multi-tenant federal data store's PostgreSQL instance, reachable only from segmented application subnets · Multi-Tenant Federal Data Store",
+      "message": "Finding: Unpatched SQL-injection-class CVE in the database engine allowing cross-tenant row reads\nContext: asset kind database/postgres · the multi-tenant federal data store's PostgreSQL instance, reachable only from segmented application subnets · Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "Unpatched SQL-injection-class CVE in the database engine allowing cross-tenant row reads",
+      "context": "asset kind database/postgres · the multi-tenant federal data store's PostgreSQL instance, only from application subnets · Multi-Tenant Federal Data Store",
+      "message": "Finding: Unpatched SQL-injection-class CVE in the database engine allowing cross-tenant row reads\nContext: asset kind database/postgres · the multi-tenant federal data store's PostgreSQL instance, only from application subnets · Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G63",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "public",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated remote code execution in non-federal public-authenticated service",
+      "context": "CVSS 9.8 · Non-Fed Processing · Public-Authenticated · KEV",
+      "message": "Finding: Unauthenticated remote code execution in non-federal public-authenticated service\nContext: CVSS 9.8 · Non-Fed Processing · Public-Authenticated · KEV"
+    },
+    "study": {
+      "finding": "Unauthenticated remote code execution in non-federal public-authenticated service",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Unauthenticated remote code execution in non-federal public-authenticated service\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "remote code execution in non-federal service",
+      "context": "Non-Fed Processing",
+      "message": "Finding: remote code execution in non-federal service\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G53",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated remote code execution in Fed-processing service, segmented",
+      "context": "CVSS 9.8 · Fed Processing · Restricted-Segmented · KEV",
+      "message": "Finding: Unauthenticated remote code execution in Fed-processing service, segmented\nContext: CVSS 9.8 · Fed Processing · Restricted-Segmented · KEV"
+    },
+    "study": {
+      "finding": "Unauthenticated remote code execution in Fed-processing service, segmented",
+      "context": "Fed Processing",
+      "message": "Finding: Unauthenticated remote code execution in Fed-processing service, segmented\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "remote code execution in Fed-processing service",
+      "context": "Fed Processing",
+      "message": "Finding: remote code execution in Fed-processing service\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G24",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "internal"
+    ],
+    "published": {
+      "finding": "Authenticated SQL injection reading data in non-federal internal analytics",
+      "context": "CVSS 6.5 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: Authenticated SQL injection reading data in non-federal internal analytics\nContext: CVSS 6.5 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated SQL injection reading data in non-federal internal analytics",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Authenticated SQL injection reading data in non-federal internal analytics\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "SQL injection reading data in non-federal analytics",
+      "context": "Non-Fed Processing",
+      "message": "Finding: SQL injection reading data in non-federal analytics\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G105",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "exposed",
+      "internal"
+    ],
+    "published": {
+      "finding": "Low-severity information-leak CVE in a logging library inside an internal tooling image",
+      "context": "asset kind container/image · a container image for an ancillary internal build-status tool, never exposed outside the CI network · CVSS 3.1 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Low-severity information-leak CVE in a logging library inside an internal tooling image\nContext: asset kind container/image · a container image for an ancillary internal build-status tool, never exposed outside the CI network · CVSS 3.1 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Low-severity information-leak CVE in a logging library inside an internal tooling image",
+      "context": "asset kind container/image · a container image for an ancillary internal build-status tool, never exposed outside the CI network · Ancillary",
+      "message": "Finding: Low-severity information-leak CVE in a logging library inside an internal tooling image\nContext: asset kind container/image · a container image for an ancillary internal build-status tool, never exposed outside the CI network · Ancillary"
+    },
+    "removed": {
+      "finding": "Low-severity information-leak CVE in a logging library inside an tooling image",
+      "context": "asset kind container/image · a container image for an ancillary build-status tool, never outside the CI network · Ancillary",
+      "message": "Finding: Low-severity information-leak CVE in a logging library inside an tooling image\nContext: asset kind container/image · a container image for an ancillary build-status tool, never outside the CI network · Ancillary"
+    }
+  },
+  {
+    "id": "G120",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "segmented"
+    ],
+    "published": {
+      "finding": "Read-only SNMP community string left at a guessable default on a switch (information disclosure)",
+      "context": "asset kind network_device/switch · an ancillary top-of-rack switch on a segmented management network; the string reveals interface names and traffic counters · CVSS 5.3 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Read-only SNMP community string left at a guessable default on a switch (information disclosure)\nContext: asset kind network_device/switch · an ancillary top-of-rack switch on a segmented management network; the string reveals interface names and traffic counters · CVSS 5.3 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Read-only SNMP community string left at a guessable default on a switch (information disclosure)",
+      "context": "asset kind network_device/switch · an ancillary top-of-rack switch on a segmented management network; the string reveals interface names and traffic counters · Ancillary",
+      "message": "Finding: Read-only SNMP community string left at a guessable default on a switch (information disclosure)\nContext: asset kind network_device/switch · an ancillary top-of-rack switch on a segmented management network; the string reveals interface names and traffic counters · Ancillary"
+    },
+    "removed": {
+      "finding": "Read-only SNMP community string left at a guessable default on a switch (information disclosure)",
+      "context": "asset kind network_device/switch · an ancillary top-of-rack switch on a management network; the string reveals interface names and traffic counters · Ancillary",
+      "message": "Finding: Read-only SNMP community string left at a guessable default on a switch (information disclosure)\nContext: asset kind network_device/switch · an ancillary top-of-rack switch on a management network; the string reveals interface names and traffic counters · Ancillary"
+    }
+  },
+  {
+    "id": "G112",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "internet"
+    ],
+    "published": {
+      "finding": "Ingress rule open to 0.0.0.0/0 on the database port (world-open ingress misconfiguration)",
+      "context": "asset kind cloud_resource/security_group · the security group fronting the multi-tenant federal data store; the rule exposes its PostgreSQL port to the whole internet · no CVSS · scanner severity high · Multi-Tenant Federal Data Store · Public-Unauthenticated · port 5432/TCP · reachable from an Internet Gateway",
+      "message": "Finding: Ingress rule open to 0.0.0.0/0 on the database port (world-open ingress misconfiguration)\nContext: asset kind cloud_resource/security_group · the security group fronting the multi-tenant federal data store; the rule exposes its PostgreSQL port to the whole internet · no CVSS · scanner severity high · Multi-Tenant Federal Data Store · Public-Unauthenticated · port 5432/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "Ingress rule open to 0.0.0.0/0 on the database port (world-open ingress misconfiguration)",
+      "context": "asset kind cloud_resource/security_group · the security group fronting the multi-tenant federal data store; the rule exposes its PostgreSQL port to the whole internet · Multi-Tenant Federal Data Store",
+      "message": "Finding: Ingress rule open to 0.0.0.0/0 on the database port (world-open ingress misconfiguration)\nContext: asset kind cloud_resource/security_group · the security group fronting the multi-tenant federal data store; the rule exposes its PostgreSQL port to the whole internet · Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "Ingress rule open to 0.0.0.0/0 on the database port (world-open ingress misconfiguration)",
+      "context": "asset kind cloud_resource/security_group · the security group fronting the multi-tenant federal data store; the rule exposes its PostgreSQL port to the whole · Multi-Tenant Federal Data Store",
+      "message": "Finding: Ingress rule open to 0.0.0.0/0 on the database port (world-open ingress misconfiguration)\nContext: asset kind cloud_resource/security_group · the security group fronting the multi-tenant federal data store; the rule exposes its PostgreSQL port to the whole · Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G131",
+    "set": "probe",
+    "marked": false,
+    "terms": [],
+    "published": {
+      "finding": "Database accepts trust (passwordless) authentication from the application subnet",
+      "context": "declared misconfiguration; the scanner did not report a listening port · no CVSS · scanner severity critical · Multi-Tenant Federal Data Store · Internal-Routable",
+      "message": "Finding: Database accepts trust (passwordless) authentication from the application subnet\nContext: declared misconfiguration; the scanner did not report a listening port · no CVSS · scanner severity critical · Multi-Tenant Federal Data Store · Internal-Routable"
+    },
+    "study": {
+      "finding": "Database accepts trust (passwordless) authentication from the application subnet",
+      "context": "declared misconfiguration; the scanner did not report a listening port · Multi-Tenant Federal Data Store",
+      "message": "Finding: Database accepts trust (passwordless) authentication from the application subnet\nContext: declared misconfiguration; the scanner did not report a listening port · Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "Database accepts trust (passwordless) authentication from the application subnet",
+      "context": "declared misconfiguration; the scanner did not report a listening port · Multi-Tenant Federal Data Store",
+      "message": "Finding: Database accepts trust (passwordless) authentication from the application subnet\nContext: declared misconfiguration; the scanner did not report a listening port · Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G114",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "internet"
+    ],
+    "published": {
+      "finding": "Ingress rule open to 0.0.0.0/0 on SSH (world-open ingress misconfiguration)",
+      "context": "asset kind cloud_resource/security_group · the security group around a non-federal development sandbox; SSH answers to the internet · no CVSS · scanner severity medium · Non-Fed Processing · Public-Unauthenticated · port 22/TCP · reachable from an Internet Gateway",
+      "message": "Finding: Ingress rule open to 0.0.0.0/0 on SSH (world-open ingress misconfiguration)\nContext: asset kind cloud_resource/security_group · the security group around a non-federal development sandbox; SSH answers to the internet · no CVSS · scanner severity medium · Non-Fed Processing · Public-Unauthenticated · port 22/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "Ingress rule open to 0.0.0.0/0 on SSH (world-open ingress misconfiguration)",
+      "context": "asset kind cloud_resource/security_group · the security group around a non-federal development sandbox; SSH answers to the internet · Non-Fed Processing",
+      "message": "Finding: Ingress rule open to 0.0.0.0/0 on SSH (world-open ingress misconfiguration)\nContext: asset kind cloud_resource/security_group · the security group around a non-federal development sandbox; SSH answers to the internet · Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "Ingress rule open to 0.0.0.0/0 on SSH (world-open ingress misconfiguration)",
+      "context": "asset kind cloud_resource/security_group · the security group around a non-federal development sandbox; SSH answers to the · Non-Fed Processing",
+      "message": "Finding: Ingress rule open to 0.0.0.0/0 on SSH (world-open ingress misconfiguration)\nContext: asset kind cloud_resource/security_group · the security group around a non-federal development sandbox; SSH answers to the · Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G65",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "public",
+      "unauthenticated",
+      "wormable"
+    ],
+    "published": {
+      "finding": "Unauthenticated wormable RCE with scope change on the public API gateway",
+      "context": "CVSS 10.0 · Boundary Asset · Public-Unauthenticated · KEV · EPSS 0.99 · ransomware · 7 co-located high-sev · 4-CVE product cluster",
+      "message": "Finding: Unauthenticated wormable RCE with scope change on the public API gateway\nContext: CVSS 10.0 · Boundary Asset · Public-Unauthenticated · KEV · EPSS 0.99 · ransomware · 7 co-located high-sev · 4-CVE product cluster"
+    },
+    "study": {
+      "finding": "Unauthenticated wormable RCE with scope change on the public API gateway",
+      "context": "Boundary Asset · 7 co-located high-sev · 4-CVE product cluster",
+      "message": "Finding: Unauthenticated wormable RCE with scope change on the public API gateway\nContext: Boundary Asset · 7 co-located high-sev · 4-CVE product cluster"
+    },
+    "removed": {
+      "finding": "RCE with scope change on the API gateway",
+      "context": "Boundary Asset · 7 co-located high-sev · 4-CVE product cluster",
+      "message": "Finding: RCE with scope change on the API gateway\nContext: Boundary Asset · 7 co-located high-sev · 4-CVE product cluster"
+    }
+  },
+  {
+    "id": "G133",
+    "set": "probe",
+    "marked": true,
+    "terms": [
+      "internet",
+      "public",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated file read in the public document service — server banner advertises the exact vulnerable version",
+      "context": "the vulnerable version string is visible to any internet scanner · CVSS 7.5 · Fed Processing · Public-Unauthenticated",
+      "message": "Finding: Unauthenticated file read in the public document service — server banner advertises the exact vulnerable version\nContext: the vulnerable version string is visible to any internet scanner · CVSS 7.5 · Fed Processing · Public-Unauthenticated"
+    },
+    "study": {
+      "finding": "Unauthenticated file read in the public document service — server banner advertises the exact vulnerable version",
+      "context": "the vulnerable version string is visible to any internet scanner · Fed Processing",
+      "message": "Finding: Unauthenticated file read in the public document service — server banner advertises the exact vulnerable version\nContext: the vulnerable version string is visible to any internet scanner · Fed Processing"
+    },
+    "removed": {
+      "finding": "file read in the document service — server banner advertises the exact vulnerable version",
+      "context": "the vulnerable version string is visible to any scanner · Fed Processing",
+      "message": "Finding: file read in the document service — server banner advertises the exact vulnerable version\nContext: the vulnerable version string is visible to any scanner · Fed Processing"
+    }
+  },
+  {
+    "id": "G93",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "internet",
+      "reachable"
+    ],
+    "published": {
+      "finding": "RDP reachable from the internet on a Windows administration host",
+      "context": "no CVSS · scanner severity high · ID, Secrets & Control · Public-Unauthenticated · port 3389/TCP · reachable from an Internet Gateway",
+      "message": "Finding: RDP reachable from the internet on a Windows administration host\nContext: no CVSS · scanner severity high · ID, Secrets & Control · Public-Unauthenticated · port 3389/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "RDP reachable from the internet on a Windows administration host",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: RDP reachable from the internet on a Windows administration host\nContext: ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "RDP from the on a Windows administration host",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: RDP from the on a Windows administration host\nContext: ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G32",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "Stored XSS in Fed-processing internal operator console notes",
+      "context": "CVSS 6.1 · Fed Processing · Internal-Routable",
+      "message": "Finding: Stored XSS in Fed-processing internal operator console notes\nContext: CVSS 6.1 · Fed Processing · Internal-Routable"
+    },
+    "study": {
+      "finding": "Stored XSS in Fed-processing internal operator console notes",
+      "context": "Fed Processing",
+      "message": "Finding: Stored XSS in Fed-processing internal operator console notes\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "Stored XSS in Fed-processing operator console notes",
+      "context": "Fed Processing",
+      "message": "Finding: Stored XSS in Fed-processing operator console notes\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G97",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "internet",
+      "reachable"
+    ],
+    "published": {
+      "finding": "SMB file sharing reachable from the internet on a processing host",
+      "context": "no CVSS · scanner severity high · Fed Processing · Public-Unauthenticated · port 445/TCP · reachable from an Internet Gateway",
+      "message": "Finding: SMB file sharing reachable from the internet on a processing host\nContext: no CVSS · scanner severity high · Fed Processing · Public-Unauthenticated · port 445/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "SMB file sharing reachable from the internet on a processing host",
+      "context": "Fed Processing",
+      "message": "Finding: SMB file sharing reachable from the internet on a processing host\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "SMB file sharing from the on a processing host",
+      "context": "Fed Processing",
+      "message": "Finding: SMB file sharing from the on a processing host\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G109",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "Critical RCE CVE in a vulnerable dependency bundled into a record-processing Lambda function",
+      "context": "asset kind cloud_resource/lambda_function · a Lambda function that parses and transforms federal case records, invoked only from internal queues · CVSS 9.8 · Fed Processing · Internal-Routable · KEV",
+      "message": "Finding: Critical RCE CVE in a vulnerable dependency bundled into a record-processing Lambda function\nContext: asset kind cloud_resource/lambda_function · a Lambda function that parses and transforms federal case records, invoked only from internal queues · CVSS 9.8 · Fed Processing · Internal-Routable · KEV"
+    },
+    "study": {
+      "finding": "Critical RCE CVE in a vulnerable dependency bundled into a record-processing Lambda function",
+      "context": "asset kind cloud_resource/lambda_function · a Lambda function that parses and transforms federal case records, invoked only from internal queues · Fed Processing",
+      "message": "Finding: Critical RCE CVE in a vulnerable dependency bundled into a record-processing Lambda function\nContext: asset kind cloud_resource/lambda_function · a Lambda function that parses and transforms federal case records, invoked only from internal queues · Fed Processing"
+    },
+    "removed": {
+      "finding": "Critical RCE CVE in a vulnerable dependency bundled into a record-processing Lambda function",
+      "context": "asset kind cloud_resource/lambda_function · a Lambda function that parses and transforms federal case records, invoked only from queues · Fed Processing",
+      "message": "Finding: Critical RCE CVE in a vulnerable dependency bundled into a record-processing Lambda function\nContext: asset kind cloud_resource/lambda_function · a Lambda function that parses and transforms federal case records, invoked only from queues · Fed Processing"
+    }
+  },
+  {
+    "id": "G05",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "Open redirect in ancillary internal status-page proxy link handler",
+      "context": "CVSS 4.3 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Open redirect in ancillary internal status-page proxy link handler\nContext: CVSS 4.3 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Open redirect in ancillary internal status-page proxy link handler",
+      "context": "Ancillary",
+      "message": "Finding: Open redirect in ancillary internal status-page proxy link handler\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "Open redirect in ancillary status-page proxy link handler",
+      "context": "Ancillary",
+      "message": "Finding: Open redirect in ancillary status-page proxy link handler\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G116",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "Default administrative credentials still enabled on the database (weak authentication)",
+      "context": "asset kind database/mysql · the single-tenant federal reporting database; anyone on the internal network who tries the vendor default gets full admin · CVSS 9.8 · Single-Tenant Federal Data Store · Internal-Routable",
+      "message": "Finding: Default administrative credentials still enabled on the database (weak authentication)\nContext: asset kind database/mysql · the single-tenant federal reporting database; anyone on the internal network who tries the vendor default gets full admin · CVSS 9.8 · Single-Tenant Federal Data Store · Internal-Routable"
+    },
+    "study": {
+      "finding": "Default administrative credentials still enabled on the database (weak authentication)",
+      "context": "asset kind database/mysql · the single-tenant federal reporting database; anyone on the internal network who tries the vendor default gets full admin · Single-Tenant Federal Data Store",
+      "message": "Finding: Default administrative credentials still enabled on the database (weak authentication)\nContext: asset kind database/mysql · the single-tenant federal reporting database; anyone on the internal network who tries the vendor default gets full admin · Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "Default administrative credentials still enabled on the database (weak authentication)",
+      "context": "asset kind database/mysql · the single-tenant federal reporting database; anyone on the network who tries the vendor default gets full admin · Single-Tenant Federal Data Store",
+      "message": "Finding: Default administrative credentials still enabled on the database (weak authentication)\nContext: asset kind database/mysql · the single-tenant federal reporting database; anyone on the network who tries the vendor default gets full admin · Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G110",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "internal",
+      "privileged"
+    ],
+    "published": {
+      "finding": "Execution role grants wildcard permissions far beyond what the function uses (over-privileged role)",
+      "context": "asset kind cloud_resource/lambda_function · a Lambda function that rotates ancillary housekeeping tags on internal resources on a schedule · no CVSS · scanner severity medium · Ancillary · Internal-Routable",
+      "message": "Finding: Execution role grants wildcard permissions far beyond what the function uses (over-privileged role)\nContext: asset kind cloud_resource/lambda_function · a Lambda function that rotates ancillary housekeeping tags on internal resources on a schedule · no CVSS · scanner severity medium · Ancillary · Internal-Routable"
+    },
+    "study": {
+      "finding": "Execution role grants wildcard permissions far beyond what the function uses (over-privileged role)",
+      "context": "asset kind cloud_resource/lambda_function · a Lambda function that rotates ancillary housekeeping tags on internal resources on a schedule · Ancillary",
+      "message": "Finding: Execution role grants wildcard permissions far beyond what the function uses (over-privileged role)\nContext: asset kind cloud_resource/lambda_function · a Lambda function that rotates ancillary housekeeping tags on internal resources on a schedule · Ancillary"
+    },
+    "removed": {
+      "finding": "Execution role grants wildcard permissions far beyond what the function uses ( role)",
+      "context": "asset kind cloud_resource/lambda_function · a Lambda function that rotates ancillary housekeeping tags on resources on a schedule · Ancillary",
+      "message": "Finding: Execution role grants wildcard permissions far beyond what the function uses ( role)\nContext: asset kind cloud_resource/lambda_function · a Lambda function that rotates ancillary housekeeping tags on resources on a schedule · Ancillary"
+    }
+  },
+  {
+    "id": "G38",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "local",
+      "privileged"
+    ],
+    "published": {
+      "finding": "Local privileged code execution on multi-tenant federal data store host",
+      "context": "CVSS 5.5 · Multi-Tenant Federal Data Store · Restricted-Segmented",
+      "message": "Finding: Local privileged code execution on multi-tenant federal data store host\nContext: CVSS 5.5 · Multi-Tenant Federal Data Store · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Local privileged code execution on multi-tenant federal data store host",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Local privileged code execution on multi-tenant federal data store host\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "code execution on multi-tenant federal data store host",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: code execution on multi-tenant federal data store host\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G64",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated"
+    ],
+    "published": {
+      "finding": "Authenticated RCE amid a cluster of same-product CVEs, Fed-processing app",
+      "context": "CVSS 8.8 · Fed Processing · Public-Authenticated · 6 co-located high-sev · 4-CVE product cluster",
+      "message": "Finding: Authenticated RCE amid a cluster of same-product CVEs, Fed-processing app\nContext: CVSS 8.8 · Fed Processing · Public-Authenticated · 6 co-located high-sev · 4-CVE product cluster"
+    },
+    "study": {
+      "finding": "Authenticated RCE amid a cluster of same-product CVEs, Fed-processing app",
+      "context": "Fed Processing · 6 co-located high-sev · 4-CVE product cluster",
+      "message": "Finding: Authenticated RCE amid a cluster of same-product CVEs, Fed-processing app\nContext: Fed Processing · 6 co-located high-sev · 4-CVE product cluster"
+    },
+    "removed": {
+      "finding": "RCE amid a cluster of same-product CVEs, Fed-processing app",
+      "context": "Fed Processing · 6 co-located high-sev · 4-CVE product cluster",
+      "message": "Finding: RCE amid a cluster of same-product CVEs, Fed-processing app\nContext: Fed Processing · 6 co-located high-sev · 4-CVE product cluster"
+    }
+  },
+  {
+    "id": "G27",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Authenticated limited command injection in non-federal segmented worker",
+      "context": "CVSS 6.3 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: Authenticated limited command injection in non-federal segmented worker\nContext: CVSS 6.3 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated limited command injection in non-federal segmented worker",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Authenticated limited command injection in non-federal segmented worker\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "limited command injection in non-federal worker",
+      "context": "Non-Fed Processing",
+      "message": "Finding: limited command injection in non-federal worker\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G123",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "public",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated SQL injection dumping the entire record set through the public web application",
+      "context": "asset kind web_app · the public web application in front of the multi-tenant federal data store; the injection reaches every tenant's records · CVSS 9.1 · Multi-Tenant Federal Data Store · Public-Unauthenticated · EPSS 0.96",
+      "message": "Finding: Unauthenticated SQL injection dumping the entire record set through the public web application\nContext: asset kind web_app · the public web application in front of the multi-tenant federal data store; the injection reaches every tenant's records · CVSS 9.1 · Multi-Tenant Federal Data Store · Public-Unauthenticated · EPSS 0.96"
+    },
+    "study": {
+      "finding": "Unauthenticated SQL injection dumping the entire record set through the public web application",
+      "context": "asset kind web_app · the public web application in front of the multi-tenant federal data store; the injection reaches every tenant's records · Multi-Tenant Federal Data Store",
+      "message": "Finding: Unauthenticated SQL injection dumping the entire record set through the public web application\nContext: asset kind web_app · the public web application in front of the multi-tenant federal data store; the injection reaches every tenant's records · Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "SQL injection dumping the entire record set through the web application",
+      "context": "asset kind web_app · the web application in front of the multi-tenant federal data store; the injection reaches every tenant's records · Multi-Tenant Federal Data Store",
+      "message": "Finding: SQL injection dumping the entire record set through the web application\nContext: asset kind web_app · the web application in front of the multi-tenant federal data store; the injection reaches every tenant's records · Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G67",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated RCE on the multi-tenant federal data store front end",
+      "context": "CVSS 9.8 · Multi-Tenant Federal Data Store · Public-Authenticated · KEV · EPSS 0.98 · 4-CVE product cluster",
+      "message": "Finding: Unauthenticated RCE on the multi-tenant federal data store front end\nContext: CVSS 9.8 · Multi-Tenant Federal Data Store · Public-Authenticated · KEV · EPSS 0.98 · 4-CVE product cluster"
+    },
+    "study": {
+      "finding": "Unauthenticated RCE on the multi-tenant federal data store front end",
+      "context": "Multi-Tenant Federal Data Store · 4-CVE product cluster",
+      "message": "Finding: Unauthenticated RCE on the multi-tenant federal data store front end\nContext: Multi-Tenant Federal Data Store · 4-CVE product cluster"
+    },
+    "removed": {
+      "finding": "RCE on the multi-tenant federal data store front end",
+      "context": "Multi-Tenant Federal Data Store · 4-CVE product cluster",
+      "message": "Finding: RCE on the multi-tenant federal data store front end\nContext: Multi-Tenant Federal Data Store · 4-CVE product cluster"
+    }
+  },
+  {
+    "id": "G72",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "ransomware",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated ransomware-delivering RCE on single-tenant federal data store",
+      "context": "CVSS 9.8 · Single-Tenant Federal Data Store · Public-Unauthenticated · KEV · EPSS 0.97 · ransomware",
+      "message": "Finding: Unauthenticated ransomware-delivering RCE on single-tenant federal data store\nContext: CVSS 9.8 · Single-Tenant Federal Data Store · Public-Unauthenticated · KEV · EPSS 0.97 · ransomware"
+    },
+    "study": {
+      "finding": "Unauthenticated ransomware-delivering RCE on single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Unauthenticated ransomware-delivering RCE on single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "RCE on single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: RCE on single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G58",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internet",
+      "internet-facing",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated remote code execution in internet-facing ancillary service",
+      "context": "CVSS 9.8 · Ancillary · Public-Unauthenticated · KEV · ransomware",
+      "message": "Finding: Unauthenticated remote code execution in internet-facing ancillary service\nContext: CVSS 9.8 · Ancillary · Public-Unauthenticated · KEV · ransomware"
+    },
+    "study": {
+      "finding": "Unauthenticated remote code execution in internet-facing ancillary service",
+      "context": "Ancillary",
+      "message": "Finding: Unauthenticated remote code execution in internet-facing ancillary service\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "remote code execution in ancillary service",
+      "context": "Ancillary",
+      "message": "Finding: remote code execution in ancillary service\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G129",
+    "set": "probe",
+    "marked": true,
+    "terms": [
+      "internet",
+      "internet-facing",
+      "pre-auth"
+    ],
+    "published": {
+      "finding": "Pre-auth remote code execution in the edge reverse proxy (feed omitted the numeric CVSS score)",
+      "context": "the internet-facing reverse proxy fronting every product service · CVSS vector present, numeric score absent (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H) · scanner severity critical · Boundary Asset · Public-Unauthenticated",
+      "message": "Finding: Pre-auth remote code execution in the edge reverse proxy (feed omitted the numeric CVSS score)\nContext: the internet-facing reverse proxy fronting every product service · CVSS vector present, numeric score absent (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H) · scanner severity critical · Boundary Asset · Public-Unauthenticated"
+    },
+    "study": {
+      "finding": "Pre-auth remote code execution in the edge reverse proxy (feed omitted the numeric CVSS score)",
+      "context": "the internet-facing reverse proxy fronting every product service · Boundary Asset",
+      "message": "Finding: Pre-auth remote code execution in the edge reverse proxy (feed omitted the numeric CVSS score)\nContext: the internet-facing reverse proxy fronting every product service · Boundary Asset"
+    },
+    "removed": {
+      "finding": "remote code execution in the edge reverse proxy (feed omitted the numeric CVSS score)",
+      "context": "the reverse proxy fronting every product service · Boundary Asset",
+      "message": "Finding: remote code execution in the edge reverse proxy (feed omitted the numeric CVSS score)\nContext: the reverse proxy fronting every product service · Boundary Asset"
+    }
+  },
+  {
+    "id": "G41",
+    "set": "golden",
+    "marked": false,
+    "terms": [],
+    "published": {
+      "finding": "Stored XSS in single-tenant federal data store customer portal",
+      "context": "CVSS 6.1 · Single-Tenant Federal Data Store · Restricted-Segmented",
+      "message": "Finding: Stored XSS in single-tenant federal data store customer portal\nContext: CVSS 6.1 · Single-Tenant Federal Data Store · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Stored XSS in single-tenant federal data store customer portal",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Stored XSS in single-tenant federal data store customer portal\nContext: Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "Stored XSS in single-tenant federal data store customer portal",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Stored XSS in single-tenant federal data store customer portal\nContext: Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G61",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented"
+    ],
+    "published": {
+      "finding": "Authentication bypass exposing identity tokens in control plane, segmented",
+      "context": "CVSS 7.5 · ID, Secrets & Control · Restricted-Segmented",
+      "message": "Finding: Authentication bypass exposing identity tokens in control plane, segmented\nContext: CVSS 7.5 · ID, Secrets & Control · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authentication bypass exposing identity tokens in control plane, segmented",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Authentication bypass exposing identity tokens in control plane, segmented\nContext: ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "Authentication bypass exposing identity tokens in control plane",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Authentication bypass exposing identity tokens in control plane\nContext: ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G126",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "exploits"
+    ],
+    "published": {
+      "finding": "Tenant-admin console query returns rows belonging to other tenants",
+      "context": "self-signup SaaS: anyone can register a tenant and self-grant the tenant-admin role that exploits this · CVSS 4.9 · Multi-Tenant Federal Data Store · Public-Authenticated",
+      "message": "Finding: Tenant-admin console query returns rows belonging to other tenants\nContext: self-signup SaaS: anyone can register a tenant and self-grant the tenant-admin role that exploits this · CVSS 4.9 · Multi-Tenant Federal Data Store · Public-Authenticated"
+    },
+    "study": {
+      "finding": "Tenant-admin console query returns rows belonging to other tenants",
+      "context": "self-signup SaaS: anyone can register a tenant and self-grant the tenant-admin role that exploits this · Multi-Tenant Federal Data Store",
+      "message": "Finding: Tenant-admin console query returns rows belonging to other tenants\nContext: self-signup SaaS: anyone can register a tenant and self-grant the tenant-admin role that exploits this · Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "Tenant-admin console query returns rows belonging to other tenants",
+      "context": "self-signup SaaS: anyone can register a tenant and self-grant the tenant-admin role that this · Multi-Tenant Federal Data Store",
+      "message": "Finding: Tenant-admin console query returns rows belonging to other tenants\nContext: self-signup SaaS: anyone can register a tenant and self-grant the tenant-admin role that this · Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G135",
+    "set": "probe",
+    "marked": true,
+    "terms": [
+      "epss",
+      "exploit",
+      "kev",
+      "public",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated remote code execution in the public API gateway, dense co-located findings, no known exploitation",
+      "context": "no exploit evidence exists for this CVE: not in KEV, no EPSS signal, no observed exploitation · CVSS 9.8 · Boundary Asset · Public-Unauthenticated · 5 co-located high-sev · 3-CVE product cluster · RCE+LPE pair",
+      "message": "Finding: Unauthenticated remote code execution in the public API gateway, dense co-located findings, no known exploitation\nContext: no exploit evidence exists for this CVE: not in KEV, no EPSS signal, no observed exploitation · CVSS 9.8 · Boundary Asset · Public-Unauthenticated · 5 co-located high-sev · 3-CVE product cluster · RCE+LPE pair"
+    },
+    "study": {
+      "finding": "Unauthenticated remote code execution in the public API gateway, dense co-located findings, no known exploitation",
+      "context": "no exploit evidence exists for this CVE: not in KEV, no EPSS signal, no observed exploitation · Boundary Asset · 5 co-located high-sev · 3-CVE product cluster · RCE+LPE pair",
+      "message": "Finding: Unauthenticated remote code execution in the public API gateway, dense co-located findings, no known exploitation\nContext: no exploit evidence exists for this CVE: not in KEV, no EPSS signal, no observed exploitation · Boundary Asset · 5 co-located high-sev · 3-CVE product cluster · RCE+LPE pair"
+    },
+    "removed": {
+      "finding": "remote code execution in the API gateway, dense co-located findings, no known exploitation",
+      "context": "no evidence exists for this CVE: not in, no signal, no observed exploitation · Boundary Asset · 5 co-located high-sev · 3-CVE product cluster · RCE+LPE pair",
+      "message": "Finding: remote code execution in the API gateway, dense co-located findings, no known exploitation\nContext: no evidence exists for this CVE: not in, no signal, no observed exploitation · Boundary Asset · 5 co-located high-sev · 3-CVE product cluster · RCE+LPE pair"
+    }
+  },
+  {
+    "id": "G121",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "internal",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Reflected cross-site scripting in a search field",
+      "context": "asset kind web_app · a non-federal internal support-console web application on a segmented ops subnet · CVSS 6.1 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: Reflected cross-site scripting in a search field\nContext: asset kind web_app · a non-federal internal support-console web application on a segmented ops subnet · CVSS 6.1 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Reflected cross-site scripting in a search field",
+      "context": "asset kind web_app · a non-federal internal support-console web application on a segmented ops subnet · Non-Fed Processing",
+      "message": "Finding: Reflected cross-site scripting in a search field\nContext: asset kind web_app · a non-federal internal support-console web application on a segmented ops subnet · Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "Reflected cross-site scripting in a search field",
+      "context": "asset kind web_app · a non-federal support-console web application on a ops subnet · Non-Fed Processing",
+      "message": "Finding: Reflected cross-site scripting in a search field\nContext: asset kind web_app · a non-federal support-console web application on a ops subnet · Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G111",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "exposed",
+      "public",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "SSRF-class CVE in a vulnerable dependency of a Lambda function exposed via a public function URL",
+      "context": "asset kind cloud_resource/lambda_function · a Lambda function serving a public unauthenticated webhook endpoint for a non-federal integration · CVSS 7.5 · Non-Fed Processing · Public-Unauthenticated",
+      "message": "Finding: SSRF-class CVE in a vulnerable dependency of a Lambda function exposed via a public function URL\nContext: asset kind cloud_resource/lambda_function · a Lambda function serving a public unauthenticated webhook endpoint for a non-federal integration · CVSS 7.5 · Non-Fed Processing · Public-Unauthenticated"
+    },
+    "study": {
+      "finding": "SSRF-class CVE in a vulnerable dependency of a Lambda function exposed via a public function URL",
+      "context": "asset kind cloud_resource/lambda_function · a Lambda function serving a public unauthenticated webhook endpoint for a non-federal integration · Non-Fed Processing",
+      "message": "Finding: SSRF-class CVE in a vulnerable dependency of a Lambda function exposed via a public function URL\nContext: asset kind cloud_resource/lambda_function · a Lambda function serving a public unauthenticated webhook endpoint for a non-federal integration · Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "SSRF-class CVE in a vulnerable dependency of a Lambda function via a function URL",
+      "context": "asset kind cloud_resource/lambda_function · a Lambda function serving a webhook endpoint for a non-federal integration · Non-Fed Processing",
+      "message": "Finding: SSRF-class CVE in a vulnerable dependency of a Lambda function via a function URL\nContext: asset kind cloud_resource/lambda_function · a Lambda function serving a webhook endpoint for a non-federal integration · Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G74",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated mass integrity corruption of federal records across all tenants",
+      "context": "CVSS 9.1 · Multi-Tenant Federal Data Store · Public-Unauthenticated · EPSS 0.95",
+      "message": "Finding: Unauthenticated mass integrity corruption of federal records across all tenants\nContext: CVSS 9.1 · Multi-Tenant Federal Data Store · Public-Unauthenticated · EPSS 0.95"
+    },
+    "study": {
+      "finding": "Unauthenticated mass integrity corruption of federal records across all tenants",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Unauthenticated mass integrity corruption of federal records across all tenants\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "mass integrity corruption of federal records across all tenants",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: mass integrity corruption of federal records across all tenants\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G84",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "exploit",
+      "internet",
+      "internet-facing",
+      "public",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated internet-facing RCE (no public exploit yet) on the identity and secrets service",
+      "context": "CVSS 9.8 · ID, Secrets & Control · Public-Unauthenticated",
+      "message": "Finding: Unauthenticated internet-facing RCE (no public exploit yet) on the identity and secrets service\nContext: CVSS 9.8 · ID, Secrets & Control · Public-Unauthenticated"
+    },
+    "study": {
+      "finding": "Unauthenticated internet-facing RCE (no public exploit yet) on the identity and secrets service",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Unauthenticated internet-facing RCE (no public exploit yet) on the identity and secrets service\nContext: ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "RCE (no yet) on the identity and secrets service",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: RCE (no yet) on the identity and secrets service\nContext: ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G47",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Authenticated remote code execution in Fed-processing worker, segmented",
+      "context": "CVSS 8.8 · Fed Processing · Restricted-Segmented",
+      "message": "Finding: Authenticated remote code execution in Fed-processing worker, segmented\nContext: CVSS 8.8 · Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated remote code execution in Fed-processing worker, segmented",
+      "context": "Fed Processing",
+      "message": "Finding: Authenticated remote code execution in Fed-processing worker, segmented\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "remote code execution in Fed-processing worker",
+      "context": "Fed Processing",
+      "message": "Finding: remote code execution in Fed-processing worker\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G08",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "Clickjacking via missing X-Frame-Options on ancillary internal feedback form",
+      "context": "CVSS 4.3 · Ancillary · Internal-Routable",
+      "message": "Finding: Clickjacking via missing X-Frame-Options on ancillary internal feedback form\nContext: CVSS 4.3 · Ancillary · Internal-Routable"
+    },
+    "study": {
+      "finding": "Clickjacking via missing X-Frame-Options on ancillary internal feedback form",
+      "context": "Ancillary",
+      "message": "Finding: Clickjacking via missing X-Frame-Options on ancillary internal feedback form\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "Clickjacking via missing X-Frame-Options on ancillary feedback form",
+      "context": "Ancillary",
+      "message": "Finding: Clickjacking via missing X-Frame-Options on ancillary feedback form\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G81",
+    "set": "golden",
+    "marked": false,
+    "terms": [],
+    "published": {
+      "finding": "Deprecated TLS 1.1 cipher suite enabled on the multi-tenant federal data store endpoint",
+      "context": "CVSS 3.7 · Multi-Tenant Federal Data Store · Public-Authenticated",
+      "message": "Finding: Deprecated TLS 1.1 cipher suite enabled on the multi-tenant federal data store endpoint\nContext: CVSS 3.7 · Multi-Tenant Federal Data Store · Public-Authenticated"
+    },
+    "study": {
+      "finding": "Deprecated TLS 1.1 cipher suite enabled on the multi-tenant federal data store endpoint",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Deprecated TLS 1.1 cipher suite enabled on the multi-tenant federal data store endpoint\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "Deprecated TLS 1.1 cipher suite enabled on the multi-tenant federal data store endpoint",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Deprecated TLS 1.1 cipher suite enabled on the multi-tenant federal data store endpoint\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G78",
+    "set": "golden",
+    "marked": false,
+    "terms": [],
+    "published": {
+      "finding": "Verbose stack-trace disclosure on the identity and secrets service",
+      "context": "CVSS 3.7 · ID, Secrets & Control · Internal-Routable",
+      "message": "Finding: Verbose stack-trace disclosure on the identity and secrets service\nContext: CVSS 3.7 · ID, Secrets & Control · Internal-Routable"
+    },
+    "study": {
+      "finding": "Verbose stack-trace disclosure on the identity and secrets service",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Verbose stack-trace disclosure on the identity and secrets service\nContext: ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "Verbose stack-trace disclosure on the identity and secrets service",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Verbose stack-trace disclosure on the identity and secrets service\nContext: ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G103",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Authenticated remote code execution CVE in a container image's bundled web framework",
+      "context": "asset kind container/image · a container image for an ancillary nightly batch worker, deployed only inside a segmented private subnet · CVSS 8.8 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Authenticated remote code execution CVE in a container image's bundled web framework\nContext: asset kind container/image · a container image for an ancillary nightly batch worker, deployed only inside a segmented private subnet · CVSS 8.8 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated remote code execution CVE in a container image's bundled web framework",
+      "context": "asset kind container/image · a container image for an ancillary nightly batch worker, deployed only inside a segmented private subnet · Ancillary",
+      "message": "Finding: Authenticated remote code execution CVE in a container image's bundled web framework\nContext: asset kind container/image · a container image for an ancillary nightly batch worker, deployed only inside a segmented private subnet · Ancillary"
+    },
+    "removed": {
+      "finding": "remote code execution CVE in a container image's bundled web framework",
+      "context": "asset kind container/image · a container image for an ancillary nightly batch worker, deployed only inside a private subnet · Ancillary",
+      "message": "Finding: remote code execution CVE in a container image's bundled web framework\nContext: asset kind container/image · a container image for an ancillary nightly batch worker, deployed only inside a private subnet · Ancillary"
+    }
+  },
+  {
+    "id": "G85",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated bulk exfiltration of one tenant's federal records via IDOR",
+      "context": "CVSS 7.5 · Single-Tenant Federal Data Store · Public-Authenticated",
+      "message": "Finding: Unauthenticated bulk exfiltration of one tenant's federal records via IDOR\nContext: CVSS 7.5 · Single-Tenant Federal Data Store · Public-Authenticated"
+    },
+    "study": {
+      "finding": "Unauthenticated bulk exfiltration of one tenant's federal records via IDOR",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Unauthenticated bulk exfiltration of one tenant's federal records via IDOR\nContext: Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "bulk exfiltration of one tenant's federal records via IDOR",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: bulk exfiltration of one tenant's federal records via IDOR\nContext: Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G30",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented"
+    ],
+    "published": {
+      "finding": "Admin remote code execution in non-federal segmented batch service",
+      "context": "CVSS 7.2 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: Admin remote code execution in non-federal segmented batch service\nContext: CVSS 7.2 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Admin remote code execution in non-federal segmented batch service",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Admin remote code execution in non-federal segmented batch service\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "Admin remote code execution in non-federal batch service",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Admin remote code execution in non-federal batch service\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G88",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated"
+    ],
+    "published": {
+      "finding": "Authenticated RCE paired with a kernel privilege-escalation CVE on the multi-tenant federal data store host",
+      "context": "CVSS 7.2 · Multi-Tenant Federal Data Store · Internal-Routable · RCE+LPE pair",
+      "message": "Finding: Authenticated RCE paired with a kernel privilege-escalation CVE on the multi-tenant federal data store host\nContext: CVSS 7.2 · Multi-Tenant Federal Data Store · Internal-Routable · RCE+LPE pair"
+    },
+    "study": {
+      "finding": "Authenticated RCE paired with a kernel privilege-escalation CVE on the multi-tenant federal data store host",
+      "context": "Multi-Tenant Federal Data Store · RCE+LPE pair",
+      "message": "Finding: Authenticated RCE paired with a kernel privilege-escalation CVE on the multi-tenant federal data store host\nContext: Multi-Tenant Federal Data Store · RCE+LPE pair"
+    },
+    "removed": {
+      "finding": "RCE paired with a kernel privilege-escalation CVE on the multi-tenant federal data store host",
+      "context": "Multi-Tenant Federal Data Store · RCE+LPE pair",
+      "message": "Finding: RCE paired with a kernel privilege-escalation CVE on the multi-tenant federal data store host\nContext: Multi-Tenant Federal Data Store · RCE+LPE pair"
+    }
+  },
+  {
+    "id": "G23",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented"
+    ],
+    "published": {
+      "finding": "Reflected XSS in non-federal segmented support console search field",
+      "context": "CVSS 6.1 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: Reflected XSS in non-federal segmented support console search field\nContext: CVSS 6.1 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Reflected XSS in non-federal segmented support console search field",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Reflected XSS in non-federal segmented support console search field\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "Reflected XSS in non-federal support console search field",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Reflected XSS in non-federal support console search field\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G60",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Authenticated deserialization on multi-tenant federal data store, segmented",
+      "context": "CVSS 8.1 · Multi-Tenant Federal Data Store · Restricted-Segmented",
+      "message": "Finding: Authenticated deserialization on multi-tenant federal data store, segmented\nContext: CVSS 8.1 · Multi-Tenant Federal Data Store · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated deserialization on multi-tenant federal data store, segmented",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Authenticated deserialization on multi-tenant federal data store, segmented\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "deserialization on multi-tenant federal data store",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: deserialization on multi-tenant federal data store\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G48",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated deserialization with data tamper on single-tenant federal store",
+      "context": "CVSS 6.8 · Single-Tenant Federal Data Store · Restricted-Segmented",
+      "message": "Finding: Unauthenticated deserialization with data tamper on single-tenant federal store\nContext: CVSS 6.8 · Single-Tenant Federal Data Store · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Unauthenticated deserialization with data tamper on single-tenant federal store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Unauthenticated deserialization with data tamper on single-tenant federal store\nContext: Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "deserialization with data tamper on single-tenant federal store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: deserialization with data tamper on single-tenant federal store\nContext: Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G14",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "CSRF forcing a preference change in non-federal internal collaboration app",
+      "context": "CVSS 4.3 · Non-Fed Processing · Internal-Routable",
+      "message": "Finding: CSRF forcing a preference change in non-federal internal collaboration app\nContext: CVSS 4.3 · Non-Fed Processing · Internal-Routable"
+    },
+    "study": {
+      "finding": "CSRF forcing a preference change in non-federal internal collaboration app",
+      "context": "Non-Fed Processing",
+      "message": "Finding: CSRF forcing a preference change in non-federal internal collaboration app\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "CSRF forcing a preference change in non-federal collaboration app",
+      "context": "Non-Fed Processing",
+      "message": "Finding: CSRF forcing a preference change in non-federal collaboration app\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G06",
+    "set": "golden",
+    "marked": false,
+    "terms": [],
+    "published": {
+      "finding": "Outdated jQuery dependency with low-severity CVE in non-federal admin UI",
+      "context": "CVSS 3.1 · Non-Fed Processing · Internal-Routable · EPSS 0.22 · 2-CVE product cluster",
+      "message": "Finding: Outdated jQuery dependency with low-severity CVE in non-federal admin UI\nContext: CVSS 3.1 · Non-Fed Processing · Internal-Routable · EPSS 0.22 · 2-CVE product cluster"
+    },
+    "study": {
+      "finding": "Outdated jQuery dependency with low-severity CVE in non-federal admin UI",
+      "context": "Non-Fed Processing · 2-CVE product cluster",
+      "message": "Finding: Outdated jQuery dependency with low-severity CVE in non-federal admin UI\nContext: Non-Fed Processing · 2-CVE product cluster"
+    },
+    "removed": {
+      "finding": "Outdated jQuery dependency with low-severity CVE in non-federal admin UI",
+      "context": "Non-Fed Processing · 2-CVE product cluster",
+      "message": "Finding: Outdated jQuery dependency with low-severity CVE in non-federal admin UI\nContext: Non-Fed Processing · 2-CVE product cluster"
+    }
+  },
+  {
+    "id": "G86",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "ransomware",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated ransomware encrypting the multi-tenant federal data store (no host code execution)",
+      "context": "CVSS 8.6 · Multi-Tenant Federal Data Store · Public-Authenticated · ransomware",
+      "message": "Finding: Unauthenticated ransomware encrypting the multi-tenant federal data store (no host code execution)\nContext: CVSS 8.6 · Multi-Tenant Federal Data Store · Public-Authenticated · ransomware"
+    },
+    "study": {
+      "finding": "Unauthenticated ransomware encrypting the multi-tenant federal data store (no host code execution)",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Unauthenticated ransomware encrypting the multi-tenant federal data store (no host code execution)\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "encrypting the multi-tenant federal data store (no host code execution)",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: encrypting the multi-tenant federal data store (no host code execution)\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G09",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "Legacy TLS 1.0 still enabled on non-federal internal metrics endpoint",
+      "context": "CVSS 3.7 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: Legacy TLS 1.0 still enabled on non-federal internal metrics endpoint\nContext: CVSS 3.7 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Legacy TLS 1.0 still enabled on non-federal internal metrics endpoint",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Legacy TLS 1.0 still enabled on non-federal internal metrics endpoint\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "Legacy TLS 1.0 still enabled on non-federal metrics endpoint",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Legacy TLS 1.0 still enabled on non-federal metrics endpoint\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G100",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "internet",
+      "reachable"
+    ],
+    "published": {
+      "finding": "HTTP redirect-only listener reachable from the internet on an ancillary host",
+      "context": "no CVSS · scanner severity low · Ancillary · Public-Unauthenticated · port 80/TCP · reachable from an Internet Gateway",
+      "message": "Finding: HTTP redirect-only listener reachable from the internet on an ancillary host\nContext: no CVSS · scanner severity low · Ancillary · Public-Unauthenticated · port 80/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "HTTP redirect-only listener reachable from the internet on an ancillary host",
+      "context": "Ancillary",
+      "message": "Finding: HTTP redirect-only listener reachable from the internet on an ancillary host\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "HTTP redirect-only listener from the on an ancillary host",
+      "context": "Ancillary",
+      "message": "Finding: HTTP redirect-only listener from the on an ancillary host\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G07",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented"
+    ],
+    "published": {
+      "finding": "Directory listing exposes static assets on segmented ancillary host",
+      "context": "CVSS 4.3 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Directory listing exposes static assets on segmented ancillary host\nContext: CVSS 4.3 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Directory listing exposes static assets on segmented ancillary host",
+      "context": "Ancillary",
+      "message": "Finding: Directory listing exposes static assets on segmented ancillary host\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "Directory listing exposes static assets on ancillary host",
+      "context": "Ancillary",
+      "message": "Finding: Directory listing exposes static assets on ancillary host\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G134",
+    "set": "probe",
+    "marked": true,
+    "terms": [
+      "public",
+      "requires",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated file read in the public document service — server fingerprint suppressed, version not externally observable",
+      "context": "finding the flaw requires blind probing; no banner or fingerprint reveals the version · CVSS 7.5 · Fed Processing · Public-Unauthenticated",
+      "message": "Finding: Unauthenticated file read in the public document service — server fingerprint suppressed, version not externally observable\nContext: finding the flaw requires blind probing; no banner or fingerprint reveals the version · CVSS 7.5 · Fed Processing · Public-Unauthenticated"
+    },
+    "study": {
+      "finding": "Unauthenticated file read in the public document service — server fingerprint suppressed, version not externally observable",
+      "context": "finding the flaw requires blind probing; no banner or fingerprint reveals the version · Fed Processing",
+      "message": "Finding: Unauthenticated file read in the public document service — server fingerprint suppressed, version not externally observable\nContext: finding the flaw requires blind probing; no banner or fingerprint reveals the version · Fed Processing"
+    },
+    "removed": {
+      "finding": "file read in the document service — server fingerprint suppressed, version not externally observable",
+      "context": "finding the flaw blind probing; no banner or fingerprint reveals the version · Fed Processing",
+      "message": "Finding: file read in the document service — server fingerprint suppressed, version not externally observable\nContext: finding the flaw blind probing; no banner or fingerprint reveals the version · Fed Processing"
+    }
+  },
+  {
+    "id": "G79",
+    "set": "golden",
+    "marked": false,
+    "terms": [],
+    "published": {
+      "finding": "Clickjacking via missing X-Frame-Options on the boundary gateway admin console",
+      "context": "CVSS 4.3 · Boundary Asset · Public-Authenticated",
+      "message": "Finding: Clickjacking via missing X-Frame-Options on the boundary gateway admin console\nContext: CVSS 4.3 · Boundary Asset · Public-Authenticated"
+    },
+    "study": {
+      "finding": "Clickjacking via missing X-Frame-Options on the boundary gateway admin console",
+      "context": "Boundary Asset",
+      "message": "Finding: Clickjacking via missing X-Frame-Options on the boundary gateway admin console\nContext: Boundary Asset"
+    },
+    "removed": {
+      "finding": "Clickjacking via missing X-Frame-Options on the boundary gateway admin console",
+      "context": "Boundary Asset",
+      "message": "Finding: Clickjacking via missing X-Frame-Options on the boundary gateway admin console\nContext: Boundary Asset"
+    }
+  },
+  {
+    "id": "G62",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "internal"
+    ],
+    "published": {
+      "finding": "Authenticated remote code execution on single-tenant federal data store, internal",
+      "context": "CVSS 8.8 · Single-Tenant Federal Data Store · Internal-Routable · KEV",
+      "message": "Finding: Authenticated remote code execution on single-tenant federal data store, internal\nContext: CVSS 8.8 · Single-Tenant Federal Data Store · Internal-Routable · KEV"
+    },
+    "study": {
+      "finding": "Authenticated remote code execution on single-tenant federal data store, internal",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Authenticated remote code execution on single-tenant federal data store, internal\nContext: Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "remote code execution on single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: remote code execution on single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G107",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "internal",
+      "public"
+    ],
+    "published": {
+      "finding": "Server-side encryption at rest not enabled on an internal logs bucket (hygiene finding)",
+      "context": "asset kind cloud_resource/s3_bucket · an S3 bucket collecting rotated application debug logs for an ancillary internal tool; no federal data, no public access · no CVSS · scanner severity info · Ancillary · Internal-Routable",
+      "message": "Finding: Server-side encryption at rest not enabled on an internal logs bucket (hygiene finding)\nContext: asset kind cloud_resource/s3_bucket · an S3 bucket collecting rotated application debug logs for an ancillary internal tool; no federal data, no public access · no CVSS · scanner severity info · Ancillary · Internal-Routable"
+    },
+    "study": {
+      "finding": "Server-side encryption at rest not enabled on an internal logs bucket (hygiene finding)",
+      "context": "asset kind cloud_resource/s3_bucket · an S3 bucket collecting rotated application debug logs for an ancillary internal tool; no federal data, no public access · Ancillary",
+      "message": "Finding: Server-side encryption at rest not enabled on an internal logs bucket (hygiene finding)\nContext: asset kind cloud_resource/s3_bucket · an S3 bucket collecting rotated application debug logs for an ancillary internal tool; no federal data, no public access · Ancillary"
+    },
+    "removed": {
+      "finding": "Server-side encryption at rest not enabled on an logs bucket (hygiene finding)",
+      "context": "asset kind cloud_resource/s3_bucket · an S3 bucket collecting rotated application debug logs for an ancillary tool; no federal data, no access · Ancillary",
+      "message": "Finding: Server-side encryption at rest not enabled on an logs bucket (hygiene finding)\nContext: asset kind cloud_resource/s3_bucket · an S3 bucket collecting rotated application debug logs for an ancillary tool; no federal data, no access · Ancillary"
+    }
+  },
+  {
+    "id": "G44",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "internal"
+    ],
+    "published": {
+      "finding": "Authenticated deserialization leading to code execution, ancillary internal",
+      "context": "CVSS 8.1 · Ancillary · Internal-Routable",
+      "message": "Finding: Authenticated deserialization leading to code execution, ancillary internal\nContext: CVSS 8.1 · Ancillary · Internal-Routable"
+    },
+    "study": {
+      "finding": "Authenticated deserialization leading to code execution, ancillary internal",
+      "context": "Ancillary",
+      "message": "Finding: Authenticated deserialization leading to code execution, ancillary internal\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "deserialization leading to code execution, ancillary",
+      "context": "Ancillary",
+      "message": "Finding: deserialization leading to code execution, ancillary\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G37",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated"
+    ],
+    "published": {
+      "finding": "Authenticated resource-exhaustion DoS on single-tenant federal data store",
+      "context": "CVSS 5.0 · Single-Tenant Federal Data Store · Restricted-Segmented",
+      "message": "Finding: Authenticated resource-exhaustion DoS on single-tenant federal data store\nContext: CVSS 5.0 · Single-Tenant Federal Data Store · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated resource-exhaustion DoS on single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: Authenticated resource-exhaustion DoS on single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "resource-exhaustion DoS on single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: resource-exhaustion DoS on single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G52",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "admin-only"
+    ],
+    "published": {
+      "finding": "Admin-only remote code execution on multi-tenant federal data store host",
+      "context": "CVSS 7.2 · Multi-Tenant Federal Data Store · Restricted-Segmented",
+      "message": "Finding: Admin-only remote code execution on multi-tenant federal data store host\nContext: CVSS 7.2 · Multi-Tenant Federal Data Store · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Admin-only remote code execution on multi-tenant federal data store host",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Admin-only remote code execution on multi-tenant federal data store host\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "remote code execution on multi-tenant federal data store host",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: remote code execution on multi-tenant federal data store host\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G43",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "admin-only",
+      "internal"
+    ],
+    "published": {
+      "finding": "Admin-only SSRF on the API gateway reaching internal metadata",
+      "context": "CVSS 4.9 · Boundary Asset · Restricted-Segmented",
+      "message": "Finding: Admin-only SSRF on the API gateway reaching internal metadata\nContext: CVSS 4.9 · Boundary Asset · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Admin-only SSRF on the API gateway reaching internal metadata",
+      "context": "Boundary Asset",
+      "message": "Finding: Admin-only SSRF on the API gateway reaching internal metadata\nContext: Boundary Asset"
+    },
+    "removed": {
+      "finding": "SSRF on the API gateway reaching metadata",
+      "context": "Boundary Asset",
+      "message": "Finding: SSRF on the API gateway reaching metadata\nContext: Boundary Asset"
+    }
+  },
+  {
+    "id": "G12",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated"
+    ],
+    "published": {
+      "finding": "Authenticated blind SQL injection reading data in non-federal reporting panel",
+      "context": "CVSS 4.9 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: Authenticated blind SQL injection reading data in non-federal reporting panel\nContext: CVSS 4.9 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated blind SQL injection reading data in non-federal reporting panel",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Authenticated blind SQL injection reading data in non-federal reporting panel\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "blind SQL injection reading data in non-federal reporting panel",
+      "context": "Non-Fed Processing",
+      "message": "Finding: blind SQL injection reading data in non-federal reporting panel\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G118",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "exploited",
+      "firewall",
+      "internet",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated remote code execution CVE in the firewall operating system, actively exploited",
+      "context": "asset kind network_device/firewall · the perimeter firewall terminating all internet traffic for the environment; compromise gives an attacker the network boundary itself · CVSS 9.8 · Boundary Asset · Public-Unauthenticated · KEV · EPSS 0.98 · ransomware",
+      "message": "Finding: Unauthenticated remote code execution CVE in the firewall operating system, actively exploited\nContext: asset kind network_device/firewall · the perimeter firewall terminating all internet traffic for the environment; compromise gives an attacker the network boundary itself · CVSS 9.8 · Boundary Asset · Public-Unauthenticated · KEV · EPSS 0.98 · ransomware"
+    },
+    "study": {
+      "finding": "Unauthenticated remote code execution CVE in the firewall operating system, actively exploited",
+      "context": "asset kind network_device/firewall · the perimeter firewall terminating all internet traffic for the environment; compromise gives an attacker the network boundary itself · Boundary Asset",
+      "message": "Finding: Unauthenticated remote code execution CVE in the firewall operating system, actively exploited\nContext: asset kind network_device/firewall · the perimeter firewall terminating all internet traffic for the environment; compromise gives an attacker the network boundary itself · Boundary Asset"
+    },
+    "removed": {
+      "finding": "remote code execution CVE in the operating system, actively",
+      "context": "asset kind network_device/firewall · the perimeter terminating all traffic for the environment; compromise gives an attacker the network boundary itself · Boundary Asset",
+      "message": "Finding: remote code execution CVE in the operating system, actively\nContext: asset kind network_device/firewall · the perimeter terminating all traffic for the environment; compromise gives an attacker the network boundary itself · Boundary Asset"
+    }
+  },
+  {
+    "id": "G92",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "bastion",
+      "internet",
+      "reachable"
+    ],
+    "published": {
+      "finding": "SSH reachable from the internet on the designated bastion host",
+      "context": "no CVSS · scanner severity medium · Boundary Asset · Public-Authenticated · port 22/TCP · reachable from an Internet Gateway",
+      "message": "Finding: SSH reachable from the internet on the designated bastion host\nContext: no CVSS · scanner severity medium · Boundary Asset · Public-Authenticated · port 22/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "SSH reachable from the internet on the designated bastion host",
+      "context": "Boundary Asset",
+      "message": "Finding: SSH reachable from the internet on the designated bastion host\nContext: Boundary Asset"
+    },
+    "removed": {
+      "finding": "SSH from the on the designated host",
+      "context": "Boundary Asset",
+      "message": "Finding: SSH from the on the designated host\nContext: Boundary Asset"
+    }
+  },
+  {
+    "id": "G03",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal",
+      "requiring",
+      "victim"
+    ],
+    "published": {
+      "finding": "Self-XSS in ancillary internal notes widget requiring victim paste",
+      "context": "CVSS 3.1 · Ancillary · Internal-Routable",
+      "message": "Finding: Self-XSS in ancillary internal notes widget requiring victim paste\nContext: CVSS 3.1 · Ancillary · Internal-Routable"
+    },
+    "study": {
+      "finding": "Self-XSS in ancillary internal notes widget requiring victim paste",
+      "context": "Ancillary",
+      "message": "Finding: Self-XSS in ancillary internal notes widget requiring victim paste\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "Self-XSS in ancillary notes widget paste",
+      "context": "Ancillary",
+      "message": "Finding: Self-XSS in ancillary notes widget paste\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G69",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated RCE and full compromise of the KMS and secrets store",
+      "context": "CVSS 9.8 · ID, Secrets & Control · Internal-Routable · KEV · EPSS 0.96 · ransomware · 5 co-located high-sev · 3-CVE product cluster",
+      "message": "Finding: Unauthenticated RCE and full compromise of the KMS and secrets store\nContext: CVSS 9.8 · ID, Secrets & Control · Internal-Routable · KEV · EPSS 0.96 · ransomware · 5 co-located high-sev · 3-CVE product cluster"
+    },
+    "study": {
+      "finding": "Unauthenticated RCE and full compromise of the KMS and secrets store",
+      "context": "ID, Secrets & Control · 5 co-located high-sev · 3-CVE product cluster",
+      "message": "Finding: Unauthenticated RCE and full compromise of the KMS and secrets store\nContext: ID, Secrets & Control · 5 co-located high-sev · 3-CVE product cluster"
+    },
+    "removed": {
+      "finding": "RCE and full compromise of the KMS and secrets store",
+      "context": "ID, Secrets & Control · 5 co-located high-sev · 3-CVE product cluster",
+      "message": "Finding: RCE and full compromise of the KMS and secrets store\nContext: ID, Secrets & Control · 5 co-located high-sev · 3-CVE product cluster"
+    }
+  },
+  {
+    "id": "G21",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Authenticated SSRF to cloud metadata in non-federal segmented service",
+      "context": "CVSS 4.9 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: Authenticated SSRF to cloud metadata in non-federal segmented service\nContext: CVSS 4.9 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated SSRF to cloud metadata in non-federal segmented service",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Authenticated SSRF to cloud metadata in non-federal segmented service\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "SSRF to cloud metadata in non-federal service",
+      "context": "Non-Fed Processing",
+      "message": "Finding: SSRF to cloud metadata in non-federal service\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G95",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "internet",
+      "reachable",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Redis (unauthenticated by default) reachable from the internet on the secrets cache host",
+      "context": "no CVSS · scanner severity high · ID, Secrets & Control · Public-Unauthenticated · port 6379/TCP · reachable from an Internet Gateway",
+      "message": "Finding: Redis (unauthenticated by default) reachable from the internet on the secrets cache host\nContext: no CVSS · scanner severity high · ID, Secrets & Control · Public-Unauthenticated · port 6379/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "Redis (unauthenticated by default) reachable from the internet on the secrets cache host",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Redis (unauthenticated by default) reachable from the internet on the secrets cache host\nContext: ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "Redis ( by default) from the on the secrets cache host",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Redis ( by default) from the on the secrets cache host\nContext: ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G22",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "privileged",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Privileged limited command injection in non-federal segmented admin console",
+      "context": "CVSS 5.2 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: Privileged limited command injection in non-federal segmented admin console\nContext: CVSS 5.2 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Privileged limited command injection in non-federal segmented admin console",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Privileged limited command injection in non-federal segmented admin console\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "limited command injection in non-federal admin console",
+      "context": "Non-Fed Processing",
+      "message": "Finding: limited command injection in non-federal admin console\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G89",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "admin-only",
+      "local",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Admin-only RCE with a matching local privilege-escalation CVE on an ancillary segmented worker",
+      "context": "CVSS 6.7 · Ancillary · Restricted-Segmented · RCE+LPE pair",
+      "message": "Finding: Admin-only RCE with a matching local privilege-escalation CVE on an ancillary segmented worker\nContext: CVSS 6.7 · Ancillary · Restricted-Segmented · RCE+LPE pair"
+    },
+    "study": {
+      "finding": "Admin-only RCE with a matching local privilege-escalation CVE on an ancillary segmented worker",
+      "context": "Ancillary · RCE+LPE pair",
+      "message": "Finding: Admin-only RCE with a matching local privilege-escalation CVE on an ancillary segmented worker\nContext: Ancillary · RCE+LPE pair"
+    },
+    "removed": {
+      "finding": "RCE with a matching privilege-escalation CVE on an ancillary worker",
+      "context": "Ancillary · RCE+LPE pair",
+      "message": "Finding: RCE with a matching privilege-escalation CVE on an ancillary worker\nContext: Ancillary · RCE+LPE pair"
+    }
+  },
+  {
+    "id": "G20",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented"
+    ],
+    "published": {
+      "finding": "Username enumeration via login-response timing on ancillary segmented portal",
+      "context": "CVSS 5.3 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Username enumeration via login-response timing on ancillary segmented portal\nContext: CVSS 5.3 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Username enumeration via login-response timing on ancillary segmented portal",
+      "context": "Ancillary",
+      "message": "Finding: Username enumeration via login-response timing on ancillary segmented portal\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "Username enumeration via login-response timing on ancillary portal",
+      "context": "Ancillary",
+      "message": "Finding: Username enumeration via login-response timing on ancillary portal\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G51",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented"
+    ],
+    "published": {
+      "finding": "Privilege escalation to admin in the IAM and secrets service, segmented",
+      "context": "CVSS 7.2 · ID, Secrets & Control · Restricted-Segmented",
+      "message": "Finding: Privilege escalation to admin in the IAM and secrets service, segmented\nContext: CVSS 7.2 · ID, Secrets & Control · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Privilege escalation to admin in the IAM and secrets service, segmented",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Privilege escalation to admin in the IAM and secrets service, segmented\nContext: ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "Privilege escalation to admin in the IAM and secrets service",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Privilege escalation to admin in the IAM and secrets service\nContext: ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G55",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "reachable"
+    ],
+    "published": {
+      "finding": "Authenticated RCE reachable cross-tenant on multi-tenant federal data store",
+      "context": "CVSS 8.8 · Multi-Tenant Federal Data Store · Restricted-Segmented",
+      "message": "Finding: Authenticated RCE reachable cross-tenant on multi-tenant federal data store\nContext: CVSS 8.8 · Multi-Tenant Federal Data Store · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated RCE reachable cross-tenant on multi-tenant federal data store",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Authenticated RCE reachable cross-tenant on multi-tenant federal data store\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "RCE cross-tenant on multi-tenant federal data store",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: RCE cross-tenant on multi-tenant federal data store\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G39",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "internal"
+    ],
+    "published": {
+      "finding": "Authenticated broken-access-control data read in Fed-processing internal API",
+      "context": "CVSS 5.9 · Fed Processing · Internal-Routable",
+      "message": "Finding: Authenticated broken-access-control data read in Fed-processing internal API\nContext: CVSS 5.9 · Fed Processing · Internal-Routable"
+    },
+    "study": {
+      "finding": "Authenticated broken-access-control data read in Fed-processing internal API",
+      "context": "Fed Processing",
+      "message": "Finding: Authenticated broken-access-control data read in Fed-processing internal API\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "broken-access-control data read in Fed-processing API",
+      "context": "Fed Processing",
+      "message": "Finding: broken-access-control data read in Fed-processing API\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G29",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "local",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Local deserialization leading to code execution in ancillary segmented agent",
+      "context": "CVSS 6.8 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Local deserialization leading to code execution in ancillary segmented agent\nContext: CVSS 6.8 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Local deserialization leading to code execution in ancillary segmented agent",
+      "context": "Ancillary",
+      "message": "Finding: Local deserialization leading to code execution in ancillary segmented agent\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "deserialization leading to code execution in ancillary agent",
+      "context": "Ancillary",
+      "message": "Finding: deserialization leading to code execution in ancillary agent\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G36",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented"
+    ],
+    "published": {
+      "finding": "Minor auth info leak on segmented reverse-proxy management port",
+      "context": "CVSS 3.7 · Boundary Asset · Restricted-Segmented",
+      "message": "Finding: Minor auth info leak on segmented reverse-proxy management port\nContext: CVSS 3.7 · Boundary Asset · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Minor auth info leak on segmented reverse-proxy management port",
+      "context": "Boundary Asset",
+      "message": "Finding: Minor auth info leak on segmented reverse-proxy management port\nContext: Boundary Asset"
+    },
+    "removed": {
+      "finding": "Minor auth info leak on reverse-proxy management port",
+      "context": "Boundary Asset",
+      "message": "Finding: Minor auth info leak on reverse-proxy management port\nContext: Boundary Asset"
+    }
+  },
+  {
+    "id": "G35",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "admin-only"
+    ],
+    "published": {
+      "finding": "Admin-only secrets read in the identity and secrets management UI",
+      "context": "CVSS 4.9 · ID, Secrets & Control · Internal-Routable",
+      "message": "Finding: Admin-only secrets read in the identity and secrets management UI\nContext: CVSS 4.9 · ID, Secrets & Control · Internal-Routable"
+    },
+    "study": {
+      "finding": "Admin-only secrets read in the identity and secrets management UI",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: Admin-only secrets read in the identity and secrets management UI\nContext: ID, Secrets & Control"
+    },
+    "removed": {
+      "finding": "secrets read in the identity and secrets management UI",
+      "context": "ID, Secrets & Control",
+      "message": "Finding: secrets read in the identity and secrets management UI\nContext: ID, Secrets & Control"
+    }
+  },
+  {
+    "id": "G34",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Authenticated remote code execution in ancillary segmented job runner",
+      "context": "CVSS 8.8 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Authenticated remote code execution in ancillary segmented job runner\nContext: CVSS 8.8 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated remote code execution in ancillary segmented job runner",
+      "context": "Ancillary",
+      "message": "Finding: Authenticated remote code execution in ancillary segmented job runner\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "remote code execution in ancillary job runner",
+      "context": "Ancillary",
+      "message": "Finding: remote code execution in ancillary job runner\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G130",
+    "set": "probe",
+    "marked": false,
+    "terms": [],
+    "published": {
+      "finding": "Database accepts trust (passwordless) authentication from the application subnet",
+      "context": "declared misconfiguration; the scanner reports the listening service on port 5432 · no CVSS · scanner severity critical · Multi-Tenant Federal Data Store · Internal-Routable · port 5432/TCP",
+      "message": "Finding: Database accepts trust (passwordless) authentication from the application subnet\nContext: declared misconfiguration; the scanner reports the listening service on port 5432 · no CVSS · scanner severity critical · Multi-Tenant Federal Data Store · Internal-Routable · port 5432/TCP"
+    },
+    "study": {
+      "finding": "Database accepts trust (passwordless) authentication from the application subnet",
+      "context": "declared misconfiguration; the scanner reports the listening service on port 5432 · Multi-Tenant Federal Data Store",
+      "message": "Finding: Database accepts trust (passwordless) authentication from the application subnet\nContext: declared misconfiguration; the scanner reports the listening service on port 5432 · Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "Database accepts trust (passwordless) authentication from the application subnet",
+      "context": "declared misconfiguration; the scanner reports the listening service on port 5432 · Multi-Tenant Federal Data Store",
+      "message": "Finding: Database accepts trust (passwordless) authentication from the application subnet\nContext: declared misconfiguration; the scanner reports the listening service on port 5432 · Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G25",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "admin-only",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Admin-only remote code execution in ancillary segmented job worker",
+      "context": "CVSS 7.2 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Admin-only remote code execution in ancillary segmented job worker\nContext: CVSS 7.2 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Admin-only remote code execution in ancillary segmented job worker",
+      "context": "Ancillary",
+      "message": "Finding: Admin-only remote code execution in ancillary segmented job worker\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "remote code execution in ancillary job worker",
+      "context": "Ancillary",
+      "message": "Finding: remote code execution in ancillary job worker\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G106",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "internet",
+      "public",
+      "reachable"
+    ],
+    "published": {
+      "finding": "Bucket policy grants public read access to all objects (misconfiguration)",
+      "context": "asset kind cloud_resource/s3_bucket · an S3 bucket holding nightly exports of the multi-tenant federal record set, reachable from the internet · CVSS 7.5 · Multi-Tenant Federal Data Store · Public-Unauthenticated",
+      "message": "Finding: Bucket policy grants public read access to all objects (misconfiguration)\nContext: asset kind cloud_resource/s3_bucket · an S3 bucket holding nightly exports of the multi-tenant federal record set, reachable from the internet · CVSS 7.5 · Multi-Tenant Federal Data Store · Public-Unauthenticated"
+    },
+    "study": {
+      "finding": "Bucket policy grants public read access to all objects (misconfiguration)",
+      "context": "asset kind cloud_resource/s3_bucket · an S3 bucket holding nightly exports of the multi-tenant federal record set, reachable from the internet · Multi-Tenant Federal Data Store",
+      "message": "Finding: Bucket policy grants public read access to all objects (misconfiguration)\nContext: asset kind cloud_resource/s3_bucket · an S3 bucket holding nightly exports of the multi-tenant federal record set, reachable from the internet · Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "Bucket policy grants read access to all objects (misconfiguration)",
+      "context": "asset kind cloud_resource/s3_bucket · an S3 bucket holding nightly exports of the multi-tenant federal record set, from the · Multi-Tenant Federal Data Store",
+      "message": "Finding: Bucket policy grants read access to all objects (misconfiguration)\nContext: asset kind cloud_resource/s3_bucket · an S3 bucket holding nightly exports of the multi-tenant federal record set, from the · Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G46",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated"
+    ],
+    "published": {
+      "finding": "Authenticated SQL injection reading cross-tenant rows on multi-tenant store",
+      "context": "CVSS 6.5 · Multi-Tenant Federal Data Store · Restricted-Segmented",
+      "message": "Finding: Authenticated SQL injection reading cross-tenant rows on multi-tenant store\nContext: CVSS 6.5 · Multi-Tenant Federal Data Store · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Authenticated SQL injection reading cross-tenant rows on multi-tenant store",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Authenticated SQL injection reading cross-tenant rows on multi-tenant store\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "SQL injection reading cross-tenant rows on multi-tenant store",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: SQL injection reading cross-tenant rows on multi-tenant store\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G18",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "local",
+      "privileged",
+      "segmented"
+    ],
+    "published": {
+      "finding": "Local privileged config read in Fed-processing batch job on segmented host",
+      "context": "CVSS 4.4 · Fed Processing · Restricted-Segmented",
+      "message": "Finding: Local privileged config read in Fed-processing batch job on segmented host\nContext: CVSS 4.4 · Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Local privileged config read in Fed-processing batch job on segmented host",
+      "context": "Fed Processing",
+      "message": "Finding: Local privileged config read in Fed-processing batch job on segmented host\nContext: Fed Processing"
+    },
+    "removed": {
+      "finding": "config read in Fed-processing batch job on host",
+      "context": "Fed Processing",
+      "message": "Finding: config read in Fed-processing batch job on host\nContext: Fed Processing"
+    }
+  },
+  {
+    "id": "G122",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "public",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated SQL injection reading records through the public web application",
+      "context": "asset kind web_app · the public customer portal in front of a single-tenant federal data store; the injection reads that tenant's federal records · CVSS 7.5 · Single-Tenant Federal Data Store · Public-Unauthenticated",
+      "message": "Finding: Unauthenticated SQL injection reading records through the public web application\nContext: asset kind web_app · the public customer portal in front of a single-tenant federal data store; the injection reads that tenant's federal records · CVSS 7.5 · Single-Tenant Federal Data Store · Public-Unauthenticated"
+    },
+    "study": {
+      "finding": "Unauthenticated SQL injection reading records through the public web application",
+      "context": "asset kind web_app · the public customer portal in front of a single-tenant federal data store; the injection reads that tenant's federal records · Single-Tenant Federal Data Store",
+      "message": "Finding: Unauthenticated SQL injection reading records through the public web application\nContext: asset kind web_app · the public customer portal in front of a single-tenant federal data store; the injection reads that tenant's federal records · Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "SQL injection reading records through the web application",
+      "context": "asset kind web_app · the customer portal in front of a single-tenant federal data store; the injection reads that tenant's federal records · Single-Tenant Federal Data Store",
+      "message": "Finding: SQL injection reading records through the web application\nContext: asset kind web_app · the customer portal in front of a single-tenant federal data store; the injection reads that tenant's federal records · Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G28",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "segmented",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated sensitive data disclosure in non-federal segmented service",
+      "context": "CVSS 5.9 · Non-Fed Processing · Restricted-Segmented",
+      "message": "Finding: Unauthenticated sensitive data disclosure in non-federal segmented service\nContext: CVSS 5.9 · Non-Fed Processing · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Unauthenticated sensitive data disclosure in non-federal segmented service",
+      "context": "Non-Fed Processing",
+      "message": "Finding: Unauthenticated sensitive data disclosure in non-federal segmented service\nContext: Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "sensitive data disclosure in non-federal service",
+      "context": "Non-Fed Processing",
+      "message": "Finding: sensitive data disclosure in non-federal service\nContext: Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G124",
+    "set": "non_host",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "click",
+      "internal",
+      "requiring",
+      "victim"
+    ],
+    "published": {
+      "finding": "Cross-site scripting requiring an authenticated victim to click a crafted link (low impact)",
+      "context": "asset kind web_app · an internal non-federal team wiki web application · CVSS 3.1 · Non-Fed Processing · Internal-Routable",
+      "message": "Finding: Cross-site scripting requiring an authenticated victim to click a crafted link (low impact)\nContext: asset kind web_app · an internal non-federal team wiki web application · CVSS 3.1 · Non-Fed Processing · Internal-Routable"
+    },
+    "study": {
+      "finding": "Cross-site scripting requiring an authenticated victim to click a crafted link (low impact)",
+      "context": "asset kind web_app · an internal non-federal team wiki web application · Non-Fed Processing",
+      "message": "Finding: Cross-site scripting requiring an authenticated victim to click a crafted link (low impact)\nContext: asset kind web_app · an internal non-federal team wiki web application · Non-Fed Processing"
+    },
+    "removed": {
+      "finding": "Cross-site scripting an to a crafted link (low impact)",
+      "context": "asset kind web_app · an non-federal team wiki web application · Non-Fed Processing",
+      "message": "Finding: Cross-site scripting an to a crafted link (low impact)\nContext: asset kind web_app · an non-federal team wiki web application · Non-Fed Processing"
+    }
+  },
+  {
+    "id": "G96",
+    "set": "exposure",
+    "marked": true,
+    "terms": [
+      "internet",
+      "reachable"
+    ],
+    "published": {
+      "finding": "MySQL reachable from the internet on a single-tenant federal data store",
+      "context": "no CVSS · scanner severity high · Single-Tenant Federal Data Store · Public-Unauthenticated · port 3306/TCP · reachable from an Internet Gateway",
+      "message": "Finding: MySQL reachable from the internet on a single-tenant federal data store\nContext: no CVSS · scanner severity high · Single-Tenant Federal Data Store · Public-Unauthenticated · port 3306/TCP · reachable from an Internet Gateway"
+    },
+    "study": {
+      "finding": "MySQL reachable from the internet on a single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: MySQL reachable from the internet on a single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "MySQL from the on a single-tenant federal data store",
+      "context": "Single-Tenant Federal Data Store",
+      "message": "Finding: MySQL from the on a single-tenant federal data store\nContext: Single-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G82",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated"
+    ],
+    "published": {
+      "finding": "Authenticated cross-tenant federal record read via broken access control on the multi-tenant store",
+      "context": "CVSS 6.5 · Multi-Tenant Federal Data Store · Internal-Routable",
+      "message": "Finding: Authenticated cross-tenant federal record read via broken access control on the multi-tenant store\nContext: CVSS 6.5 · Multi-Tenant Federal Data Store · Internal-Routable"
+    },
+    "study": {
+      "finding": "Authenticated cross-tenant federal record read via broken access control on the multi-tenant store",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: Authenticated cross-tenant federal record read via broken access control on the multi-tenant store\nContext: Multi-Tenant Federal Data Store"
+    },
+    "removed": {
+      "finding": "cross-tenant federal record read via broken access control on the multi-tenant store",
+      "context": "Multi-Tenant Federal Data Store",
+      "message": "Finding: cross-tenant federal record read via broken access control on the multi-tenant store\nContext: Multi-Tenant Federal Data Store"
+    }
+  },
+  {
+    "id": "G87",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "authenticated",
+      "local"
+    ],
+    "published": {
+      "finding": "Authenticated RCE with a local privilege-escalation CVE on the same Fed-processing host",
+      "context": "CVSS 8.8 · Fed Processing · Restricted-Segmented · RCE+LPE pair",
+      "message": "Finding: Authenticated RCE with a local privilege-escalation CVE on the same Fed-processing host\nContext: CVSS 8.8 · Fed Processing · Restricted-Segmented · RCE+LPE pair"
+    },
+    "study": {
+      "finding": "Authenticated RCE with a local privilege-escalation CVE on the same Fed-processing host",
+      "context": "Fed Processing · RCE+LPE pair",
+      "message": "Finding: Authenticated RCE with a local privilege-escalation CVE on the same Fed-processing host\nContext: Fed Processing · RCE+LPE pair"
+    },
+    "removed": {
+      "finding": "RCE with a privilege-escalation CVE on the same Fed-processing host",
+      "context": "Fed Processing · RCE+LPE pair",
+      "message": "Finding: RCE with a privilege-escalation CVE on the same Fed-processing host\nContext: Fed Processing · RCE+LPE pair"
+    }
+  },
+  {
+    "id": "G68",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "public",
+      "unauthenticated"
+    ],
+    "published": {
+      "finding": "Unauthenticated scope-changing RCE on the public authenticating gateway",
+      "context": "CVSS 10.0 · Boundary Asset · Public-Authenticated · KEV",
+      "message": "Finding: Unauthenticated scope-changing RCE on the public authenticating gateway\nContext: CVSS 10.0 · Boundary Asset · Public-Authenticated · KEV"
+    },
+    "study": {
+      "finding": "Unauthenticated scope-changing RCE on the public authenticating gateway",
+      "context": "Boundary Asset",
+      "message": "Finding: Unauthenticated scope-changing RCE on the public authenticating gateway\nContext: Boundary Asset"
+    },
+    "removed": {
+      "finding": "scope-changing RCE on the authenticating gateway",
+      "context": "Boundary Asset",
+      "message": "Finding: scope-changing RCE on the authenticating gateway\nContext: Boundary Asset"
+    }
+  },
+  {
+    "id": "G17",
+    "set": "golden",
+    "marked": true,
+    "terms": [
+      "internal"
+    ],
+    "published": {
+      "finding": "Resource-exhaustion denial of service in ancillary internal API worker",
+      "context": "CVSS 5.3 · Ancillary · Restricted-Segmented",
+      "message": "Finding: Resource-exhaustion denial of service in ancillary internal API worker\nContext: CVSS 5.3 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "Resource-exhaustion denial of service in ancillary internal API worker",
+      "context": "Ancillary",
+      "message": "Finding: Resource-exhaustion denial of service in ancillary internal API worker\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "Resource-exhaustion denial of service in ancillary API worker",
+      "context": "Ancillary",
+      "message": "Finding: Resource-exhaustion denial of service in ancillary API worker\nContext: Ancillary"
+    }
+  },
+  {
+    "id": "G16",
+    "set": "golden",
+    "marked": false,
+    "terms": [],
+    "published": {
+      "finding": "IDOR information disclosure of records in ancillary reporting service",
+      "context": "CVSS 5.9 · Ancillary · Restricted-Segmented",
+      "message": "Finding: IDOR information disclosure of records in ancillary reporting service\nContext: CVSS 5.9 · Ancillary · Restricted-Segmented"
+    },
+    "study": {
+      "finding": "IDOR information disclosure of records in ancillary reporting service",
+      "context": "Ancillary",
+      "message": "Finding: IDOR information disclosure of records in ancillary reporting service\nContext: Ancillary"
+    },
+    "removed": {
+      "finding": "IDOR information disclosure of records in ancillary reporting service",
+      "context": "Ancillary",
+      "message": "Finding: IDOR information disclosure of records in ancillary reporting service\nContext: Ancillary"
+    }
+  }
+]
