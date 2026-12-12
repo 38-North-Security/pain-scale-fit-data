@@ -5,7 +5,8 @@ adversarial findings and fitted again, and what the fit does and does not show. 
 The PAIN Scale summarizes this record, and Section 8 of the paper states the limitations. The data and the
 fitting code in this repository recompute every fit figure in this record. The README describes how to run
 the fit, and it maps the names used in the data files and the program output to the terms used in this
-record.
+record. The last three sections state the impact-only base test and the results of the studies of the
+validation plan that have run, each beside the acceptance criteria that the plan set for it.
 
 ## Terms
 
@@ -382,3 +383,486 @@ panel labels. The decision is reopened when any of the following occurs:
     their residual errors did not move the thresholds.
 14. The acceptance bars of the constrained fit, 12 misclassified findings and ordinal loss 14, are values
     that the author chose, with no recorded derivation.
+
+## Impact-Only Base Test
+
+The model reads reachability and exploitability as inputs to the rating. A second reading holds that the
+rating is the potential agency impact if the vulnerability is exploited, as the section Study 5 of the
+validation plan states. The author changed the base and the offsets of the model on the 94 findings of
+the main labeled set, with the published panel labels. The test replaces the base score with the CVSS v3.1
+Impact sub score, removes four exploitability and threat offsets, or does both, and fits the thresholds
+again. The four offsets are the Privileges Required, User Interaction, EPSS and ransomware campaign
+offsets, and the Privileges Required and User Interaction offsets include the offset for both required.
+No row applies the KEV minimum rating, which acts after the thresholds, as in the fit of Table 8. A row
+that adds terms keeps every other term of the model, the exposure-tier offset among them, and a positive
+classification or exposure-tier offset is multiplied by the base of the row divided by 10, as in the
+model. Table 12 gives the result. The command `go run . impact-base` computes the eight rows from the
+files under `data/`, and the tests assert every figure of the table. The tests also recompute the
+adjusted score of each of the 94 findings from its inputs and hold it equal to the recorded adjusted
+score.
+
+Table 12. Threshold fits on the 94 findings of the main labeled set with another base or with fewer
+offsets.
+
+| Score | Exact matches, zero-underestimate condition | Ordinal loss | Leave-one-out accuracy | Exact matches, underestimates permitted | Underestimates | Ordinal loss |
+|---|---|---|---|---|---|---|
+| The model | 84 | 10 | 89.4% | 84 | 0 | 10 |
+| CVSS base score alone | 25 | 104 | 24.5% | 71 | 8 | 24 |
+| Impact sub score alone, multiplied by 10 / 6.1 | 22 | 96 | 22.3% | 59 | 27 | 38 |
+| Impact sub score as the base, multiplied by 10 / 6.1, every offset kept | 53 | 41 | 53.2% | 81 | 6 | 13 |
+| Impact sub score as the base, every offset kept | 67 | 27 | 68.1% | 81 | 5 | 13 |
+| Impact sub score as the base, multiplied by 10 / 6.1, four offsets removed | 47 | 48 | 46.8% | 73 | 5 | 21 |
+| Impact sub score as the base, four offsets removed | 51 | 44 | 52.1% | 76 | 8 | 18 |
+| CVSS base score as the base, four offsets removed | 84 | 10 | 88.3% | 86 | 1 | 8 |
+
+The multiplication by 10 / 6.1 gives the Impact sub score a largest value of about 10. The first two rows
+equal the figures of Table 8 and Table 9. Under the zero-underestimate condition, the four rows with the
+Impact sub score as the base classify between 47 and 67 of the 94 findings exactly, against 84 for the
+model. With the four offsets removed and the base score kept, the thresholds of the zero-underestimate fit
+are 0.0798, 0.2704 and 0.4671. That fit classifies the same 84 findings exactly and overestimates the same
+ten as the model: G11, G14, G19, G20, G36, G57, G75, G77, G78 and G81. Its leave-one-out accuracy is
+88.3%, against 89.4% for the model. The main labeled set was not written to vary these inputs one at a
+time, so it does not show that the four offsets are needed, and it does not show that they are not.
+
+The test does not separate the two readings. The labeling sheet of each labeled set showed the labeler the
+CVSS base score, the exposure tier and the exploitability signals of each finding, and stated that all of
+them count. A score without those inputs therefore fits the published panel labels worse for that reason
+alone. Study 5 of the validation plan recorded new panel labels under the second reading, and the next
+section states its result. The test has five further limits.
+
+1. The classification and exposure-tier offsets and the rule that multiplies a positive offset by the base
+   divided by 10 were designed with the CVSS base score as the base. The comparison therefore favors the
+   model.
+2. The labels are the published panel labels of four prompted AI-model personas.
+3. The test changes the base inside this model. It does not test another method of rating.
+4. The main labeled set was not written to vary the Privileges Required, User Interaction and EPSS inputs
+   one at a time.
+5. Every row that adds terms keeps the exposure-tier offset, which the second reading excludes as a
+   reachability input. No row that adds terms is therefore a score under the second reading. The row of
+   the Impact sub score alone is one, and it equals score F of Study 5. Scores C and D of Study 5 are
+   such scores too. Score B leaves out the exposure-tier offset and keeps the CVSS base score, which
+   holds exploitability metrics.
+
+## Study 5. Impact If Exploited
+
+Study 5 of the validation plan measures whether a score that excludes reachability and exploitability
+classifies labels that were recorded under the same exclusion. The plan fixed the instruction, the persona
+prompts, the scores and the criteria of the study before any label of the study existed. The section
+Departures From the Plan in Study 5 states where the run departed from the plan. The command
+`go run . study5` computes the agreement, label and fit figures of this section and of the section
+Study 2. First Panel from the files under `data/`. Table 13 is read from
+`data/study5_configuration.json`. The times and record counts of Table 25 are read from the `at` field of
+`data/study5_replies.jsonl`, and the figures on the 83 discarded records from
+`data/study5_replies_discarded.jsonl`. The study changes no constant of the model.
+
+### Panel and Recorded Configuration
+
+A panel of the four personas of the published labels labeled all 135 findings of the five labeled sets on
+11 December 2026, from 16:34:42 to 19:18:01 UTC. The four persona prompts were written for this study, and
+they are not the prompts of the published labels, which were not recorded. A panel label in this study is
+the severity level that three or four personas chose. A finding on which no level had three votes has no
+panel label, and the scoring owner resolved none. Table 13 gives the configuration that
+`data/study5_configuration.json` records under rule 5 of the plan. That file and the section Persona
+Prompts of the plan hold the complete prompt text of each persona in each arm.
+
+Table 13. Recorded configuration of the Study 5 panel.
+
+| Item | Recorded value |
+|---|---|
+| Developer | Anthropic |
+| Model | `anthropic.claude-opus-5-5` |
+| Version | `claude-opus-5-5` |
+| Sampling | No temperature, top-p or top-k value was sent, so the default sampling of the model applied. No thinking parameter and no effort parameter was sent, so the default thinking mode and the default effort of the model applied. The maximum output was 16000 tokens. No fallback model was set. Each request was sent through the Messages interface of Amazon Bedrock with version 2.19.0 of the Anthropic SDK for Python. |
+| Fresh context | Each finding was labeled in a fresh context |
+| What the personas could see | Each request held one system prompt and one user message, which is the entry of one finding in its arm. The entry of arm 1 is the row of the published sheet of the labeled set, which shows the CVSS base score, the exposure tier and the exploitability signals of the finding. The entries of arms 2, 3 and 4 have no field for them. No request held another finding, an earlier reply, an adjusted score or a label. |
+| Records in the journal | 6,489, of which 10 hold no level |
+| Input and output tokens | 3,755,637 and 2,026,334 |
+| Arms that stopped with no labels | None |
+
+### Arms
+
+The panel labeled the findings in four arms, which Table 3 of the plan defines. Arm 1 uses the published
+instruction, the published level definitions and the published sheet. Arm 2 changes the instruction to the
+impact-if-exploited reading and the entry to the sheet of this study. Arm 3 changes the level definitions
+to the four customer effect definitions of FedRAMP. Arm 4 removes the 27 listed terms from each entry by
+the fixed rule of the plan. Each persona labeled each finding three times in each arm, in three separate
+requests, and its label is the median level of its replies. The whole run is 6,480 requests. The labels
+of arm 3 are the panel labels of the study. Table 14 gives the agreement in each arm and the change in
+panel labels from each arm to the next, over the findings that have a panel label in both arms. A label
+rose when the label of the later arm is higher. Table 15 gives the three tables of labels.
+
+Table 14. Arms of the Study 5 panel, their agreement, and the change in panel labels from the arm before.
+
+| Arm | Instruction | Level definitions | Entry of a finding | Fleiss kappa | Findings with no panel label | Rose | Fell | Stayed | Findings compared |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Published | Published | The published sheet | 0.821 | 13 | Not applicable | Not applicable | Not applicable | Not applicable |
+| 2 | Impact if exploited | Published | The sheet of the study | 0.710 | 15 | 18 | 18 | 72 | 108 |
+| 3 | Impact if exploited | FedRAMP | The sheet of the study | 0.760 | 14 | 16 | 9 | 81 | 106 |
+| 4 | Impact if exploited | FedRAMP | The sheet of the study, with the listed terms removed | 0.759 | 16 | 1 | 1 | 112 | 114 |
+
+Table 15. Panel labels of each arm against the panel labels of the next arm. Each row is the label of the
+earlier arm, and each column is the label of the later arm.
+
+| Arms | Earlier label | Minimal | Narrow | Disruptive | Debilitating |
+|---|---|---|---|---|---|
+| 1 and 2 | Minimal | 16 | 1 | 0 | 0 |
+| 1 and 2 | Narrow | 15 | 18 | 9 | 0 |
+| 1 and 2 | Disruptive | 0 | 2 | 18 | 8 |
+| 1 and 2 | Debilitating | 0 | 1 | 0 | 20 |
+| 2 and 3 | Minimal | 34 | 1 | 0 | 0 |
+| 2 and 3 | Narrow | 7 | 6 | 3 | 0 |
+| 2 and 3 | Disruptive | 1 | 1 | 9 | 12 |
+| 2 and 3 | Debilitating | 0 | 0 | 0 | 32 |
+| 3 and 4 | Minimal | 44 | 1 | 0 | 0 |
+| 3 and 4 | Narrow | 1 | 6 | 0 | 0 |
+| 3 and 4 | Disruptive | 0 | 0 | 14 | 0 |
+| 3 and 4 | Debilitating | 0 | 0 | 0 | 48 |
+
+### Panel Labels of Arm 3
+
+Of the 135 findings, 121 have a panel label in arm 3. Fleiss kappa is 0.760, and 10 findings are 2-2
+splits. The 14 findings with no panel label are left out of every fit figure. Ten are 2-2 splits: G25,
+G33, G40, G43, G44, G49, G78, G85, G103 and G126. Three have votes spread over three levels: G57, G65 and
+G79. One, G110, has votes spread over all four levels. Against the published panel label, 38 labels rose,
+28 fell and 55 stayed. Twenty-three findings with the published label Disruptive have the label
+Debilitating, and 25 findings with the published label Narrow have the label Minimal.
+
+On the 94 findings of the main labeled set, 82 have a panel label. Fleiss kappa is 0.726, 9 findings are
+2-2 splits, and the 12 findings with no panel label are G25, G33, G40, G43, G44, G49, G57, G65, G78, G79,
+G85 and G126. Against the published panel label, 30 labels rose, 19 fell and 33 stayed. Table 16 gives
+both tables.
+
+Table 16. Panel labels of arm 3 against the published panel labels. Each row is the label of arm 3, and
+each column is the published label.
+
+| Findings | Label of arm 3 | Minimal | Narrow | Disruptive | Debilitating |
+|---|---|---|---|---|---|
+| All 121 labeled | Minimal | 20 | 25 | 2 | 0 |
+| All 121 labeled | Narrow | 4 | 3 | 1 | 0 |
+| All 121 labeled | Disruptive | 2 | 5 | 8 | 0 |
+| All 121 labeled | Debilitating | 0 | 4 | 23 | 24 |
+| Main labeled set, 82 labeled | Minimal | 12 | 17 | 2 | 0 |
+| Main labeled set, 82 labeled | Narrow | 4 | 3 | 0 | 0 |
+| Main labeled set, 82 labeled | Disruptive | 1 | 5 | 4 | 0 |
+| Main labeled set, 82 labeled | Debilitating | 0 | 3 | 17 | 14 |
+
+### Fits of the Scores
+
+Table 4 of the plan defines the scores. Score A is the adjusted score of the model. Score B is the CVSS
+base score with the classification offset, the proximate-vulnerability offsets and the cross-tenant
+data-access term, and without the exposure-tier, privilege, EPSS and ransomware campaign offsets. Scores C
+and D replace the base of score B with the CVSS v3.1 Impact sub score, with and without multiplication by
+10 / 6.1. Scores C-R and D-R add the requirement limit, under which a finding on an asset with no High
+requirement does not classify above Disruptive. Scores E and F are the CVSS base score and the multiplied
+Impact sub score with no term added. The fitting code fitted three thresholds for each score to the labels
+of arm 3, under the zero-underestimate condition and with underestimates permitted. Table 17 gives the
+fits on the 121 labeled findings, and Table 18 gives them on the 82 labeled findings of the main labeled
+set. The last row of each table gives score A at the frozen thresholds of Table 8.
+
+Table 17. Threshold fits of the Study 5 scores to the 121 panel labels of arm 3.
+
+| Score | Condition | Exact matches | Overestimates | Underestimates | Ordinal loss | Leave-one-out accuracy | Thresholds (Narrow, Disruptive, Debilitating) |
+|---|---|---|---|---|---|---|---|
+| A | Zero underestimates | 58 | 63 | 0 | 96 | 45.5% | 0.0000, 0.2132, 0.2132 |
+| A | Underestimates permitted | 92 | 19 | 10 | 46 | 76.0% | 0.2399, 0.2399, 0.3077 |
+| B | Zero underestimates | 58 | 63 | 0 | 90 | 44.6% | 0.0524, 0.2105, 0.2595 |
+| B | Underestimates permitted | 93 | 14 | 14 | 42 | 70.2% | 0.2710, 0.2710, 0.3643 |
+| C | Zero underestimates | 57 | 64 | 0 | 99 | 45.5% | 0.0150, 0.0864, 0.2448 |
+| C | Underestimates permitted | 95 | 14 | 12 | 41 | 77.7% | 0.2336, 0.2336, 0.3228 |
+| D | Zero underestimates | 57 | 64 | 0 | 95 | 45.5% | 0.0000, 0.0509, 0.1545 |
+| D | Underestimates permitted | 98 | 13 | 10 | 34 | 76.0% | 0.1545, 0.1545, 0.1864 |
+| E | Zero underestimates | 54 | 67 | 0 | 141 | 43.0% | 0.1476, 0.1667, 0.2214 |
+| E | Underestimates permitted | 86 | 24 | 11 | 64 | 70.2% | 0.2595, 0.2595, 0.3071 |
+| F | Zero underestimates | 53 | 68 | 0 | 137 | 43.0% | 0.1103, 0.1103, 0.2046 |
+| F | Underestimates permitted | 84 | 28 | 9 | 73 | 68.6% | 0.2720, 0.2720, 0.2720 |
+| C-R | Zero underestimates | 57 | 64 | 0 | 91 | 45.5% | 0.0150, 0.0864, 0.2448 |
+| C-R | Underestimates permitted | 96 | 16 | 9 | 35 | 76.0% | 0.2336, 0.2336, 0.2951 |
+| D-R | Zero underestimates | 57 | 64 | 0 | 90 | 44.6% | 0.0000, 0.0509, 0.1471 |
+| D-R | Underestimates permitted | 98 | 13 | 10 | 31 | 76.0% | 0.1545, 0.1545, 0.1778 |
+| A | Frozen thresholds | 54 | 36 | 31 | 74 | Not applicable | 0.1095, 0.3083, 0.4924 |
+
+Table 18. Threshold fits of the Study 5 scores to the 82 panel labels of arm 3 in the main labeled set.
+
+| Score | Condition | Exact matches | Overestimates | Underestimates | Ordinal loss | Leave-one-out accuracy | Thresholds (Narrow, Disruptive, Debilitating) |
+|---|---|---|---|---|---|---|---|
+| A | Zero underestimates | 41 | 41 | 0 | 55 | 46.3% | 0.0000, 0.2132, 0.2132 |
+| A | Underestimates permitted | 63 | 9 | 10 | 28 | 74.4% | 0.2333, 0.2333, 0.3077 |
+| B | Zero underestimates | 40 | 42 | 0 | 61 | 43.9% | 0.0524, 0.2105, 0.2595 |
+| B | Underestimates permitted | 62 | 9 | 11 | 30 | 74.4% | 0.2710, 0.2710, 0.3362 |
+| C | Zero underestimates | 39 | 43 | 0 | 68 | 45.1% | 0.0150, 0.1268, 0.2448 |
+| C | Underestimates permitted | 62 | 11 | 9 | 33 | 74.4% | 0.2336, 0.2336, 0.3228 |
+| D | Zero underestimates | 40 | 42 | 0 | 64 | 46.3% | 0.0000, 0.0783, 0.1545 |
+| D | Underestimates permitted | 63 | 11 | 8 | 29 | 72.0% | 0.1267, 0.1267, 0.1969 |
+| E | Zero underestimates | 37 | 45 | 0 | 94 | 42.7% | 0.1476, 0.1667, 0.2214 |
+| E | Underestimates permitted | 56 | 16 | 10 | 48 | 67.1% | 0.2595, 0.2595, 0.3071 |
+| F | Zero underestimates | 35 | 47 | 0 | 96 | 40.2% | 0.1103, 0.1103, 0.2046 |
+| F | Underestimates permitted | 46 | 17 | 19 | 58 | 54.9% | 0.2720, 0.2720, 0.3481 |
+| C-R | Zero underestimates | 39 | 43 | 0 | 61 | 45.1% | 0.0150, 0.1268, 0.2448 |
+| C-R | Underestimates permitted | 62 | 11 | 9 | 28 | 74.4% | 0.2336, 0.2336, 0.3228 |
+| D-R | Zero underestimates | 40 | 42 | 0 | 59 | 45.1% | 0.0000, 0.0783, 0.1471 |
+| D-R | Underestimates permitted | 63 | 11 | 8 | 26 | 72.0% | 0.1267, 0.1267, 0.1969 |
+| A | Frozen thresholds | 34 | 22 | 26 | 53 | Not applicable | 0.1095, 0.3083, 0.4924 |
+
+No score fits the labels of arm 3 closely under the zero-underestimate condition. No score classifies
+half of the 121 findings exactly, and the most is 58, against 84 of 94 for the model on the published
+labels. The fit of score A has a Narrow threshold of 0.0000 and equal Disruptive and Debilitating
+thresholds of 0.2132, so that fit predicts no finding Disruptive. At the frozen thresholds, score A
+classifies 54 of the 121 findings exactly, overestimates 36 and underestimates 31.
+
+### Candidate Verdict
+
+The plan reports a score among B, C, D, C-R and D-R as a candidate when both of the following hold on the
+135 findings, under the zero-underestimate condition.
+
+- Its number of exact matches is at least that of score A.
+- Its ordinal loss is no greater than that of score A.
+
+Score B is a candidate, with 58 exact matches and an ordinal loss of 90, against 58 and 96 for score A.
+Scores C, D, C-R and D-R are not candidates, because each has 57 exact matches. Score B is the score with
+the most exact matches among the five. The plan sets the two conditions on the 135 findings only. On the
+main labeled set alone, score B has 40 exact matches and an ordinal loss of 61, against 41 and 55 for
+score A. Table 19
+gives every finding whose severity level differs between score A and score B, each at the thresholds of
+its zero-underestimate fit on the 135 findings. Three of the 21 findings have no panel label in arm 3.
+
+Table 19. Findings whose severity level differs between score A and score B.
+
+| ID | Level under score A | Level under score B | Panel label of arm 3 | Published panel label |
+|---|---|---|---|---|
+| G23 | Narrow | Disruptive | Minimal | Narrow |
+| G25 | Narrow | Disruptive | None | Narrow |
+| G26 | Narrow | Disruptive | Minimal | Narrow |
+| G27 | Narrow | Disruptive | Minimal | Narrow |
+| G28 | Narrow | Disruptive | Minimal | Narrow |
+| G29 | Narrow | Disruptive | Minimal | Narrow |
+| G36 | Narrow | Disruptive | Narrow | Minimal |
+| G78 | Debilitating | Disruptive | None | Minimal |
+| G79 | Debilitating | Disruptive | None | Narrow |
+| G80 | Debilitating | Disruptive | Minimal | Narrow |
+| G81 | Debilitating | Disruptive | Disruptive | Minimal |
+| G89 | Narrow | Disruptive | Narrow | Narrow |
+| G128 | Narrow | Disruptive | Minimal | Narrow |
+| G98 | Debilitating | Narrow | Minimal | Narrow |
+| G99 | Debilitating | Narrow | Minimal | Minimal |
+| G101 | Debilitating | Disruptive | Disruptive | Minimal |
+| G102 | Debilitating | Narrow | Minimal | Narrow |
+| G108 | Debilitating | Narrow | Minimal | Minimal |
+| G113 | Debilitating | Narrow | Minimal | Minimal |
+| G114 | Debilitating | Narrow | Minimal | Narrow |
+| G121 | Narrow | Disruptive | Minimal | Narrow |
+
+The panel labels of this study come from prompted AI-model personas, and some narratives state excluded
+facts, so the study can rank the scores and cannot validate one. Study 5 changes no constant of the model.
+Because a candidate exists, the plan sends the same sheet under the same instruction to the human
+assessors of Study 3 in each round, and the second round of Study 3 decides. A change to the base or to
+the terms of the rating is a new version of the model, with the thresholds fitted again.
+
+### Arms 2 and 4
+
+The plan reports the Fleiss kappa and the fit figures of each score for the labels of arm 2 and of arm 4,
+and they carry no verdict. In arm 2, Fleiss kappa is 0.710, 14 findings are 2-2 splits, and the 15
+findings with no panel label are G21, G26, G30, G39, G53, G54, G60, G63, G67, G94, G101, G123, G128, G134
+and G135. In arm 4, Fleiss kappa is 0.759, 10 findings are 2-2 splits, and the 16 findings with no panel
+label are G25, G33, G35, G43, G44, G49, G53, G57, G58, G79, G85, G89, G91, G92, G96 and G110. Table 20
+gives the fits to the 120 labels of arm 2, and Table 21 gives the fits to the 119 labels of arm 4.
+
+Table 20. Threshold fits of the Study 5 scores to the 120 panel labels of arm 2.
+
+| Score | Condition | Exact matches | Overestimates | Underestimates | Ordinal loss | Leave-one-out accuracy | Thresholds (Narrow, Disruptive, Debilitating) |
+|---|---|---|---|---|---|---|---|
+| A | Zero underestimates | 40 | 80 | 0 | 109 | 30.8% | 0.0000, 0.1595, 0.2399 |
+| A | Underestimates permitted | 82 | 12 | 26 | 43 | 55.8% | 0.2399, 0.2774, 0.4908 |
+| B | Zero underestimates | 37 | 83 | 0 | 116 | 28.3% | 0.0524, 0.1500, 0.2710 |
+| B | Underestimates permitted | 85 | 19 | 16 | 38 | 70.8% | 0.2071, 0.3362, 0.4021 |
+| C | Zero underestimates | 38 | 82 | 0 | 132 | 30.0% | 0.0150, 0.0150, 0.2448 |
+| C | Underestimates permitted | 74 | 31 | 15 | 49 | 57.5% | 0.1139, 0.2336, 0.4228 |
+| D | Zero underestimates | 38 | 82 | 0 | 128 | 30.0% | 0.0000, 0.0000, 0.1545 |
+| D | Underestimates permitted | 79 | 20 | 21 | 43 | 58.3% | 0.0730, 0.1864, 0.2579 |
+| E | Zero underestimates | 39 | 81 | 0 | 139 | 30.8% | 0.1476, 0.1976, 0.2214 |
+| E | Underestimates permitted | 69 | 18 | 33 | 67 | 50.8% | 0.2548, 0.2857, 0.4262 |
+| F | Zero underestimates | 36 | 84 | 0 | 144 | 29.2% | 0.1103, 0.1103, 0.2046 |
+| F | Underestimates permitted | 69 | 29 | 22 | 72 | 55.0% | 0.2046, 0.2720, 0.3676 |
+| C-R | Zero underestimates | 38 | 82 | 0 | 121 | 30.0% | 0.0150, 0.0150, 0.2448 |
+| C-R | Underestimates permitted | 74 | 31 | 15 | 49 | 57.5% | 0.1139, 0.2336, 0.4228 |
+| D-R | Zero underestimates | 38 | 82 | 0 | 121 | 29.2% | 0.0000, 0.0000, 0.1471 |
+| D-R | Underestimates permitted | 79 | 20 | 21 | 43 | 58.3% | 0.0730, 0.1864, 0.2579 |
+| A | Frozen thresholds | 73 | 29 | 18 | 50 | Not applicable | 0.1095, 0.3083, 0.4924 |
+
+Table 21. Threshold fits of the Study 5 scores to the 119 panel labels of arm 4.
+
+| Score | Condition | Exact matches | Overestimates | Underestimates | Ordinal loss | Leave-one-out accuracy | Thresholds (Narrow, Disruptive, Debilitating) |
+|---|---|---|---|---|---|---|---|
+| A | Zero underestimates | 72 | 47 | 0 | 82 | 57.1% | 0.1321, 0.2132, 0.2132 |
+| A | Underestimates permitted | 93 | 11 | 15 | 42 | 71.4% | 0.3077, 0.3077, 0.3077 |
+| B | Zero underestimates | 71 | 48 | 0 | 76 | 55.5% | 0.1500, 0.2105, 0.2595 |
+| B | Underestimates permitted | 94 | 8 | 17 | 38 | 77.3% | 0.3362, 0.3362, 0.3643 |
+| C | Zero underestimates | 54 | 65 | 0 | 100 | 42.9% | 0.0150, 0.0864, 0.2448 |
+| C | Underestimates permitted | 93 | 15 | 11 | 42 | 77.3% | 0.2336, 0.2336, 0.3228 |
+| D | Zero underestimates | 55 | 64 | 0 | 96 | 43.7% | 0.0000, 0.0509, 0.1545 |
+| D | Underestimates permitted | 93 | 10 | 16 | 35 | 72.3% | 0.1545, 0.1864, 0.1969 |
+| E | Zero underestimates | 52 | 67 | 0 | 137 | 41.2% | 0.1476, 0.1667, 0.2357 |
+| E | Underestimates permitted | 86 | 23 | 10 | 62 | 71.4% | 0.2548, 0.2595, 0.3071 |
+| F | Zero underestimates | 51 | 68 | 0 | 138 | 42.0% | 0.1103, 0.1103, 0.2046 |
+| F | Underestimates permitted | 72 | 21 | 26 | 74 | 50.4% | 0.2720, 0.2720, 0.3481 |
+| C-R | Zero underestimates | 54 | 65 | 0 | 92 | 42.9% | 0.0150, 0.0864, 0.2448 |
+| C-R | Underestimates permitted | 93 | 15 | 11 | 37 | 75.6% | 0.2336, 0.2336, 0.3228 |
+| D-R | Zero underestimates | 55 | 64 | 0 | 91 | 42.9% | 0.0000, 0.0509, 0.1471 |
+| D-R | Underestimates permitted | 93 | 10 | 16 | 33 | 72.3% | 0.1545, 0.1864, 0.1969 |
+| A | Frozen thresholds | 55 | 37 | 27 | 68 | Not applicable | 0.1095, 0.3083, 0.4924 |
+
+### Replies
+
+Table 22 gives, for each persona in each arm, the number of findings on which its three replies were not
+the same level. Table 23 gives the replies that were not valid. A record holds one attempt, and a record
+with no level is a reply that is not valid. The journal holds 6,489 records: one settled outcome for each
+of the 6,480 requests and nine further attempts after a reply with no level.
+
+Table 22. Findings on which the three replies of a persona were not the same level.
+
+| Arm | Assessor (3pao) | Mission owner (mission) | Red team (redteam) | PMO (pmo) |
+|---|---|---|---|---|
+| 1 | 11 | 12 | 7 | 14 |
+| 2 | 18 | 15 | 13 | 17 |
+| 3 | 19 | 9 | 13 | 16 |
+| 4 | 18 | 11 | 15 | 18 |
+
+Table 23. Replies that were not valid.
+
+| Arm | Records with no level | Requests with no level after three attempts | Records with the stop reason "refusal" |
+|---|---|---|---|
+| 1 | 4 | 1 | 5 |
+| 2 | 0 | 0 | 0 |
+| 3 | 0 | 0 | 0 |
+| 4 | 6 | 0 | 0 |
+| Total | 10 | 1 | 5 |
+
+### Unmarked Findings
+
+The list of 27 terms marks 125 of the 135 entries. Of the 10 unmarked findings, 8 have a panel label in
+arm 3. Table 24 gives score A and the scores among B, C, D, C-R and D-R on those 8 findings, at the
+thresholds of the zero-underestimate fit to the labels of arm 3. Score B is the candidate. The plan draws
+no verdict from these figures.
+
+Table 24. Scores on the 8 labeled findings among the 10 unmarked findings, at the thresholds fitted to the
+labels of arm 3.
+
+| Score | Exact matches | Overestimates | Underestimates | Ordinal loss |
+|---|---|---|---|---|
+| A | 3 | 5 | 0 | 7 |
+| B | 4 | 4 | 0 | 5 |
+| C | 4 | 4 | 0 | 5 |
+| D | 4 | 4 | 0 | 5 |
+| C-R | 4 | 4 | 0 | 5 |
+| D-R | 4 | 4 | 0 | 5 |
+
+### Limits of the Study 5 Labels
+
+The Study 5 labels rank the scores and validate none. The labels come from prompted AI-model personas of
+one model family, and the scenarios are the ones that the author wrote. Arm 1 also differs from the
+published labels in the model version, which was not recorded for the published labels, and in the three
+replies for each label, and the study cannot separate those effects from the effect of the prompt text.
+The narratives and the asset contexts were not rewritten, so some state a fact that the instruction
+excludes. The asset context of G135 states that the vulnerability is not in the KEV catalog. Arm 4 removed
+the listed terms by the fixed rule of the plan, and the panel label changed on 2 of the 114 findings that
+have a panel label in both arms. The removal changed the fact that some entries state. In G107 "no public
+access" became "no access", and in G135 "no exploit evidence exists" became "no evidence exists". The
+removal also left the entries of G92, G94 and G96 with the words "from the on the", and the PMO persona
+replied six times that it could not grade them. Fourteen findings have no panel label in arm 3 and are
+outside every fit figure of the study. G126, one of the two findings on which the cross-tenant
+data-access term rests, is among them.
+
+### Departures From the Plan in Study 5
+
+Rule 6 of the plan requires that a departure during a study is stated with its results. The run departed
+from the plan in three ways.
+
+1. **The rule for a valid reply changed after 83 records.** The first run of the panel started on 10
+   December 2026 and was stopped by hand after 83 records of arm 1, 132 seconds after its first record.
+   In 35 of the 83 records the model wrote the level between the asterisks of Markdown emphasis, and the
+   rule of 9 December 2026 read each such reply as not valid. Six requests had no valid reply after three
+   attempts. The rule now deletes every asterisk and underscore from the first line before it reads the
+   level. The prompts were not changed. The 83 records are not used, and the panel started again from an
+   empty journal. The 83 records are published in `data/study5_replies_discarded.jsonl`, each with the
+   level that the rule of 9 December 2026 gave it. The plan records the change and its reason. Arm 1 is
+   the first panel of Study 2, so the change is a departure for Study 2 as well.
+2. **Some replies have no level.** In arm 1, five attempts for G86 and the red-team persona ended with
+   the stop reason "refusal", and four of them hold no level. The fifth holds the level Debilitating in
+   its text and counts as a valid reply under the rule of the plan. The second of the three requests for that
+   label has no level after three attempts, so the label of the persona is the median of the two levels
+   that remain, as the plan states. In arm 4, six replies of the PMO persona state that the entry cannot
+   be graded because it is incomplete: four for G94, one for G92 and one for G96. Each of those requests
+   received a level on a later attempt. No arm stopped, and no persona was left with no level for a
+   finding.
+3. **The run stopped five times and resumed from its journal.** The plan describes one run of each arm
+   and does not describe a stop. The panel ran on 11 December 2026 from 16:34:42 to 19:18:01 UTC, and
+   Table 25 gives the stops. The runner was stopped once by hand, after the refusals on G86, and the
+   scoring owner ruled that the run resumed unchanged. Three stops followed a failure of a sender command
+   to refresh its credentials. After the third such stop, the sender commands received their credentials
+   in another way: the runner passed them short-lived credentials when it started. The fifth stop followed
+   the expiry of those credentials. At each resume the runner read the journal and sent the requests that
+   had no settled outcome. Every record of the journal carries the same model version and the same
+   `sender` value. Each system prompt and each user message has one digest across the whole journal,
+   before and after each stop. The published configuration file does not
+   record the stops. Its list of stopped arms names the arms that stopped with no labels, and it is
+   empty.
+
+Table 25. Stops of the Study 5 panel run on 11 December 2026.
+
+| Stop | Last record before the stop (UTC) | First record after the resume (UTC) | Records in the journal at the stop | Cause |
+|---|---|---|---|---|
+| 1 | 17:37:43 | 17:46:00 | 2,612 | By hand, for a ruling of the scoring owner on the refusals on G86 |
+| 2 | 17:46:02 | 17:47:00 | 2,619 | A sender command failed to refresh its credentials |
+| 3 | 18:42:19 | 18:43:05 | 4,857 | A sender command failed to refresh its credentials |
+| 4 | 18:47:09 | 18:47:58 | 5,041 | A sender command failed to refresh its credentials |
+| 5 | 19:04:42 | 19:05:23 | 5,839 | The credentials of the sender commands expired |
+
+## Study 2. First Panel
+
+Study 2 of the validation plan measures how far the panel labels depend on the model family that produced
+them. Arm 1 of Study 5 is the first panel of Study 2. It used the persona paragraphs and the arm 1
+instruction of Study 5, the published sheet of each labeled set, and the rules of Study 5 for the three
+replies and for a reply that is not valid. The departures stated for Study 5 apply to it. A panel label
+of Study 2 is the severity level that three or four personas chose, and a 2-2 split has no panel label.
+
+Fleiss kappa of the first panel is 0.821. Of the 135 findings, 122 have a panel label, and the 13 others
+are 2-2 splits: G06, G11, G35, G38, G44, G48, G57, G62, G63, G88, G98, G111 and G116. Of the 122 findings
+with a panel label, 106 carry the published panel label (86.9%). Table 26 gives the 16 findings whose
+label differs. The fitting code fitted the thresholds of the model to the labels of the first panel under
+the zero-underestimate condition: 0.0512, 0.3083 and 0.3935. That fit classifies 84 of the 122 findings
+exactly, overestimates 38 and underestimates none, with an ordinal loss of 38 and a leave-one-out accuracy
+of 67.2%. The fitted thresholds differ from the frozen thresholds by 0.0583 for Narrow, 0.0000 for
+Disruptive and 0.0989 for Debilitating.
+
+Table 26. Findings whose panel label in the first panel differs from the published panel label.
+
+| ID | Label of the first panel | Published panel label |
+|---|---|---|
+| G02 | Narrow | Minimal |
+| G19 | Narrow | Minimal |
+| G36 | Narrow | Minimal |
+| G58 | Debilitating | Disruptive |
+| G75 | Debilitating | Disruptive |
+| G77 | Narrow | Minimal |
+| G78 | Narrow | Minimal |
+| G81 | Narrow | Minimal |
+| G83 | Debilitating | Disruptive |
+| G125 | Disruptive | Debilitating |
+| G126 | Disruptive | Debilitating |
+| G93 | Disruptive | Debilitating |
+| G94 | Disruptive | Debilitating |
+| G101 | Narrow | Minimal |
+| G120 | Narrow | Minimal |
+| G130 | Disruptive | Debilitating |
+
+The plan states that the published labels are robust to the model family when all of the following hold.
+The first panel meets the first two criteria. The third reads the second panel.
+
+- At least 85 percent of the findings with a panel label carry the published label. The first panel has
+  86.9 percent.
+- No finding differs from its published label by more than one severity level. In the first panel, the
+  largest difference is one level.
+- No threshold fitted to the labels of the second panel moves by more than 0.05 on the normalized score.
+  This criterion reads the second panel, which has not run. The thresholds fitted to the labels of the
+  first panel already move by more than that bound: 0.0583 for Narrow and 0.0989 for Debilitating.
+
+The verdict of Study 2 waits for the second panel, on a model family from a different developer.

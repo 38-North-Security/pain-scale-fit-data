@@ -33,12 +33,51 @@ go test ./...
 ```
 
 The subcommand `study5`, given in place of `fit`, computes the scores of Study 5 of the validation
-plan. It reads the panel labels of that study from `data/`, and it fails until those labels are
-published.
+plan and reports the four arms of its panel. It reads from `data/` the entries of the findings
+(`study5_entries.json`), the journal of the replies (`study5_replies.jsonl`), the configuration of
+the run (`study5_configuration.json`) and the label file of each arm: `study5_arm1_ratings.json`,
+`study5_arm2_ratings.json`, `study5_ratings.json` for arm 3 and `study5_arm4_ratings.json`. An arm
+that the configuration lists as stopped has no label file. The subcommand fails when an input is
+absent, and when a label file differs from the labels that the journal gives.
+
+The subcommand `impact-base`, given in place of `fit`, computes the impact-only base test of the
+fit record. It recomputes the adjusted score of each finding of the main labeled set from the inputs
+in `data/golden_vectors.json`, replaces the base score with the CVSS v3.1 Impact sub score, removes
+the Privileges Required, User Interaction, EPSS and ransomware campaign offsets, or does both, fits
+the thresholds again to the published panel labels, and prints the eight rows of the test. A test
+holds the recomputed adjusted score equal to the recorded one for each finding, and holds the eight
+rows equal to the figures of the fit record.
 
 The subcommand `study5-sheet` writes the labeling sheet of Study 5 to `data/study5_labeling_sheet.md`
 and the entries of the four arms of that study to `data/study5_entries.json`. It reads the labeled
 sets and their published sheets from `data/`. A test holds both files equal to a fresh run.
+
+The subcommand `study5-panel` composes the requests of the panel of Study 5 from
+`data/study5_entries.json`. Each request holds one system prompt, the paragraph of one persona
+followed by the instruction of one arm, and one user message, the entry of one finding in that arm.
+The panel sends 6,480 requests: four arms, 135 findings, four personas and three replies. With
+`-dry-run` the subcommand prints each request as one JSON object per line, with the keys `n`,
+`arm`, `persona`, `id`, `reply`, `system` and `user`, and it prints the count on the error stream.
+It sends nothing. Without `-dry-run` the subcommand sends each request through the sender command
+that `-sender PATH` names, with the arguments that each `-sender-arg VALUE` gives, in order. Without
+`-sender` it fails, and this repository ships no sender command. The runner appends every attempt to
+`study5_replies.jsonl`, resumes from that file, and records the model, its version, the prompts and
+the token sums in `study5_configuration.json`. Each record of the journal holds a digest of the
+system prompt and of the user message of its request: the first eight bytes of the SHA-256 of the
+text, each half byte written as one letter from a to p. A resume or a report refuses a record whose
+request differs from the one that the current prompts and entries give. A run holds `study5_panel.lock` in the data directory while it runs, and refuses
+to start while that file exists. `-parallel N` sets the number of workers of each arm, from 1 to 16.
+
+The sender command follows a fixed protocol. For each request it reads one JSON object with the keys
+`system` and `user` and a line feed on its standard input, and it prints one JSON object with exactly
+the keys `text`, `model`, `stop`, `input` and `output`: the reply, the model version, the stop
+reason, and the counts of input and output tokens. Started with the final argument `describe` and an
+empty input, it prints one JSON object with exactly the keys `developer`, `model` and `sampling`,
+none of them empty, and the runner starts it so once before the first request. A non-zero exit or an
+output of another shape stops the run. `-max-input N` and `-max-output N` stop the run before a
+request once the summed input tokens or the summed output tokens of the journal reach N, and the
+default of each is 8,000,000. A run with a higher limit resumes. The tests hold the nine prompt
+texts and the four arms equal to the validation plan.
 
 Table 1 lists the options of the fit command.
 
@@ -124,6 +163,11 @@ Table 4. Contents of the repository.
 | `data/golden_labels.template.json` and one such file per other set | Empty label templates, one per set |
 | `data/study5_labeling_sheet.md` | The sheet of Study 5. It shows no CVSS score, exposure tier, KEV, EPSS or ransomware field, and it shows each narrative and asset context unchanged |
 | `data/study5_entries.json` | The entry of each finding in each of the four arms of Study 5, and the listed terms that mark it |
+| `data/study5_replies.jsonl` | The journal of the replies of the panel of Study 5: one record for each attempt, with the text of the reply and its level, or no level when the reply is not valid |
+| `data/study5_configuration.json` | The configuration of the run of the panel of Study 5: the model, its version, the prompts, the token sums and the arms that stopped |
+| `data/study5_arm1_ratings.json`, `data/study5_arm2_ratings.json` and `data/study5_arm4_ratings.json` | The label file of arm 1, arm 2 and arm 4 of Study 5: the severity level of each persona for each finding, from the levels of its valid replies in the journal |
+| `data/study5_ratings.json` | The label file of arm 3 of Study 5, in the form of the label files of the other arms |
+| `data/study5_replies_discarded.jsonl` | The 83 records of the first run of the panel of Study 5, of 10 December 2026, which no label uses. Each record holds the level that the rule of 9 December 2026 in the validation plan gave its reply |
 | `FIT_RECORD.md` | The fit record: procedure, results, the rulings on 2-2 splits, the refit and the limitations |
 | `VALIDATION_PLAN.md` | The validation plan: the method and the acceptance criteria of each study that tests a limit of the fit |
 | `dossiers/` | One dossier for each of the eight FedRAMP evaluation factors |

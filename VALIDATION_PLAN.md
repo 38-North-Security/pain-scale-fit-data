@@ -569,13 +569,13 @@ Each persona labels each finding three times in each arm, in three separate requ
 uses the default sampling settings of the model, and the result records them. The label of a
 persona for a finding is the median of the levels of its three replies. Every reply is published.
 
-A reply is valid when its first line, in lower case and without surrounding spaces or a final full
-stop, is one of the four words. After a reply that is not valid, the same request is sent again, at
-most twice. A request with no valid reply after three attempts has no level. The label of the
-persona is then the median of the levels that remain, and the higher level when two remain and
-differ. When no level remains for a persona and a finding, the run of that arm stops, and the
-failure is reported as a departure from this plan. The study reports the number of replies that
-were not valid.
+A reply is valid when its first line, with every asterisk and underscore deleted, in lower case and
+without surrounding spaces or a final full stop, is one of the four words. After a reply that is
+not valid, the same request is sent again, at most twice. A request with no valid reply after three
+attempts has no level. The label of the persona is then the median of the levels that remain, and
+the higher level when two remain and differ. When no level remains for a persona and a finding, the
+run of that arm stops, and the failure is reported as a departure from this plan. The study reports
+the number of replies that were not valid.
 
 Some entries state a fact that the impact-if-exploited reading excludes. An entry is marked when
 its narrative or its asset context holds one of the following terms as a whole word, in any case. A
@@ -652,6 +652,21 @@ existed: the form of the user message, the statement that the asset contexts are
 and the statement that a deletion of arm 4 can change the fact that an entry states. Also on 9
 December 2026, before any label existed, the sentence on the values that the sheet withholds was
 changed to state that the sheet has no field for them.
+
+One change of 11 December 2026 was made after records of this study existed, and it is a departure
+from the plan as it stood before the first record. The first run of the panel started on 10 December
+2026 and was stopped by hand. Its last record was written 132 seconds after its first, and its
+journal held 83 records of arm 1. In 35 of the 83 records the model wrote the word of the first
+line between the asterisks of Markdown emphasis, two before the word and two after it. The rule of
+9 December 2026 read each such reply as not valid, and it read no other reply as not valid. Six
+requests had no valid reply after three attempts. No arm had stopped and no label file existed. The
+rule for a valid reply now deletes every asterisk and underscore from the first line before it
+reads the word. The prompts are unchanged. The changed rule also applies to both panels of Study 2,
+which take the rules of this study. Arm 1 is the first panel of Study 2, so the change is a
+departure for Study 2 as well, and the results of Study 2 state it. The 83 records are not used,
+and the panel starts again from an empty journal under the changed rule. The 83 records are
+published with the data of this study, each with the level that the rule of 9 December 2026 gave
+it.
 
 ### Figures and Criteria
 

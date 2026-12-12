@@ -10,18 +10,45 @@ import (
 const usageText = `usage: pain-scale-fit fit [-out DIR] [-set golden|exposure|non_host|probe] [-constrained]
        pain-scale-fit study5 [-out DIR]
        pain-scale-fit study5-sheet [-out DIR]
+       pain-scale-fit study5-panel -dry-run [-out DIR] [-parallel N]
+       pain-scale-fit study5-panel -sender PATH [-sender-arg VALUE]... [-out DIR]
+                      [-parallel N] [-max-input N] [-max-output N]
+       pain-scale-fit impact-base [-out DIR]
   fit     read <set>_vectors.json, <set>_ratings.json and the adjudication file
           from DIR (default data, so run it from the repository root), fit the
           three word thresholds and report the fit; -constrained adds the
           zero-under-call refit and its verdict
   study5  compute the scores of Study 5 of the validation plan for the 135
-          labeled findings and fit each score to the panel labels of that
-          study; DIR must hold study5_ratings.json, and the command fails
-          when it does not
+          labeled findings, fit each score to the panel labels of that
+          study and report the four arms of its panel; DIR must hold
+          study5_entries.json, study5_replies.jsonl,
+          study5_configuration.json, study5_ratings.json and the label file
+          of each other arm that did not stop, and the command fails when
+          one is absent or a label file differs from the journal
   study5-sheet  write the labeling sheet of Study 5 of the validation plan
           and the entries of its four arms into DIR, as
           study5_labeling_sheet.md and study5_entries.json; the entry of
-          arm 1 is the row of the published sheet of each labeled set`
+          arm 1 is the row of the published sheet of each labeled set
+  study5-panel  compose the 6,480 requests of the panel of Study 5 from
+          study5_entries.json in DIR; -dry-run prints each request as one
+          JSON object per line and sends none; without -dry-run each request
+          goes through the sender command that -sender names, with the
+          arguments of each -sender-arg in order, and the command fails when
+          no -sender is given; this repository ships no sender command
+          The sender command reads one JSON object with the keys system and
+          user on its input and prints one JSON object with exactly the keys
+          text, model, stop, input and output. Started with the final
+          argument describe, it prints one JSON object with the keys
+          developer, model and sampling. A non-zero exit stops the run.
+          -max-input N and -max-output N (default 8000000 each) stop the run
+          before a request once the summed input or output tokens of the
+          journal reach N, and study5_configuration.json records the model,
+          its version and the sums
+  impact-base  fit the three word thresholds of the main labeled set again
+          with the CVSS v3.1 Impact sub score as the base, with the
+          Privileges Required, User Interaction, EPSS and the
+          ransomware campaign offsets removed, or both, and print the
+          eight rows of the impact-only base test of the fit record`
 
 func main() {
 	if len(os.Args) < 2 {
@@ -36,6 +63,10 @@ func main() {
 		err = cmdStudy5(withDefaultOut(os.Args[2:]))
 	case "study5-sheet":
 		err = cmdStudy5Sheet(withDefaultOut(os.Args[2:]))
+	case "study5-panel":
+		err = cmdStudy5Panel(withDefaultOut(os.Args[2:]))
+	case "impact-base":
+		err = cmdImpactBase(withDefaultOut(os.Args[2:]))
 	default:
 		fmt.Fprintln(os.Stderr, usageText)
 		os.Exit(2)

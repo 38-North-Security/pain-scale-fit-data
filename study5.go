@@ -364,12 +364,23 @@ func study5Score(f study5Finding) (study5Scores, error) {
 // held at its cap. The cross-tenant term does not raise the scalar above
 // maxImpactScalar.
 func study5WithTerms(f study5Finding, class study5Class, base float64) float64 {
-	v := base
-	if class.offset > 0 {
-		v += class.offset * clamp01(base/10.0)
-	} else {
-		v += class.offset
+	v := base + study5RoleOffset(class.offset, base)
+	return study5AddCrossTenant(study5AddProximate(v, f), f, class)
+}
+
+// study5RoleOffset returns an asset-role offset as the model applies it to a
+// base: a positive offset multiplied by base / 10, and a negative one
+// unscaled.
+func study5RoleOffset(offset, base float64) float64 {
+	if offset > 0 {
+		return offset * clamp01(base/10.0)
 	}
+	return offset
+}
+
+// study5AddProximate adds to v each proximate offset that fires for the
+// finding, held at its cap, one at a time in the order the model adds them.
+func study5AddProximate(v float64, f study5Finding) float64 {
 	for _, p := range study5ProximateSignals {
 		if !p.fires(f) {
 			continue
@@ -380,6 +391,14 @@ func study5WithTerms(f study5Finding, class study5Class, base float64) float64 {
 		}
 		v += off
 	}
+	return v
+}
+
+// study5AddCrossTenant adds the cross-tenant term to v when the finding
+// declares a cross-tenant read and its classification carries a High
+// confidentiality requirement. The term does not raise v above
+// maxImpactScalar.
+func study5AddCrossTenant(v float64, f study5Finding, class study5Class) float64 {
 	if f.CrossTenantAccess && class.confHigh {
 		t := study5CrossTenantTerm
 		if v+t > maxImpactScalar {
@@ -461,13 +480,24 @@ func study5LabelOf(counts [4]int) study5Label {
 	return l
 }
 
-// readStudy5Labels reads the Study 5 panel labels of the given ids. It fails
+// readStudy5Labels reads the panel labels of the given ids from the label
+// file name in dir: the file of one arm of the panel. It fails as
+// readStudy5Ranks fails, and it does not fall back to any other labels.
+func readStudy5Labels(dir, name string, ids []string) (map[string]study5Label, error) {
+	ranks, err := readStudy5Ranks(dir, name, ids)
+	if err != nil {
+		return nil, err
+	}
+	return study5LabelsOf(ranks, ids), nil
+}
+
+// readStudy5Ranks reads the label file name in dir, {rater: {id: word}}, and
+// returns the rank that each rater gives each of the given ids. It fails
 // when the file is absent, when the raters are not the four published
 // raters, when the file labels an id that is not one of the given ids, and
-// when a rater has no label or an unknown word for an id. It does not fall
-// back to any other labels.
-func readStudy5Labels(dir string, ids []string) (map[string]study5Label, error) {
-	path := filepath.Join(dir, study5RatingsFile)
+// when a rater has no label or an unknown word for an id.
+func readStudy5Ranks(dir, name string, ids []string) (map[string]map[string]int, error) {
+	path := filepath.Join(dir, name)
 	b, err := os.ReadFile(path) // #nosec G703 -- a fixed file name in the data directory the operator names on the command line
 	if err != nil {
 		return nil, fmt.Errorf("read the Study 5 panel labels: %w", err)
@@ -479,9 +509,11 @@ func readStudy5Labels(dir string, ids []string) (map[string]study5Label, error) 
 	if err := checkStudy5Ratings(ratings, ids); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
-	labels := make(map[string]study5Label, len(ids))
+	ranks := make(map[string]map[string]int, len(study5RaterNames))
+	for _, r := range study5RaterNames {
+		ranks[r] = make(map[string]int, len(ids))
+	}
 	for _, id := range ids {
-		var counts [4]int
 		for _, r := range study5RaterNames {
 			raw, ok := ratings[r][id]
 			word := strings.ToLower(strings.TrimSpace(raw))
@@ -492,11 +524,24 @@ func readStudy5Labels(dir string, ids []string) (map[string]study5Label, error) 
 			if !known {
 				return nil, fmt.Errorf("%s: rater %q has the unknown word %q for %s", path, r, raw, id)
 			}
-			counts[rank]++
+			ranks[r][id] = rank
+		}
+	}
+	return ranks, nil
+}
+
+// study5LabelsOf derives the panel label of each id from the rank that each
+// rater gives it.
+func study5LabelsOf(ranks map[string]map[string]int, ids []string) map[string]study5Label {
+	labels := make(map[string]study5Label, len(ids))
+	for _, id := range ids {
+		var counts [4]int
+		for _, r := range study5RaterNames {
+			counts[ranks[r][id]]++
 		}
 		labels[id] = study5LabelOf(counts)
 	}
-	return labels, nil
+	return labels
 }
 
 // checkStudy5Ratings refuses a panel that is not the four published raters,
@@ -592,7 +637,7 @@ func loadStudy5(dir string) ([]study5Row, error) {
 	for i, f := range findings {
 		ids[i] = f.ID
 	}
-	labels, err := readStudy5Labels(dir, ids)
+	labels, err := readStudy5Labels(dir, study5RatingsFile, ids)
 	if err != nil {
 		return nil, err
 	}
@@ -699,6 +744,22 @@ func study5FitFree(points []labeledPoint) study5Fit {
 	return f
 }
 
+// study5Fitter holds the two fits that the report prints for a score.
+// zeroUnder fits with no underestimate permitted, and free fits with
+// underestimates permitted. The command passes study5CommandFits. A test of
+// the layout and the counts of the report passes a fit that costs less,
+// because the report fits the thresholds dozens of times over the 135
+// findings.
+type study5Fitter struct {
+	zeroUnder, free func([]labeledPoint) study5Fit
+}
+
+// study5CommandFits returns the fits of the study5 command: study5FitZeroUnder
+// and study5FitFree, each with its leave-one-out figure.
+func study5CommandFits() study5Fitter {
+	return study5Fitter{zeroUnder: study5FitZeroUnder, free: study5FitFree}
+}
+
 // study5NoFitIDs returns the limited findings labeled debilitating. Each of
 // them makes the zero-underestimate fit impossible.
 func study5NoFitIDs(points []labeledPoint) []string {
@@ -720,42 +781,67 @@ func study5Candidate(a, s study5Fit) bool {
 
 // cmdStudy5 computes the Study 5 scores of every labeled finding, fits the
 // word thresholds to the Study 5 panel labels under each score, and prints
-// the figures and the verdict that the validation plan defines.
+// the figures and the verdict that the validation plan defines, then the
+// figures of the arms, the replies and the unmarked findings. It reads and
+// checks every input before it prints any figure.
 func cmdStudy5(args []string) error {
-	rows, err := loadStudy5(outDir(args))
+	return reportStudy5(outDir(args), study5CommandFits())
+}
+
+// reportStudy5 reads the inputs of the study5 command from dir and prints its
+// report, with each fit computed by fit. It returns the error of the first
+// input that fails, and then it has printed nothing.
+func reportStudy5(dir string, fit study5Fitter) error {
+	d, err := loadStudy5Data(dir)
 	if err != nil {
 		return err
 	}
+	rows := d.rows
 	fmt.Println("=== Study 5: impact if exploited ===")
-	fits := reportStudy5Subset("all labeled sets", rows)
+	fits := reportStudy5Subset("all labeled sets", rows, fit)
 	var golden []study5Row
 	for _, r := range rows {
 		if r.finding.set == setGolden {
 			golden = append(golden, r)
 		}
 	}
-	reportStudy5Subset("main labeled set", golden)
+	reportStudy5Subset("main labeled set", golden, fit)
 	reportStudy5Verdict(fits)
 	reportStudy5Differences(rows, fits)
+	reportStudy5Arms(d, fits, fit)
 	return nil
 }
 
 // reportStudy5Subset prints every figure of one subset of the findings and
-// returns the zero-underestimate fit of each score.
-func reportStudy5Subset(title string, rows []study5Row) map[string]study5Fit {
+// returns the zero-underestimate fit of each score. fit computes each fit.
+func reportStudy5Subset(title string, rows []study5Row, fit study5Fitter) map[string]study5Fit {
 	fmt.Printf("\n--- %s: %d findings ---\n", title, len(rows))
 	reportStudy5Agreement(rows)
-	reportStudy5Shift(rows)
+	ids := make([]string, 0, len(rows))
+	label, published := make(map[string]int, len(rows)), make(map[string]int, len(rows))
+	for _, r := range rows {
+		ids = append(ids, r.finding.ID)
+		label[r.finding.ID], published[r.finding.ID] = r.label.rank, r.published
+	}
+	reportStudy5Shift(ids, label, published, "Study 5 label", "published label", true)
 	fmt.Println("Fits to the Study 5 panel labels:")
+	return reportStudy5Fits(rows, fit)
+}
+
+// reportStudy5Fits prints, for each score, the figures of the fit with no
+// underestimate and of the fit with underestimates allowed, and the figures
+// of score A at the frozen thresholds. It returns the zero-underestimate fit
+// of each score. fit computes each fit.
+func reportStudy5Fits(rows []study5Row, fit study5Fitter) map[string]study5Fit {
 	fits := make(map[string]study5Fit, len(study5ScoreNames))
 	for _, name := range study5ScoreNames {
 		points := study5Points(rows, name)
-		fits[name] = study5FitZeroUnder(points)
+		fits[name] = fit.zeroUnder(points)
 		printStudy5Fit(name, "zero underestimates", fits[name], len(points))
 		if ids := study5NoFitIDs(points); !fits[name].feasible && len(ids) > 0 {
 			fmt.Printf("       labeled debilitating and limited to disruptive: %s\n", strings.Join(ids, ", "))
 		}
-		printStudy5Fit(name, "underestimates allowed", study5FitFree(points), len(points))
+		printStudy5Fit(name, "underestimates allowed", fit.free(points), len(points))
 	}
 	points := study5Points(rows, study5ScoreA)
 	printStudy5Fit(study5ScoreA, "frozen thresholds", study5At(points, lockedThresholds), len(points))
@@ -778,27 +864,38 @@ func reportStudy5Agreement(rows []study5Row) {
 	}
 }
 
-// reportStudy5Shift prints the table of the Study 5 panel labels against the
-// published panel labels, and the number that rose, fell and stayed.
-func reportStudy5Shift(rows []study5Row) {
+// reportStudy5Shift prints the table of the labels in rowRanks (rows)
+// against the labels in colRanks (columns) over the given ids, and the
+// number of findings whose label rose, fell and stayed. rowsLater states
+// that the row labels are the later ones, so a finding rose when its row
+// label is above its column label. Otherwise the column labels are the
+// later ones. A finding with no label on either side is left out, and the
+// function returns the number left out.
+func reportStudy5Shift(ids []string, rowRanks, colRanks map[string]int, rowCaption, colCaption string, rowsLater bool) int {
 	var table [4][4]int
-	var rose, fell, stayed int
-	for _, r := range rows {
-		n, p := r.label.rank, r.published
-		if n < 0 {
+	var rose, fell, stayed, left int
+	for _, id := range ids {
+		n, rowOK := rowRanks[id]
+		p, colOK := colRanks[id]
+		if !rowOK || !colOK || n < 0 || p < 0 {
+			left++
 			continue
 		}
 		table[n][p]++
+		rise := n - p
+		if !rowsLater {
+			rise = -rise
+		}
 		switch {
-		case n > p:
+		case rise > 0:
 			rose++
-		case n < p:
+		case rise < 0:
 			fell++
 		default:
 			stayed++
 		}
 	}
-	fmt.Println("Study 5 label (rows) against published label (columns):")
+	fmt.Printf("%s (rows) against %s (columns):\n", rowCaption, colCaption)
 	fmt.Printf("  %-13s", "")
 	for _, w := range rankWord {
 		fmt.Printf(" %13s", w)
@@ -812,6 +909,7 @@ func reportStudy5Shift(rows []study5Row) {
 		fmt.Println()
 	}
 	fmt.Printf("  rose %d   fell %d   stayed %d\n", rose, fell, stayed)
+	return left
 }
 
 // printStudy5Fit prints the figures of one score under one fit.

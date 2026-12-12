@@ -124,7 +124,7 @@ func TestStudy5PanelLabelSplit(t *testing.T) {
 		"pmo":     {"X1": "disruptive", "X2": "debilitating", "X3": "minimal", "X4": "disruptive"},
 	})
 	ids := []string{"X1", "X2", "X3", "X4"}
-	labels, err := readStudy5Labels(dir, ids)
+	labels, err := readStudy5Labels(dir, study5RatingsFile, ids)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -332,7 +332,7 @@ func TestStudy5RatingsFailClosed(t *testing.T) {
 		if tc.ratings != nil {
 			writeStudy5JSON(t, dir, "study5_ratings.json", tc.ratings)
 		}
-		if _, err := readStudy5Labels(dir, ids); err == nil || !strings.Contains(err.Error(), tc.want) {
+		if _, err := readStudy5Labels(dir, study5RatingsFile, ids); err == nil || !strings.Contains(err.Error(), tc.want) {
 			t.Errorf("%s: err = %v, want an error containing %q", tc.name, err, tc.want)
 		}
 	}
