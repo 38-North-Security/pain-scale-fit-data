@@ -25,6 +25,10 @@ The following rules were fixed before any study began.
    section Assumed Vectors in Place of the Substitute Base Scores. The three thresholds, the offsets,
    the declared-fact terms and the normalizing maximum are unchanged. The fit record names the 19
    labeled findings that the change affects.
+
+   Amendment of 15 December 2026. The section Model Change After the FedRAMP Reply of 14 December
+   2026 states a change to the terms of the rating and a new fit of the thresholds. The model keeps
+   the values above until the result of that fit is published in this repository.
 2. No panel label and no human label is changed after it is recorded.
 3. No finding is removed from a study after its labels are recorded.
 4. Every result is published in this repository, whether or not it meets its acceptance criteria.
@@ -707,6 +711,93 @@ excluded facts. The study can therefore rank the scores, and it cannot validate 
 no constant, whatever its result. When a candidate exists, the human assessors of Study 3 label the
 same sheet under the same instruction in each round, and the second round decides. A change to the
 base or to the terms of the rating is a new version of the model, with the thresholds fitted again.
+
+## Model Change After the FedRAMP Reply of 14 December 2026
+
+This section was added on 15 December 2026, before the fit that it describes was run. It states a
+change to the terms of the rating, the method of the fit that follows the change, and what the fit
+reports.
+
+A FedRAMP staff reply of 14 December 2026, in discussion 146 of the FedRAMP community forum, states
+that the intent of the rule VER-EVA-EPA is the impact if the vulnerability is exploited. The reply
+is comment 20402865 of that discussion, and the paper cites it as FedRAMP (2026i). The reply
+confirms the staff reply of 28 September 2026 that the section Study 5 cites: reachability and
+exploitability do not move the rating. The reply is not rule text. The scoring owner ruled on 14
+December 2026 that the rating moves to that reading. The scoring owner ruled on 15 December 2026 on
+two inputs that the reply does not name, the ransomware campaign offset and the labels of the fit.
+
+### Changed Terms
+
+Table 5 gives the terms of the rating before and after the change. The adjusted score of the changed
+model is score B of Table 4.
+
+Table 5. Terms of the rating in the frozen model and in the changed model.
+
+| Term | Frozen model | Changed model |
+|---|---|---|
+| CVSS base score, or the base score of the assumed vector | Base | Base |
+| Classification offset, a positive offset multiplied by the base score divided by 10 | Added | Added |
+| Proximate-vulnerability offsets | Added | Added |
+| Cross-tenant data-access term | Added | Added |
+| Exposure-tier offset | Added | Removed |
+| Privileges Required and User Interaction offsets, with the offset for both required | Added | Removed |
+| EPSS offset | Added | Removed |
+| Ransomware campaign offset | Added | Removed |
+| Public-data-exposure term | Added | Removed |
+| Normalizing maximum | 21.0 | 21.0 |
+| KEV minimum rating | Applied after the thresholds | Unchanged |
+
+The ransomware campaign offset reads a known-threat signal. The reply does not name it, and the
+scoring owner ruled that it leaves the rating with the exposure-tier, Privileges Required, User
+Interaction and EPSS offsets. The public-data-exposure term has a condition on the exposure tier, so
+it leaves the rating with the exposure-tier offset, as in score B. The deadline calculation and the
+countermeasure credit are unchanged.
+
+The changed model keeps the CVSS base score as the base, and the base score holds exploitability
+metrics. Study 5 reported no score with the CVSS v3.1 Impact sub score as the base as a candidate.
+The paper that states the changed model states this as a limit.
+
+### Fit of the Thresholds
+
+The fitting code fits three thresholds to the normalized score of the changed model. The fit uses the
+94 findings of the main labeled set, the published panel labels and the zero-underestimate condition.
+These are the findings, the labels and the condition of the fit of the frozen model. No label is
+changed and no finding is removed.
+
+The published panel labels were recorded with the CVSS base score, the exposure tier and the
+exploitability signals in view, as the section Study 5 states. The fit therefore has no acceptance
+criterion on the number of exact matches. The reading of the rule decides the change of terms, and
+the fit sets only the thresholds. The paper that states the changed model states that its thresholds
+were fitted to labels recorded with those inputs in view.
+
+The fit reports the following.
+
+- The three thresholds, the exact matches, the overestimates, the underestimates, the ordinal loss
+  and the leave-one-out accuracy on the 94 findings, beside the same figures for the frozen model.
+- The exact matches, the overestimates and the underestimates of the changed model at the fitted
+  thresholds on the 41 labeled findings outside those 94, beside the same figures for the frozen
+  model.
+- A table of every finding of the 135 whose severity level differs between the frozen model and the
+  changed model, with the published panel label and the panel label of arm 3 of Study 5.
+- The fit of score B to the panel labels of arm 3, which the fit record already states.
+
+The result is published in this repository under rule 4, whatever it is. The changed model with its
+fitted thresholds is a new version of the model.
+
+### Second Fit on Human Labels
+
+Score B is a candidate of Study 5, so the human assessors of Study 3 label the sheet of Study 5 under
+its instruction in each round. When the second round of Study 3 has recorded those labels, the fitting
+code fits the thresholds of the changed model again to the human labels, under the zero-underestimate
+condition. The result reports the figures of the section Fit of the Thresholds, beside the fit to the
+published panel labels. The labels of the first round change no threshold.
+
+### Studies 1 to 4
+
+Studies 1 to 4 name the frozen model, its thresholds and offsets that leave the rating. A further
+amendment states the effect of the change on each of those studies, before the data of that study
+exist. The first panel of Study 2 has run, and the fit record states its result against the frozen
+model.
 
 ## Order and Reporting
 
