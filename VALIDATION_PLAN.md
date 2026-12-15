@@ -799,6 +799,82 @@ amendment states the effect of the change on each of those studies, before the d
 exist. The first panel of Study 2 has run, and the fit record states its result against the frozen
 model.
 
+### Amendment of 15 December 2026 After the First Fit
+
+This amendment was written on 15 December 2026, after the fit of the section Fit of the Thresholds
+was run. It states the result of that fit, two further changes to the model, and the fit that
+follows them. Both changes were selected after the result was known, with the published panel labels
+in view. The amendment is therefore not a statement made before the data existed, and the fit record
+states it as a departure under rule 6.
+
+**Result of the first fit.** On the 94 findings of the main labeled set, the changed model of Table 5
+classifies 84 findings exactly, overestimates 10 and underestimates none, at the thresholds 0.1500,
+0.3362 and 0.4714. At those thresholds, the changed model underestimates five of the 41 labeled
+findings outside the main labeled set by one severity level: G93, G94, G95, G104 and G106. Each has
+the published panel label Debilitating and the panel label Debilitating in arm 3 of Study 5. The
+frozen model underestimates none of the 135 findings. The fit record states every figure of the
+first fit.
+
+**Cause.** The five findings divide into three cases.
+
+- G93, G94 and G95 are a remote administration service or a database service that a scan observed as
+  reachable from the internet, on an asset of the identity classification or of the multi-tenant
+  federal data store classification. They have no CVSS score, so each takes the assumed vector of
+  the reported severity high. That vector counts a loss of confidentiality only, and its base score
+  is 7.5.
+- G106 is a storage policy that grants public read of federal records. Its base score is 7.5, and
+  the frozen model classifies it Debilitating through the public-data-exposure term, which Table 5
+  removed.
+- G104 has the same score in the changed model as G109. The two findings differ only in the exposure
+  tier, and the panel labeled G104 Debilitating and G109 Disruptive.
+
+**Further changes.** Table 6 gives the two changes. Each states a fact about the effect of
+exploitation, and neither states how likely exploitation is or by what route an attacker arrives.
+The paper that states the changed model states that both conditions read facts that the removed
+exposure-tier offset also read.
+
+Table 6. Changes to the changed model after the first fit.
+
+| Subject | Changed model of Table 5 | Changed model after this amendment |
+|---|---|---|
+| Assumed vector of a finding when all four conditions of the list below hold | The assumed vector of the reported severity high, base score 7.5 | The assumed vector of the reported severity critical, base score 9.1 |
+| Public-data-exposure term | Removed | Kept, with its conditions unchanged, at +1.0 in place of +0.5 |
+
+The assumed vector changes when all of the following hold.
+
+- The finding has no CVSS v3.0 or v3.1 score and no CVSS v3.0 or v3.1 vector.
+- The reported severity is high.
+- The finding reports a network port and is not a declared misconfiguration.
+- The winning classification of the asset carries a High confidentiality requirement.
+
+The size of the public-data-exposure term was selected from the sizes 0.5 to 1.5 in steps of 0.25,
+as the smallest size at which G106 classifies at its panel label. The model keeps no third change
+for G104. No input of the changed model separates G104 from G109, and G104 is in the KEV catalog, so
+the KEV minimum rating applies to it after the thresholds.
+
+**Exploratory figures.** Computations that were made before this amendment give the following
+figures for the changed model after the two changes. The fit on the 94 findings is unchanged: 84
+exact matches, 10 overestimates, no underestimate, and the thresholds 0.1500, 0.3362 and 0.4714. The
+scores of five of the 135 findings change: G93, G94, G95, G96 and G106. At those thresholds, 115 of
+the 135 findings classify exactly, 19 are overestimated and one, G104, is underestimated. G96
+becomes a one-level overestimate. These figures are not a result of this plan until published code
+recomputes them.
+
+**Fit that follows.** The published fitting code computes the fit of the section Fit of the
+Thresholds for the changed model after this amendment, with the same findings, labels and condition,
+and reports the same figures. It also reports the following.
+
+- Every figure for the changed model of Table 5, beside the changed model after this amendment.
+- The number of exact matches, overestimates and underestimates on the 135 findings before the KEV
+  minimum rating and after it, for the frozen model and for both changed models.
+- The findings whose score differs between the two changed models.
+
+**Limits.** The two changes were fitted to five findings that the first fit underestimated, and no
+labeled finding that tests them was held out. The fit therefore shows that thresholds exist under
+which the changed model underestimates one labeled finding before the KEV minimum rating. It does
+not show that the two changes generalize. The human labels of Study 3 are the first labels that can
+test them.
+
 ## Order and Reporting
 
 The studies run after the paper is released. Studies 1, 2 and 5 and Part A of Study 4 need no outside
