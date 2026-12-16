@@ -14,6 +14,7 @@ const usageText = `usage: pain-scale-fit fit [-out DIR] [-set golden|exposure|no
        pain-scale-fit study5-panel -sender PATH [-sender-arg VALUE]... [-out DIR]
                       [-parallel N] [-max-input N] [-max-output N]
        pain-scale-fit impact-base [-out DIR]
+       pain-scale-fit changed-model [-out DIR]
   fit     read <set>_vectors.json, <set>_ratings.json and the adjudication file
           from DIR (default data, so run it from the repository root), fit the
           three word thresholds and report the fit; -constrained adds the
@@ -48,7 +49,17 @@ const usageText = `usage: pain-scale-fit fit [-out DIR] [-set golden|exposure|no
           with the CVSS v3.1 Impact sub score as the base, with the
           Privileges Required, User Interaction, EPSS and the
           ransomware campaign offsets removed, or both, and print the
-          eight rows of the impact-only base test of the fit record`
+          eight rows of the impact-only base test of the fit record
+  changed-model  fit the three word thresholds of the changed model of the
+          validation plan, score B of Study 5, to the published panel labels
+          of the main labeled set, and print the fit beside the frozen model
+          on the main labeled set and on the other labeled findings, every
+          finding whose level differs between the two models, and the fit
+          of score B to the panel labels of arm 3, then the same for the
+          changed model after the plan amendment of 15 December 2026, with
+          the three models before and after the KEV minimum rating; DIR
+          must hold the labeled
+          sets, their ratings and adjudication files and study5_ratings.json`
 
 func main() {
 	if len(os.Args) < 2 {
@@ -67,6 +78,8 @@ func main() {
 		err = cmdStudy5Panel(withDefaultOut(os.Args[2:]))
 	case "impact-base":
 		err = cmdImpactBase(withDefaultOut(os.Args[2:]))
+	case "changed-model":
+		err = cmdChangedModel(withDefaultOut(os.Args[2:]))
 	default:
 		fmt.Fprintln(os.Stderr, usageText)
 		os.Exit(2)

@@ -5,8 +5,9 @@ adversarial findings and fitted again, and what the fit does and does not show. 
 The PAIN Scale summarizes this record, and Section 8 of the paper states the limitations. The data and the
 fitting code in this repository recompute every fit figure in this record. The README describes how to run
 the fit, and it maps the names used in the data files and the program output to the terms used in this
-record. The last three sections state the impact-only base test and the results of the studies of the
-validation plan that have run, each beside the acceptance criteria that the plan set for it.
+record. The last four sections state the impact-only base test, the results of the studies of the
+validation plan that have run, each beside the acceptance criteria that the plan set for it, and the fit
+of the changed model that the plan states.
 
 ## Terms
 
@@ -866,3 +867,163 @@ The first panel meets the first two criteria. The third reads the second panel.
   first panel already move by more than that bound: 0.0583 for Narrow and 0.0989 for Debilitating.
 
 The verdict of Study 2 waits for the second panel, on a model family from a different developer.
+
+## Changed Model
+
+The validation plan states a change to the terms of the rating in the section Model Change After the
+FedRAMP Reply of 14 December 2026. The changed model removes the exposure-tier offset, the Privileges
+Required and User Interaction offsets, the EPSS offset and the ransomware campaign offset. The plan fixed
+the first fit of this section before it was run. The figures after the two later changes were first computed
+before the plan stated those changes, as the section Changes After the First Fit states. The command
+`go run . changed-model` computes every figure of this section from the files under `data/`, and the tests
+assert each one. No figure of Table 27, Table 28 or Table 31
+applies the KEV minimum rating, which acts after the thresholds. The frozen model is unchanged until a
+later version of the paper states the changed model.
+
+### First Fit
+
+The adjusted score of the changed model in the first fit is score B of Study 5. The fitting code fitted
+three thresholds to that score on the 94 findings of the main labeled set, with the published panel labels
+and the zero-underestimate condition. Table 27 gives the fit beside the frozen model, and both models on
+the 41 labeled findings outside the main labeled set.
+
+Table 27. First fit of the changed model, beside the frozen model.
+
+| Findings | Model | Exact matches | Overestimates | Underestimates | Ordinal loss | Leave-one-out accuracy | Thresholds (Narrow, Disruptive, Debilitating) |
+|---|---|---|---|---|---|---|---|
+| Main labeled set, 94 | Changed model | 84 | 10 | 0 | 10 | 86.2% | 0.1500, 0.3362, 0.4714 |
+| Main labeled set, 94 | Frozen model | 84 | 10 | 0 | 10 | 89.4% | 0.1095, 0.3083, 0.4924 |
+| Other labeled findings, 41 | Changed model | 28 | 8 | 5 | 13 | Not applicable | 0.1500, 0.3362, 0.4714 |
+| Other labeled findings, 41 | Frozen model | 29 | 12 | 0 | 12 | Not applicable | 0.1095, 0.3083, 0.4924 |
+| Main labeled set, 94 | Changed model after the changes | 84 | 10 | 0 | 10 | 86.2% | 0.1500, 0.3362, 0.4714 |
+| Other labeled findings, 41 | Changed model after the changes | 31 | 9 | 1 | 10 | Not applicable | 0.1500, 0.3362, 0.4714 |
+
+The last two rows are the changed model after the changes of the section Changes After the First Fit. On
+the main labeled set the changed model classifies the same number of findings exactly as the frozen
+model. It classifies G19 at its panel label, which the frozen model overestimates, and it overestimates
+G55, which the frozen model classifies at its panel label. At the thresholds of the main labeled set, the
+changed model underestimates five of the 41 other findings by one severity level: G93, G94, G95, G104 and
+G106. Each has the published panel label Debilitating and the panel label Debilitating in arm 3 of Study
+5. Table 28 gives every finding of the 135 whose severity level differs between the two models.
+
+Table 28. Findings whose severity level differs between the frozen model and the changed model of the
+first fit.
+
+| ID | Frozen model | Changed model | Published panel label | Panel label of arm 3 |
+|---|---|---|---|---|
+| G19 | Narrow | Minimal | Minimal | Minimal |
+| G55 | Disruptive | Debilitating | Disruptive | Debilitating |
+| G92 | Disruptive | Narrow | Narrow | Minimal |
+| G93 | Debilitating | Disruptive | Debilitating | Debilitating |
+| G94 | Debilitating | Disruptive | Debilitating | Debilitating |
+| G95 | Debilitating | Disruptive | Debilitating | Debilitating |
+| G100 | Narrow | Minimal | Minimal | Minimal |
+| G104 | Debilitating | Disruptive | Debilitating | Debilitating |
+| G106 | Debilitating | Disruptive | Debilitating | Debilitating |
+| G111 | Disruptive | Narrow | Narrow | Minimal |
+| G112 | Debilitating | Disruptive | Disruptive | Debilitating |
+
+The fit of score B to the panel labels of arm 3 is the row of Table 17: 58 of 121 findings exact, an
+ordinal loss of 90 and the thresholds 0.0524, 0.2105 and 0.2595.
+
+### Changes After the First Fit
+
+The five underestimates have three causes. G93, G94 and G95 have no CVSS score and take the assumed vector
+of the reported severity high, which has the base score 7.5. G106 lost the public-data-exposure term.
+G104 has the same score as G109, 0.4667. The two findings differ in the exposure tier and in the EPSS
+percentile, and the changed model reads neither.
+
+The plan amendment of 15 December 2026 states two changes to the changed model. Both were selected after
+the first fit, with the published panel labels in view. This is a departure from rule 6 of the plan, which
+requires a change before the data of the affected study exist. The plan states the departure.
+
+1. A finding takes the assumed vector of the reported severity critical, with the base score 9.1, when all
+   of the following hold: the finding has no CVSS score and no CVSS vector, its reported severity is high,
+   it reports a network port, it is not a declared misconfiguration, and the winning classification of the
+   asset carries a High confidentiality requirement.
+2. The public-data-exposure term stays, with its conditions unchanged, at +1.0 in place of +0.5. The size
+   is the smallest of the sizes 0.5 to 1.5 in steps of 0.25 at which G106 classifies at its panel label.
+
+The model has no third change for G104. No input of the changed model separates G104 from G109, which the
+panel labeled Disruptive. G104 is in the KEV catalog, so the KEV minimum rating applies to it.
+
+### Fit After the Changes
+
+The fit on the main labeled set is unchanged by the two changes: 84 of 94 findings exact, 10 overestimates,
+no underestimate, an ordinal loss of 10, a leave-one-out accuracy of 86.2% and the thresholds 0.1500,
+0.3362 and 0.4714. On the 41 other findings at those thresholds, 31 classify exactly, 9 are overestimated
+and one is underestimated, with an ordinal loss of 10. The two changes move the normalized score of five
+findings (Table 29).
+
+Table 29. Findings whose normalized score the two changes move.
+
+| ID | Changed model of the first fit | Changed model after the changes | Published panel label |
+|---|---|---|---|
+| G93 | 0.4286 | 0.5200 | Debilitating |
+| G94 | 0.4286 | 0.5200 | Debilitating |
+| G95 | 0.4286 | 0.5200 | Debilitating |
+| G96 | 0.3929 | 0.4767 | Disruptive |
+| G106 | 0.4286 | 0.4762 | Debilitating |
+
+Table 30 counts the three models on the 135 labeled findings, each at its thresholds. The rows after the
+KEV minimum rating classify a finding in the KEV catalog no lower than Debilitating, which is the level of
+that rating for an asset that serves one agency.
+
+Table 30. The three models on the 135 labeled findings, before and after the KEV minimum rating.
+
+| Model | KEV minimum rating | Exact matches | Overestimates | Underestimates | Underestimated findings |
+|---|---|---|---|---|---|
+| Frozen model | Before | 113 | 22 | 0 | None |
+| Frozen model | After | 107 | 28 | 0 | None |
+| Changed model of the first fit | Before | 112 | 18 | 5 | G93, G94, G95, G104, G106 |
+| Changed model of the first fit | After | 107 | 24 | 4 | G93, G94, G95, G106 |
+| Changed model after the changes | Before | 115 | 19 | 1 | G104 |
+| Changed model after the changes | After | 110 | 25 | 0 | None |
+
+Before the KEV minimum rating, the changed model after the changes overestimates 19 findings: G11, G14,
+G20, G36, G55, G57, G75, G77, G78, G81, G96, G99, G101, G108, G113, G116, G119, G120 and G131. G96 is a
+one-level overestimate that the first change causes. Its score is 0.0052 above the Debilitating threshold,
+and the score of G106 is 0.0048 above it.
+
+The first change separates G94 from G112. The two findings have the same inputs to the frozen model, and
+G112 is a declared misconfiguration. After the change G94 scores 0.5200 and G112 scores 0.4286, and each
+classifies at its published panel label.
+
+Table 31 gives every finding of the 135 whose severity level differs between the frozen model and the
+changed model after the changes. Fitted to the panel labels of arm 3 under the zero-underestimate
+condition, the changed model after the changes classifies 58 of the 121 labeled findings exactly, with 63
+overestimates, an ordinal loss of 90, a leave-one-out accuracy of 44.6% and the thresholds 0.0524, 0.2105
+and 0.2595. These are the figures of score B in Table 17.
+
+Table 31. Findings whose severity level differs between the frozen model and the changed model after the
+changes.
+
+| ID | Frozen model | Changed model after the changes | Published panel label | Panel label of arm 3 |
+|---|---|---|---|---|
+| G19 | Narrow | Minimal | Minimal | Minimal |
+| G55 | Disruptive | Debilitating | Disruptive | Debilitating |
+| G92 | Disruptive | Narrow | Narrow | Minimal |
+| G96 | Disruptive | Debilitating | Disruptive | Debilitating |
+| G100 | Narrow | Minimal | Minimal | Minimal |
+| G104 | Debilitating | Disruptive | Debilitating | Debilitating |
+| G111 | Disruptive | Narrow | Narrow | Minimal |
+| G112 | Debilitating | Disruptive | Disruptive | Debilitating |
+
+### Limits of the Changed Model Fit
+
+1. The published panel labels were recorded with the CVSS base score, the exposure tier and the
+   exploitability signals in view. The fit therefore sets thresholds, and it does not test the change of
+   terms.
+2. The two changes were fitted to findings that the first fit underestimated, and no labeled finding that
+   tests them was held out. The figures of Table 30 do not show that the changes generalize.
+3. Both changes read facts that the removed exposure-tier offset also read: a network port that a scan
+   observed, and public access to stored data.
+4. The changed model keeps the CVSS base score as the base, and the base score holds exploitability
+   metrics.
+5. The changed model underestimates G104 before the KEV minimum rating. A finding with the inputs of G104
+   that is not in the KEV catalog classifies one level below the panel label of G104. On an asset that
+   serves more than one agency, the KEV minimum rating equals the rating of the Disruptive level, so it
+   does not remove the underestimate there.
+6. The ten findings of the main labeled set that the changed model overestimates are G11, G14, G20, G36,
+   G55, G57, G75, G77, G78 and G81. The zero-underestimate fit classifies 84 of the 94 findings exactly.
+7. The human labels of Study 3 are the first labels that can test the changed model.

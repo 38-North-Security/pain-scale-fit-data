@@ -48,6 +48,21 @@ the thresholds again to the published panel labels, and prints the eight rows of
 holds the recomputed adjusted score equal to the recorded one for each finding, and holds the eight
 rows equal to the figures of the fit record.
 
+The subcommand `changed-model`, given in place of `fit`, computes the fit of the changed model that
+the validation plan states in the section Model Change After the FedRAMP Reply of 14 December 2026.
+The adjusted score of the changed model is score B of Study 5. The subcommand fits the three
+thresholds to the published panel labels of the main labeled set under the zero-underestimate
+condition and prints the fit beside the frozen model, score A at the frozen thresholds. It then
+prints both models on the 41 labeled findings outside the main labeled set, every finding of the 135
+whose level differs between the two models with its published panel label and its panel label of
+arm 3, and the fit of score B to the panel labels of arm 3. It then prints the same fit for the changed
+model after the plan amendment of 15 December 2026, the findings whose score that amendment moves, the
+three models on the 135 findings before and after the KEV minimum rating, and the findings whose level
+differs between the frozen model and the model after the amendment. It reads the labeled sets, their ratings
+and adjudication files and `study5_ratings.json` from `data/`, and it fails when an input is absent
+or a finding has no published label. A test holds every figure equal to the figures of the first
+run, which the fit record states.
+
 The subcommand `study5-sheet` writes the labeling sheet of Study 5 to `data/study5_labeling_sheet.md`
 and the entries of the four arms of that study to `data/study5_entries.json`. It reads the labeled
 sets and their published sheets from `data/`. A test holds both files equal to a fresh run.

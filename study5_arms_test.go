@@ -779,12 +779,25 @@ func TestStudy5ArmsFailClosed(t *testing.T) {
 		edit func(*testing.T, study5Fixture)
 		want func(study5Fixture) string
 	}
-	at := func(name, text string) func(study5Fixture) string {
-		return func(fx study5Fixture) string { return text + filepath.Join(fx.dir, name) }
+	// at is the error of an input file that the case removed: the text, then
+	// the error that call returns for the file, which names its path. That
+	// error also names the call of the operating system, and the name differs
+	// between Linux and Windows, so the test takes the error from the call
+	// and does not write the name.
+	at := func(name, text string, call func(string) error) func(study5Fixture) string {
+		return func(fx study5Fixture) string { return text + fmt.Sprint(call(filepath.Join(fx.dir, name))) }
+	}
+	stat := func(path string) error {
+		_, err := os.Stat(path)
+		return err
+	}
+	read := func(path string) error {
+		_, err := os.ReadFile(path)
+		return err
 	}
 	fixed := func(text string) func(study5Fixture) string { return func(study5Fixture) string { return text } }
 	cases := []failCase{
-		{"journal absent", 0, study5RemoveFile(study5RepliesFile), at(study5RepliesFile, "the journal of the panel replies: stat ")},
+		{"journal absent", 0, study5RemoveFile(study5RepliesFile), at(study5RepliesFile, "the journal of the panel replies: ", stat)},
 		{"journal empty", 0, func(t *testing.T, fx study5Fixture) {
 			t.Helper()
 			if err := os.WriteFile(filepath.Join(fx.dir, study5RepliesFile), nil, 0o600); err != nil {
@@ -794,7 +807,7 @@ func TestStudy5ArmsFailClosed(t *testing.T) {
 			return fmt.Sprintf("the journal %s holds no record", filepath.Join(fx.dir, study5RepliesFile))
 		}},
 		{"configuration absent", 0, study5RemoveFile(study5ConfigurationFile),
-			at(study5ConfigurationFile, "read the configuration of the panel: open ")},
+			at(study5ConfigurationFile, "read the configuration of the panel: ", read)},
 		{"configuration version", 0, study5EditConfiguration(func(c *study5Configuration) { c.Version = "example-2" }),
 			fixed(`names the model version "example-2", and the journal names "example-1"`)},
 		{"configuration sampling", 0, study5EditConfiguration(func(c *study5Configuration) { c.Sampling = "a temperature of 0.5" }),
@@ -839,7 +852,7 @@ func TestStudy5ArmsFailClosed(t *testing.T) {
 			study5RemoveFile(study5Arms[1].ratings)(t, fx)
 			study5EditConfiguration(func(c *study5Configuration) { c.Stopped = []int{2} })(t, fx)
 		}, fixed("arm 2 is listed as stopped in study5_configuration.json, and the journal shows no persona and finding")},
-		{"arm 3 absent", 0, study5RemoveFile(study5RatingsFile), at(study5RatingsFile, "read the Study 5 panel labels: open ")},
+		{"arm 3 absent", 0, study5RemoveFile(study5RatingsFile), at(study5RatingsFile, "read the Study 5 panel labels: ", read)},
 	}
 	for _, c := range []study5ChangedWord{{1, 0, 0}, {2, 1, 67}, {3, 2, 68}, {4, 3, study5FindingCount - 1}} {
 		cases = append(cases, failCase{fmt.Sprintf("arm %d changed in one word", c.arm), 0, c.edit, c.want})
