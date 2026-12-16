@@ -29,6 +29,10 @@ The following rules were fixed before any study began.
    Amendment of 15 December 2026. The section Model Change After the FedRAMP Reply of 14 December
    2026 states a change to the terms of the rating and a new fit of the thresholds. The model keeps
    the values above until the result of that fit is published in this repository.
+
+   Amendment of 16 December 2026. The same section states a change to the countermeasure credit and
+   corrects one sentence of the amendment of 15 December 2026 after the first fit. Neither changes a
+   threshold, an offset, a term or a figure of a fit.
 2. No panel label and no human label is changed after it is recorded.
 3. No finding is removed from a study after its labels are recorded.
 4. Every result is published in this repository, whether or not it meets its acceptance criteria.
@@ -874,6 +878,37 @@ labeled finding that tests them was held out. The fit therefore shows that thres
 which the changed model underestimates one labeled finding before the KEV minimum rating. It does
 not show that the two changes generalize. The human labels of Study 3 are the first labels that can
 test them.
+
+### Amendment of 16 December 2026 on the Countermeasure Credit
+
+This amendment was written on 16 December 2026, after the fit record stated the fit of the changed
+model. It states a change to the countermeasure credit and corrects one sentence of the amendment
+above. No labeled finding has a countermeasure, so the amendment changes no figure of a fit.
+
+**Countermeasure credit.** The section Changed Terms states that the deadline calculation and the
+countermeasure credit are unchanged. The statement on the deadline calculation stands. The
+statement on the countermeasure credit is superseded by a ruling of the scoring owner of 15
+December 2026.
+
+The credit of a finding is 1 minus the base score of its modified vector divided by the base score
+of its vector. In the frozen model, a countermeasure changes the modified vector through any base
+metric that it names. In the changed model, the modified vector takes only the changes to the
+Confidentiality, Integrity and Availability metrics. A change that a countermeasure names for
+Attack Vector, Attack Complexity or Privileges Required does not change the modified vector, so it
+earns no credit on the rating. The limits on the credit are unchanged.
+
+The reason is the reply that this section cites. It states that mitigation and response can lower
+the estimate of the impact, and that exploitability and reachability do not move the rating. A
+countermeasure that changes Attack Vector, Attack Complexity or Privileges Required changes how an
+attacker reaches the vulnerability, which is the subject of the determinations of internet
+reachability and of likely exploitation. The paper that states the changed model states which
+metrics the credit reads.
+
+**Correction.** The amendment after the first fit states that G104 and G109 differ only in the
+exposure tier. The two findings differ in the exposure tier and in the EPSS percentile, as the fit
+record states. G104 has the EPSS percentile 0.97, and G109 has none recorded. The changed model
+reads neither input, so the statement that no input of the changed model separates G104 from G109
+stands.
 
 ## Order and Reporting
 
