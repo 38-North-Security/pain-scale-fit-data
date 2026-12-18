@@ -56,9 +56,14 @@ condition and prints the fit beside the frozen model, score A at the frozen thre
 prints both models on the 41 labeled findings outside the main labeled set, every finding of the 135
 whose level differs between the two models with its published panel label and its panel label of
 arm 3, and the fit of score B to the panel labels of arm 3. It then prints the same fit for the changed
-model after the plan amendment of 15 December 2026, the findings whose score that amendment moves, the
-three models on the 135 findings before and after the KEV minimum rating, and the findings whose level
-differs between the frozen model and the model after the amendment. It reads the labeled sets, their ratings
+model after the changes, which are the two changes that the plan amendment of 15 December 2026 states.
+It prints the findings whose score the two changes move, the three models on the 135 findings before and
+after the KEV minimum rating, and the findings whose level differs between the frozen model and the
+changed model after the changes. At the thresholds of the changed model after the changes, it last prints
+the fit on each labeled set outside the main labeled set, the scores of the three undeclared cross-tenant
+reads without and with the declared cross-tenant class, the overestimates of the main labeled set beside
+the findings with the published panel label Minimal that the frozen model classifies Narrow, and the
+findings with no CVSS score. It reads the labeled sets, their ratings
 and adjudication files and `study5_ratings.json` from `data/`, and it fails when an input is absent
 or a finding has no published label. A test holds every figure equal to the figures of the first
 run, which the fit record states.
@@ -114,15 +119,22 @@ Table 2. Figures that the tests assert.
 |---|---|
 | Main labeled set size | 94 findings |
 | Normalizing maximum | 21.0 |
-| Thresholds (Narrow, Disruptive, Debilitating) | 0.1095, 0.3083, 0.4924 |
+| Thresholds of the frozen model (Narrow, Disruptive, Debilitating) | 0.1095, 0.3083, 0.4924 |
 | Exact matches | 84 of 94 (89.4%) |
 | Leave-one-out accuracy | 89.4% |
 | Fleiss kappa | 0.874 |
 | First 90 findings: Fleiss kappa | 0.897 |
 | First 90 findings: exact matches | 80 of 90 (88.9%) |
+| Thresholds of the changed model after the changes (Narrow, Disruptive, Debilitating) | 0.1500, 0.3362, 0.4714 |
 
 The first 90 findings are the main labeled set without G125, G126, G127 and G128. Under the race
 detector (`go test -race`), the tests skip the leave-one-out row and log the skip.
+
+The thresholds, the exact matches and the leave-one-out accuracy above the last row are figures of the
+frozen model, which `go run . fit` reproduces. The fit record keeps them as the record of that earlier
+model. Version 1.9 of the paper states the changed model after the changes, whose thresholds are those
+of the last row. The subcommand `changed-model` computes them, and the fit
+record states its other figures in the section Changed Model.
 
 ## Names in the Files and in the Program Output
 

@@ -56,10 +56,9 @@ const usageText = `usage: pain-scale-fit fit [-out DIR] [-set golden|exposure|no
           on the main labeled set and on the other labeled findings, every
           finding whose level differs between the two models, and the fit
           of score B to the panel labels of arm 3, then the same for the
-          changed model after the plan amendment of 15 December 2026, with
-          the three models before and after the KEV minimum rating; DIR
-          must hold the labeled
-          sets, their ratings and adjudication files and study5_ratings.json`
+          changed model after the changes, with the three models before and
+          after the KEV minimum rating; DIR must hold the labeled sets, their
+          ratings and adjudication files and study5_ratings.json`
 
 func main() {
 	if len(os.Args) < 2 {

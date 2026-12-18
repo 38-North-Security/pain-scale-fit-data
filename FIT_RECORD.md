@@ -876,9 +876,10 @@ Required and User Interaction offsets, the EPSS offset and the ransomware campai
 the first fit of this section before it was run. The figures after the two later changes were first computed
 before the plan stated those changes, as the section Changes After the First Fit states. The command
 `go run . changed-model` computes every figure of this section from the files under `data/`, and the tests
-assert each one. No figure of Table 27, Table 28 or Table 31
-applies the KEV minimum rating, which acts after the thresholds. The frozen model is unchanged until a
-later version of the paper states the changed model.
+assert each one. No figure of Table 27, Table 28, Table 31 or Tables 32 to 36
+applies the KEV minimum rating, which acts after the thresholds. The figures of the frozen model in this
+record stay as the record of that earlier model. Version 1.9 of the paper states the changed model after
+the changes, with the thresholds 0.1500, 0.3362 and 0.4714, as its model.
 
 ### First Fit
 
@@ -1009,6 +1010,87 @@ changes.
 | G111 | Disruptive | Narrow | Narrow | Minimal |
 | G112 | Debilitating | Disruptive | Disruptive | Debilitating |
 
+### Fit After the Changes by Set and by Finding
+
+This subsection gives four further sets of figures of the changed model after the changes. Each figure is
+at the thresholds 0.1500, 0.3362 and 0.4714 of its fit on the main labeled set, against the published
+panel labels. Table 32 gives the fit on each labeled set outside the main labeled set. The three rows sum
+to the row of the 41 other labeled findings after the changes in Table 27. The underestimate on the
+non-host set is G104 (Table 30).
+
+Table 32. The changed model after the changes on each labeled set outside the main labeled set.
+
+| Labeled set | Findings | Exact matches | Overestimates | Underestimates | Ordinal loss |
+|---|---|---|---|---|---|
+| Exposure set | 12 | 9 | 3 | 0 | 3 |
+| Non-host set | 22 | 16 | 5 | 1 | 6 |
+| Probe set | 7 | 6 | 1 | 0 | 1 |
+
+G46 and G82 in the main labeled set and G115 in the non-host set are cross-tenant reads that the labeled
+sets record without the declared cross-tenant class. Table 33 gives each under the changed model after
+the changes, as its labeled set records it and with the declared cross-tenant class. The thresholds are
+those of the fit on the main labeled set. Without the class, each classifies at its published panel
+label, Disruptive. With the class, the cross-tenant term adds 5.0 to the adjusted score of each, and each
+classifies Debilitating, one severity level above its published panel label.
+
+Table 33. The three undeclared cross-tenant reads under the changed model after the changes, without and
+with the declared cross-tenant class.
+
+| ID | Published panel label | Adjusted score without the class | Normalized score without the class | Severity level without the class | Adjusted score with the class | Normalized score with the class | Severity level with the class |
+|---|---|---|---|---|---|---|---|
+| G46 | Disruptive | 7.8000 | 0.3714 | Disruptive | 12.8000 | 0.6095 | Debilitating |
+| G82 | Disruptive | 7.8000 | 0.3714 | Disruptive | 12.8000 | 0.6095 | Debilitating |
+| G115 | Disruptive | 7.8000 | 0.3714 | Disruptive | 12.8000 | 0.6095 | Debilitating |
+
+The changed model after the changes overestimates ten findings of the main labeled set. Table 34 sets
+them beside the eight findings of the main labeled set with the published panel label Minimal that the
+frozen model classifies Narrow. The section Initial Fit names the same eight as low-severity findings that
+the panel separates from Narrow findings by finding type. Seven of the ten overestimates are among the
+eight: G11, G14, G20, G36, G77, G78 and G81. The changed model after the changes classifies G19, the
+eighth, at its published panel label. The other three overestimates are G55, G57 and G75.
+
+Table 34. The ten overestimates of the changed model after the changes on the main labeled set, and the
+eight findings with the published panel label Minimal that the frozen model classifies Narrow.
+
+| ID | Overestimated by the changed model after the changes | Published panel label Minimal and classified Narrow by the frozen model |
+|---|---|---|
+| G11 | Yes | Yes |
+| G14 | Yes | Yes |
+| G19 | No | Yes |
+| G20 | Yes | Yes |
+| G36 | Yes | Yes |
+| G55 | Yes | No |
+| G57 | Yes | No |
+| G75 | Yes | No |
+| G77 | Yes | Yes |
+| G78 | Yes | Yes |
+| G81 | Yes | Yes |
+
+Nineteen labeled findings carry no CVSS score and take an assumed vector: the twelve findings of the
+exposure set, G107, G110, G112, G113 and G114 of the non-host set, and G130 and G131 of the probe set.
+Under the changed model after the changes, 14 of the 19 classify at their published panel label, 5
+classify above it and none classifies below it (Table 35).
+
+Table 35. The 19 labeled findings with no CVSS score under the changed model after the changes, against
+their published panel labels.
+
+| Findings | At the published panel label | Above it | Below it | Findings above it |
+|---|---|---|---|---|
+| 19 | 14 | 5 | 0 | G96, G99, G101, G113, G131 |
+
+Table 36 gives three of the 19. G99 and G113 have the published panel label Minimal and the adjusted
+score 3.7000, and the changed model after the changes classifies each Narrow. G102 has the published
+panel label Narrow and the lower adjusted score 3.3000. No thresholds therefore classify G99 and G113
+as Minimal without an underestimate of G102.
+
+Table 36. Three findings with no CVSS score under the changed model after the changes.
+
+| ID | Adjusted score | Normalized score | Severity level | Published panel label |
+|---|---|---|---|---|
+| G99 | 3.7000 | 0.1762 | Narrow | Minimal |
+| G113 | 3.7000 | 0.1762 | Narrow | Minimal |
+| G102 | 3.3000 | 0.1571 | Narrow | Narrow |
+
 ### Limits of the Changed Model Fit
 
 1. The published panel labels were recorded with the CVSS base score, the exposure tier and the
@@ -1016,8 +1098,8 @@ changes.
    terms.
 2. The two changes were fitted to findings that the first fit underestimated, and no labeled finding that
    tests them was held out. The figures of Table 30 do not show that the changes generalize.
-3. Both changes read facts that the removed exposure-tier offset also read: a network port that a scan
-   observed, and public access to stored data.
+3. Both changes read facts that the removed exposure-tier offset also read: a network port that the
+   finding reports, and public access to stored data.
 4. The changed model keeps the CVSS base score as the base, and the base score holds exploitability
    metrics.
 5. The changed model underestimates G104 before the KEV minimum rating. A finding with the inputs of G104

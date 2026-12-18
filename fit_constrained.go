@@ -85,9 +85,11 @@ func loocvConstrained(points []labeledPoint) float64 {
 }
 
 // reportConstrained prints the verdict block: the constrained optimum, its
-// loss against the carried bar, the delta from the locked
-// triple, and every vector the locked triple matched that the constrained
-// optimum flips.
+// loss against the carried bar, the delta from lockedThresholds, and every
+// vector that triple matched that the constrained optimum flips.
+// lockedThresholds is the threshold triple of the frozen model, whose scores
+// the vectors files record. It is not the installed triple
+// (changedModelThresholds).
 func reportConstrained(points []labeledPoint) {
 	best, ord, mis := fitBestConstrained(points)
 	fmt.Println("\n=== zero-under-call constrained refit ===")

@@ -89,8 +89,8 @@ func (w changedModelWant) check(t *testing.T, got study5Fit, n int) {
 
 // TestChangedModelFigures holds every figure of the changed-model command
 // equal to the figures of its first run on the data of the repository. The
-// frozen model on the main labeled set and the fit of score B to the arm 3
-// panel labels are the figures that the fit record already states. Under the
+// frozen model on the main labeled set and the fit of score B to the panel
+// labels of arm 3 are the figures that the fit record already states. Under the
 // race detector the test skips the leave-one-out figures and logs the skip.
 func TestChangedModelFigures(t *testing.T) {
 	r, err := changedModelFit(study5SheetDataDir, changedModelTestFits())
@@ -114,7 +114,7 @@ func TestChangedModelFigures(t *testing.T) {
 		{changedModelWant{"score A, main labeled set", 84, 10, 0, 10, 94, 89.4, lockedThresholds}, r.main.frozen, r.main.n},
 		{changedModelWant{"score B, outside the main labeled set", 28, 8, 5, 13, 41, nan, fitted}, r.outside.changed, r.outside.n},
 		{changedModelWant{"score A, outside the main labeled set", 29, 12, 0, 12, 41, nan, lockedThresholds}, r.outside.frozen, r.outside.n},
-		{changedModelWant{"score B, arm 3 panel labels", 58, 63, 0, 90, 121, 44.6, triple{0.0524, 0.2105, 0.2595}}, r.arm3, r.arm3N},
+		{changedModelWant{"score B, panel labels of arm 3", 58, 63, 0, 90, 121, 44.6, triple{0.0524, 0.2105, 0.2595}}, r.arm3, r.arm3N},
 	} {
 		c.want.check(t, c.got, c.n)
 	}
@@ -125,8 +125,8 @@ func TestChangedModelFigures(t *testing.T) {
 		t.Errorf("score B outside the main labeled set is cut at %+v, want the thresholds of the main labeled set %+v",
 			r.outside.changed.t, r.main.changed.t)
 	}
-	// Each row: id, level under score A, level under score B, arm 3 panel
-	// label, published panel label.
+	// Each row: id, level under score A, level under score B, panel label of
+	// arm 3, published panel label.
 	wantDiffs := []string{
 		"G19 narrow minimal minimal minimal",
 		"G55 disruptive debilitating debilitating disruptive",
@@ -156,7 +156,7 @@ func TestChangedModelFigures(t *testing.T) {
 		fmt.Sprintf("  B    main set thresholds    exact %3d/%d  over   8  under   5  loss  13  LOO %6s  {0.1500, 0.3362, 0.4714}", 28, 41, study5NotAvailable),
 		fmt.Sprintf("  A    frozen thresholds      exact %3d/%d  over  12  under   0  loss  12  LOO %6s  {0.1095, 0.3083, 0.4924}", 29, 41, study5NotAvailable),
 		"Findings whose level differs between score A and score B:",
-		"Score B fitted to the arm 3 panel labels, 121 of the 135 findings labeled:",
+		"Score B fitted to the panel labels of arm 3, 121 of the 135 findings labeled:",
 		fmt.Sprintf("  B    zero underestimates    exact %3d/%d  over  63  under   0  loss  90  LOO ", 58, 121),
 	} {
 		if !strings.Contains(out, want) {
@@ -178,9 +178,9 @@ func TestChangedModelFigures(t *testing.T) {
 }
 
 // TestChangedModelAmendedFigures holds every figure of the changed model
-// after the amendment equal to the figures of its first run on the data of
-// the repository, and holds the five findings whose score the amendment
-// changes to that list.
+// after the changes equal to the figures of its first run on the data of
+// the repository, and holds the five findings whose score the two changes
+// move to that list.
 func TestChangedModelAmendedFigures(t *testing.T) {
 	r, err := changedModelFit(study5SheetDataDir, changedModelTestFits())
 	if err != nil {
@@ -188,8 +188,8 @@ func TestChangedModelAmendedFigures(t *testing.T) {
 	}
 	a := r.amended
 	fitted := triple{narrow: 0.1500, disruptive: 0.3362, debilitating: 0.4714}
-	changedModelWant{"after the amendment, main labeled set", 84, 10, 0, 10, 94, 86.2, fitted}.check(t, a.main, r.main.n)
-	changedModelWant{"after the amendment, outside the main labeled set", 31, 9, 1, 10, 41, math.NaN(), fitted}.check(t, a.outside, r.outside.n)
+	changedModelWant{"after the changes, main labeled set", 84, 10, 0, 10, 94, 86.2, fitted}.check(t, a.main, r.main.n)
+	changedModelWant{"after the changes, outside the main labeled set", 31, 9, 1, 10, 41, math.NaN(), fitted}.check(t, a.outside, r.outside.n)
 
 	var moves []string
 	for _, m := range a.moves {
@@ -199,15 +199,15 @@ func TestChangedModelAmendedFigures(t *testing.T) {
 		"G93 0.4286 0.5200", "G94 0.4286 0.5200", "G95 0.4286 0.5200", "G96 0.3929 0.4767", "G106 0.4286 0.4762",
 	}
 	if !slices.Equal(moves, wantMoves) {
-		t.Errorf("the findings whose score the amendment changes:\n got %q\nwant %q", moves, wantMoves)
+		t.Errorf("the findings whose score the two changes move:\n got %q\nwant %q", moves, wantMoves)
 	}
 
 	// Each row: model, exact and overestimates before the KEV minimum rating,
 	// the underestimated findings before it, then the same three after it.
 	wantTallies := []string{
 		"frozen model 113 22 [] 107 28 []",
-		"changed model 112 18 [G93 G94 G95 G104 G106] 107 24 [G93 G94 G95 G106]",
-		"after the amendment 115 19 [G104] 110 25 []",
+		"changed model of the first fit 112 18 [G93 G94 G95 G104 G106] 107 24 [G93 G94 G95 G106]",
+		"changed model after the changes 115 19 [G104] 110 25 []",
 	}
 	var tallies []string
 	for _, c := range a.tallies {
@@ -224,11 +224,11 @@ func TestChangedModelAmendedFigures(t *testing.T) {
 	}
 	wantOver := "G11 G14 G20 G36 G55 G57 G75 G77 G78 G81 G96 G99 G101 G108 G113 G116 G119 G120 G131"
 	if got := strings.Join(a.tallies[len(a.tallies)-1].before.over, " "); got != wantOver {
-		t.Errorf("after the amendment, overestimated findings:\n got %s\nwant %s", got, wantOver)
+		t.Errorf("after the changes, overestimated findings:\n got %s\nwant %s", got, wantOver)
 	}
 
-	// Each row: id, level under the frozen model, level after the amendment,
-	// arm 3 panel label, published panel label.
+	// Each row: id, level under the frozen model, level after the changes,
+	// panel label of arm 3, published panel label.
 	wantDiffs := []string{
 		"G19 narrow minimal minimal minimal",
 		"G55 disruptive debilitating debilitating disruptive",
@@ -246,7 +246,7 @@ func TestChangedModelAmendedFigures(t *testing.T) {
 	if !slices.Equal(diffs, wantDiffs) {
 		t.Errorf("the findings whose level differs from the frozen model:\n got %q\nwant %q", diffs, wantDiffs)
 	}
-	changedModelWant{"after the amendment, arm 3 panel labels", 58, 63, 0, 90, 121, 44.6, triple{0.0524, 0.2105, 0.2595}}.check(t, a.arm3, a.arm3N)
+	changedModelWant{"after the changes, panel labels of arm 3", 58, 63, 0, 90, 121, 44.6, triple{0.0524, 0.2105, 0.2595}}.check(t, a.arm3, a.arm3N)
 
 	// The figures that the fit record states outside its tables: the margin
 	// of G96 and of G106 above the debilitating threshold, and the equal
@@ -272,12 +272,17 @@ func TestChangedModelAmendedFigures(t *testing.T) {
 
 	out := changedModelOutput(t, func() { printChangedModel(r) })
 	for _, want := range []string{
-		"=== Changed model after the amendment of 15 December 2026 ===",
-		"  G96   frozen disruptive   amended debilitating Study 5 label debilitating published disruptive ",
+		"=== Changed model after the changes ===",
+		"A finding takes the assumed vector of the reported severity critical when all of the following hold: the finding has no CVSS score and no CVSS vector, its reported severity is high, it reports a network port, it is not a declared misconfiguration, and the winning classification of the asset carries a High confidentiality requirement.\nThe public-data-exposure term is +1.0.\n",
+		"Findings whose normalized score the two changes move:",
+		"Findings whose level differs between the frozen model and the changed model after the changes:",
+		"The changed model after the changes fitted to the panel labels of arm 3, 121 findings labeled:",
+		"  G96   frozen disruptive   after the changes debilitating Study 5 label debilitating published disruptive ",
 		fmt.Sprintf("main set thresholds    exact %3d/%d  over   9  under   1  loss  10  LOO %6s  {0.1500, 0.3362, 0.4714}", 31, 41, study5NotAvailable),
 		"  G106  0.4286 -> 0.4762",
-		"  after the amendment  before exact 115  over  19  under   1  underestimated: G104",
-		"  after the amendment  after  exact 110  over  25  under   0  underestimated: none",
+		"  changed model of the first fit  before exact 112  over  18  under   5  underestimated: G93, G94, G95, G104, G106",
+		"  changed model after the changes before exact 115  over  19  under   1  underestimated: G104",
+		"  changed model after the changes after  exact 110  over  25  under   0  underestimated: none",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("the output does not hold %q", want)
@@ -285,7 +290,186 @@ func TestChangedModelAmendedFigures(t *testing.T) {
 	}
 }
 
-// TestChangedModelAmendedScalar holds each condition of the amendment: a
+// TestChangedModelBreakdown holds each figure of the breakdown equal to the
+// figures of its first run on the data of the repository: the fit on each
+// labeled set outside the main labeled set, which sums to the fit on those
+// 41 findings together, the scores of the three undeclared cross-tenant
+// reads, the overestimates of the main labeled set beside the findings with
+// the published panel label Minimal that the frozen model classifies Narrow,
+// and the findings with no CVSS score.
+func TestChangedModelBreakdown(t *testing.T) {
+	r, err := changedModelFit(study5SheetDataDir, changedModelTestFits())
+	if err != nil {
+		t.Fatal(err)
+	}
+	b := r.breakdown
+	fitted := triple{narrow: 0.1500, disruptive: 0.3362, debilitating: 0.4714}
+	nan := math.NaN()
+	wantSets := []changedModelWant{
+		{"after the changes, exposure set", 9, 3, 0, 3, 12, nan, fitted},
+		{"after the changes, non-host set", 16, 5, 1, 6, 22, nan, fitted},
+		{"after the changes, probe set", 6, 1, 0, 1, 7, nan, fitted},
+	}
+	if len(b.sets) != len(wantSets) {
+		t.Fatalf("%d sets, want %d", len(b.sets), len(wantSets))
+	}
+	var sum study5Fit
+	n := 0
+	for i, w := range wantSets {
+		if b.sets[i].set != changedModelOutsideSets[i] {
+			t.Errorf("set %d is %s, want %s", i, b.sets[i].set, changedModelOutsideSets[i])
+		}
+		w.check(t, b.sets[i].fit, b.sets[i].n)
+		sum.exact, sum.over, sum.under, sum.loss = sum.exact+b.sets[i].fit.exact, sum.over+b.sets[i].fit.over,
+			sum.under+b.sets[i].fit.under, sum.loss+b.sets[i].fit.loss
+		n += b.sets[i].n
+	}
+	if o := r.amended.outside; sum.exact != o.exact || sum.over != o.over || sum.under != o.under || sum.loss != o.loss || n != r.outside.n {
+		t.Errorf("the sets sum to exact %d, over %d, under %d, loss %d on %d findings, want the figures on the %d findings outside the main labeled set: %+v",
+			sum.exact, sum.over, sum.under, sum.loss, n, r.outside.n, o)
+	}
+
+	// Each row: id, published panel label, then the adjusted score, the
+	// normalized score and the level without the declared cross-tenant class
+	// and with it.
+	wantCross := []string{
+		"G46 disruptive 7.8000 0.3714 disruptive 12.8000 0.6095 debilitating",
+		"G82 disruptive 7.8000 0.3714 disruptive 12.8000 0.6095 debilitating",
+		"G115 disruptive 7.8000 0.3714 disruptive 12.8000 0.6095 debilitating",
+	}
+	var cross []string
+	for _, c := range b.crossTenant {
+		u, d := c.undeclared, c.declared
+		cross = append(cross, fmt.Sprintf("%s %s %.4f %.4f %s %.4f %.4f %s",
+			u.id, rankWord[u.published], u.adjusted, u.norm, rankWord[u.level], d.adjusted, d.norm, rankWord[d.level]))
+	}
+	if !slices.Equal(cross, wantCross) {
+		t.Errorf("the undeclared cross-tenant reads:\n got %q\nwant %q", cross, wantCross)
+	}
+
+	for _, c := range []struct {
+		name      string
+		got, want []string
+	}{
+		{"overestimated on the main labeled set", b.over, strings.Fields("G11 G14 G20 G36 G55 G57 G75 G77 G78 G81")},
+		{"published panel label Minimal, classified Narrow by the frozen model", b.minimalNarrow, strings.Fields("G11 G14 G19 G20 G36 G77 G78 G81")},
+		{"no CVSS score", b.noScoreIDs, strings.Fields(
+			"G91 G92 G93 G94 G95 G96 G97 G98 G99 G100 G101 G102 G107 G110 G112 G113 G114 G130 G131")},
+		{"no CVSS score, above the published panel label", b.noScore.over, strings.Fields("G96 G99 G101 G113 G131")},
+		{"no CVSS score, below the published panel label", b.noScore.under, nil},
+	} {
+		if !slices.Equal(c.got, c.want) {
+			t.Errorf("%s:\n got %v\nwant %v", c.name, c.got, c.want)
+		}
+	}
+	if b.noScore.exact != 14 {
+		t.Errorf("no CVSS score: %d at the published panel label, want %d", b.noScore.exact, 14)
+	}
+
+	// Each row: id, adjusted score, normalized score, level, published panel
+	// label.
+	wantNamed := []string{"G99 3.7000 0.1762 narrow minimal", "G113 3.7000 0.1762 narrow minimal", "G102 3.3000 0.1571 narrow narrow"}
+	var named []string
+	for _, s := range b.named {
+		named = append(named, fmt.Sprintf("%s %.4f %.4f %s %s", s.id, s.adjusted, s.norm, rankWord[s.level], rankWord[s.published]))
+	}
+	if !slices.Equal(named, wantNamed) {
+		t.Errorf("the named findings with no CVSS score:\n got %q\nwant %q", named, wantNamed)
+	}
+
+	out := changedModelOutput(t, func() { printChangedModel(r) })
+	for _, want := range []string{
+		"=== Changed model after the changes, by set and by finding ===",
+		"Each figure is at the thresholds of the changed model after the changes on the main labeled set.\n",
+		"Published panel label Minimal and classified Narrow by the frozen model, 8 findings: G11, G14, G19, G20, G36, G77, G78, G81\n",
+		fmt.Sprintf("  exposure main set thresholds    exact %3d/%d  over   3  under   0  loss   3  LOO %6s  {0.1500, 0.3362, 0.4714}", 9, 12, study5NotAvailable),
+		fmt.Sprintf("  non_host main set thresholds    exact %3d/%d  over   5  under   1  loss   6  LOO %6s  {0.1500, 0.3362, 0.4714}", 16, 22, study5NotAvailable),
+		fmt.Sprintf("  probe main set thresholds    exact %3d/%d  over   1  under   0  loss   1  LOO %6s  {0.1500, 0.3362, 0.4714}", 6, 7, study5NotAvailable),
+		"  G82   published disruptive   without 7.8000 0.3714 disruptive   with 12.8000 0.6095 debilitating\n",
+		"Overestimated and in that group, 7 of 10: G11, G14, G20, G36, G77, G78, G81\n",
+		"  at the published panel label 14  above it 5  below it 0\n",
+		"  above it: G96, G99, G101, G113, G131\n  below it: none\n",
+		"  G102  adjusted 3.3000  normalized 0.1571  level narrow       published narrow\n",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("the output does not hold %q", want)
+		}
+	}
+}
+
+// TestChangedModelBreakdownFailsClosed holds the breakdown to an error when
+// an undeclared cross-tenant read declares the cross-tenant class, and when a
+// named finding is not in the labeled sets.
+func TestChangedModelBreakdownFailsClosed(t *testing.T) {
+	r, err := changedModelFit(study5SheetDataDir, changedModelTestFits())
+	if err != nil {
+		t.Fatal(err)
+	}
+	declared := slices.Clone(r.rows)
+	for i := range declared {
+		if declared[i].finding.ID == changedModelUndeclared[1] {
+			declared[i].finding.CrossTenantAccess = true
+		}
+	}
+	if _, err := changedModelBreak(declared, r.amended); err == nil || err.Error() != "finding G82 declares the cross-tenant class" {
+		t.Errorf("a declared cross-tenant read: err = %v", err)
+	}
+	for _, id := range []string{changedModelUndeclared[2], changedModelNamed[2]} {
+		var rows []study5Row
+		a := r.amended
+		a.points = nil
+		for i, row := range r.rows {
+			if row.finding.ID != id {
+				rows = append(rows, row)
+				a.points = append(a.points, r.amended.points[i])
+			}
+		}
+		if _, err := changedModelBreak(rows, a); err == nil || err.Error() != "finding "+id+" is not in the labeled sets" {
+			t.Errorf("finding %s absent: err = %v", id, err)
+		}
+	}
+}
+
+// TestChangedModelBreakdownPairsPoints holds the breakdown to an error when a
+// point is not the finding of its row, at the first, a middle and the last
+// row, when the points and the rows differ in length, and when a labeled set
+// outside the main labeled set selects no finding.
+func TestChangedModelBreakdownPairsPoints(t *testing.T) {
+	r, err := changedModelFit(study5SheetDataDir, changedModelTestFits())
+	if err != nil {
+		t.Fatal(err)
+	}
+	last := len(r.rows) - 1
+	for _, i := range []int{0, last / 2, last} {
+		a := r.amended
+		a.points = slices.Clone(r.amended.points)
+		a.points[i].id = "G0"
+		want := fmt.Sprintf("point %d is finding G0 and row %d is finding %s", i, i, r.rows[i].finding.ID)
+		if _, err := changedModelBreak(r.rows, a); err == nil || err.Error() != want {
+			t.Errorf("point %d paired with another row: err = %v, want %q", i, err, want)
+		}
+	}
+	a := r.amended
+	a.points = append(slices.Clone(r.amended.points), r.amended.points[0])
+	want := fmt.Sprintf("%d points for %d rows", len(r.rows)+1, len(r.rows))
+	if _, err := changedModelBreak(r.rows, a); err == nil || err.Error() != want {
+		t.Errorf("one point more than the rows: err = %v, want %q", err, want)
+	}
+	for _, set := range changedModelOutsideSets {
+		rows := slices.Clone(r.rows)
+		for i := range rows {
+			if rows[i].finding.set == set {
+				rows[i].finding.set = setGolden
+			}
+		}
+		want := "labeled set " + set + " selects no finding"
+		if _, err := changedModelBreak(rows, r.amended); err == nil || err.Error() != want {
+			t.Errorf("labeled set %s emptied: err = %v, want %q", set, err, want)
+		}
+	}
+}
+
+// TestChangedModelAmendedScalar holds each condition of the two changes: a
 // finding takes the critical assumed vector only when all four conditions
 // hold, and the public-data-exposure term applies only to a declared
 // misconfiguration with no port, on the public unauthenticated tier, on a
@@ -344,15 +528,15 @@ func TestChangedModelAmendedScalar(t *testing.T) {
 }
 
 // TestChangedModelAmendedFitsFailClosed holds the command to an error when
-// the changed model after the amendment has no feasible thresholds on the
-// main labeled set, and when it has none for the arm 3 panel labels.
+// the changed model after the changes has no feasible thresholds on the
+// main labeled set, and when it has none for the panel labels of arm 3.
 func TestChangedModelAmendedFitsFailClosed(t *testing.T) {
 	for _, c := range []struct {
 		refuse int // the call of the fit that finds no thresholds, from 1
 		want   string
 	}{
-		{4, "the fit of the changed model after the amendment on the main labeled set: no thresholds meet the zero-underestimate condition on 94 findings"},
-		{5, "the fit of the changed model after the amendment to the arm 3 panel labels: no thresholds meet the zero-underestimate condition on 121 findings"},
+		{4, "the fit of the changed model after the changes on the main labeled set: no thresholds meet the zero-underestimate condition on 94 findings"},
+		{5, "the fit of the changed model after the changes to the panel labels of arm 3: no thresholds meet the zero-underestimate condition on 121 findings"},
 	} {
 		calls := 0
 		fit := study5Fitter{zeroUnder: func(points []labeledPoint) study5Fit {
@@ -371,7 +555,7 @@ func TestChangedModelAmendedFitsFailClosed(t *testing.T) {
 
 // TestChangedModelFailsClosed holds the changed-model command to an error and
 // to no output when a finding of the main labeled set has no published
-// label, when the arm 3 panel labels are absent, and when a fit has no
+// label, when the panel labels of arm 3 are absent, and when a fit has no
 // thresholds that meet the zero-underestimate condition.
 func TestChangedModelFailsClosed(t *testing.T) {
 	copyData := func(t *testing.T) string {
@@ -419,7 +603,7 @@ func TestChangedModelFailsClosed(t *testing.T) {
 		t.Errorf("a removed published label: the command printed %d bytes", len(out))
 	}
 
-	// The arm 3 panel labels absent.
+	// The panel labels of arm 3 absent.
 	dir = copyData(t)
 	if err := os.Remove(filepath.Join(dir, study5RatingsFile)); err != nil {
 		t.Fatal(err)
@@ -427,10 +611,10 @@ func TestChangedModelFailsClosed(t *testing.T) {
 	out = changedModelOutput(t, func() { runErr = cmdChangedModel([]string{"-out", dir}) })
 	if runErr == nil || !strings.Contains(runErr.Error(), "read the Study 5 panel labels: ") ||
 		!strings.Contains(runErr.Error(), filepath.Join(dir, study5RatingsFile)) {
-		t.Errorf("the arm 3 panel labels absent: err = %v, want the read error of %s", runErr, study5RatingsFile)
+		t.Errorf("the panel labels of arm 3 absent: err = %v, want the read error of %s", runErr, study5RatingsFile)
 	}
 	if out != "" {
-		t.Errorf("the arm 3 panel labels absent: the command printed %d bytes", len(out))
+		t.Errorf("the panel labels of arm 3 absent: the command printed %d bytes", len(out))
 	}
 
 	// No feasible thresholds: a fit that finds none is refused.
@@ -442,5 +626,67 @@ func TestChangedModelFailsClosed(t *testing.T) {
 	}
 	if out != "" {
 		t.Errorf("no feasible thresholds: printed %d bytes", len(out))
+	}
+}
+
+// changedModelRetiredPhrases are the terms for the changed model and for the
+// labels of arm 3 that the fit record does not use. Each is built from two
+// parts, so that this file does not hold the phrase it looks for and is read
+// like every other file.
+var changedModelRetiredPhrases = []string{
+	"after the " + "amendment",
+	"after the plan " + "amendment",
+	"the amended " + "fit",
+	"arm 3 panel " + "label",
+}
+
+// changedModelMinGoFiles is the lower bound on the Go files of the package
+// directory that TestChangedModelRetiredPhrasesAbsent reads. The smallest
+// directory that holds this file holds 23 Go files, so a walk that reads no
+// file or the wrong directory fails.
+const changedModelMinGoFiles = 23
+
+// TestChangedModelRetiredPhrasesAbsent holds every Go file of the package
+// directory free of the retired phrases, compared without case and with each
+// run of white space read as one space. A comment or a help text that no
+// other test reads fails here when it keeps a retired phrase. The walk reads
+// at least changedModelMinGoFiles files, among them changed_model.go and
+// main.go, which print the output of the changed-model command.
+func TestChangedModelRetiredPhrasesAbsent(t *testing.T) {
+	entries, err := os.ReadDir(".")
+	if err != nil {
+		t.Fatal(err)
+	}
+	read := map[string]bool{}
+	for _, e := range entries {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), ".go") {
+			continue
+		}
+		b, err := os.ReadFile(e.Name())
+		if err != nil {
+			t.Fatal(err)
+		}
+		read[e.Name()] = true
+		// Each line loses its indent and its comment marker, so a phrase
+		// wrapped across two comment lines or two lines of a help text
+		// reads as one line.
+		lines := strings.Split(string(b), "\n")
+		for i, l := range lines {
+			lines[i] = strings.TrimPrefix(strings.TrimSpace(l), "//")
+		}
+		text := strings.ToLower(strings.Join(strings.Fields(strings.Join(lines, " ")), " "))
+		for _, p := range changedModelRetiredPhrases {
+			if strings.Contains(text, p) {
+				t.Errorf("%s holds the retired phrase %q", e.Name(), p)
+			}
+		}
+	}
+	if len(read) < changedModelMinGoFiles {
+		t.Errorf("the walk read %d Go files, want at least %d", len(read), changedModelMinGoFiles)
+	}
+	for _, name := range []string{"changed_model.go", "main.go"} {
+		if !read[name] {
+			t.Errorf("the walk did not read %s", name)
+		}
 	}
 }
