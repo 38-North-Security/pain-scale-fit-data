@@ -57,16 +57,69 @@ prints both models on the 41 labeled findings outside the main labeled set, ever
 whose level differs between the two models with its published panel label and its panel label of
 arm 3, and the fit of score B to the panel labels of arm 3. It then prints the same fit for the changed
 model after the changes, which are the two changes that the plan amendment of 15 December 2026 states.
-It prints the findings whose score the two changes move, the three models on the 135 findings before and
-after the KEV minimum rating, and the findings whose level differs between the frozen model and the
-changed model after the changes. At the thresholds of the changed model after the changes, it last prints
-the fit on each labeled set outside the main labeled set, the scores of the three undeclared cross-tenant
-reads without and with the declared cross-tenant class, the overestimates of the main labeled set beside
+It prints the findings whose score the two changes move, the three models on the 135 findings with the
+frozen model without and with its KEV minimum rating, and the findings whose level differs between the
+frozen model and the changed model after the changes. At the thresholds of the changed model after the
+changes, it last prints the fit on each labeled set outside the main labeled set, the scores of the
+three undeclared cross-tenant reads without and with the declared cross-tenant class, the
+overestimates of the main labeled set beside
 the findings with the published panel label Minimal that the frozen model classifies Narrow, and the
 findings with no CVSS score. It reads the labeled sets, their ratings
 and adjudication files and `study5_ratings.json` from `data/`, and it fails when an input is absent
 or a finding has no published label. A test holds every figure equal to the figures of the first
 run, which the fit record states.
+
+The subcommand `backtest` computes the backtest of the exploitability test on public data, which the
+fit record states in the section Backtest of the Exploitability Test. It reads the daily EPSS files,
+the KEV catalog and the NVD yearly feeds from the directory that `-inputs` names, from local files
+only, and it fetches nothing. It prints the measures M1 to M6 and writes `backtest_inputs.json`,
+`backtest_kev_additions.json` and `backtest_snapshots.json` into the directory that `-out` names.
+With `-sweep` it also computes M7 at six LEV cutoffs and four history windows and writes
+`backtest_sweep.json`. The input files are not in this repository: `data/backtest_inputs.json`
+names each one with its size and its SHA-256. The tests recompute the M1 table for 30 days before
+the listing, the M2 row of the last snapshot day and two rows of M7 from the record files in
+`data/` and hold each equal to the printed figures of the recorded run. The command below runs the
+backtest with the sweep. INPUTS is the directory that holds the directories epss, kev and nvd, and
+OUT is an empty directory.
+
+```sh
+go run . backtest -sweep -inputs INPUTS -out OUT
+```
+
+The subcommand `conversion` computes the measurement of the conversion of a CVSS v4.0 base vector to a
+CVSS v3.1 base vector, which the fit record states in the section Measurement of the CVSS v4.0
+Conversion. It reads the NVD yearly feeds from the directory nvd under the directory that `-inputs`
+names, from local files only, and it fetches nothing. It prints the comparison of each group of pairs,
+the two largest sources, the count of the pairs whose source is the NVD, the assumed-vector substitute
+and a diagnostic, and writes `conversion_measurement.json` into the directory that `-out` names. Feeds
+that give no pair are an error, and the command then writes no record. The input files are not in this
+repository. `data/conversion_measurement.json` names each feed with its size, its SHA-256 and its
+timestamp. The tests convert golden vectors computed by hand, measure a built feed and check the
+committed record. A test of the source repository, which the export does not include, holds every
+figure of the section of the fit record equal to the committed record. The command below runs the
+measurement. INPUTS is the directory that holds the directory nvd, and OUT is an empty directory.
+
+```sh
+go run . conversion -inputs INPUTS -out OUT
+```
+
+The subcommands `study5-residuals`, `bootstrap` and `study4-a` compute the residual study, the
+bootstrap intervals and Part A of Study 4, which the fit record states in the sections Residual Study
+of the Fit to the Panel Labels of Arm 3, Bootstrap Intervals of the Thresholds and Study 4, Part A.
+Each reads the labeled sets and the files of Study 5 from `data/`, prints its tables as Markdown and
+writes no file. `bootstrap` draws 2,000 resamples of each of three fits from a PCG generator with
+the seed 20261221, and `-replicates N` and `-seed N` change the two values. The tests check the
+positive controls of each subcommand and pin figures of its first run. A test of the source
+repository, which the export does not include, holds every cell of Tables 41 to 52 and each figure
+in the text of the three sections equal to the figures that the subcommands compute, and under the
+race detector it compares the leave-one-out figures with their recorded values. The commands below
+print the three reports.
+
+```sh
+go run . study5-residuals
+go run . bootstrap
+go run . study4-a
+```
 
 The subcommand `study5-sheet` writes the labeling sheet of Study 5 to `data/study5_labeling_sheet.md`
 and the entries of the four arms of that study to `data/study5_entries.json`. It reads the labeled
@@ -132,7 +185,7 @@ detector (`go test -race`), the tests skip the leave-one-out row and log the ski
 
 The thresholds, the exact matches and the leave-one-out accuracy above the last row are figures of the
 frozen model, which `go run . fit` reproduces. The fit record keeps them as the record of that earlier
-model. Version 1.9 of the paper states the changed model after the changes, whose thresholds are those
+model. Version 2.0 of the paper states the changed model after the changes, whose thresholds are those
 of the last row. The subcommand `changed-model` computes them, and the fit
 record states its other figures in the section Changed Model.
 
@@ -194,6 +247,11 @@ Table 4. Contents of the repository.
 | `data/study5_configuration.json` | The configuration of the run of the panel of Study 5: the model, its version, the prompts, the token sums and the arms that stopped |
 | `data/study5_arm1_ratings.json`, `data/study5_arm2_ratings.json` and `data/study5_arm4_ratings.json` | The label file of arm 1, arm 2 and arm 4 of Study 5: the severity level of each persona for each finding, from the levels of its valid replies in the journal |
 | `data/study5_ratings.json` | The label file of arm 3 of Study 5, in the form of the label files of the other arms |
+| `data/backtest_inputs.json` | The input files of the backtest of the exploitability test: the name, size and SHA-256 of each daily EPSS file, of the KEV catalog and of each NVD yearly feed, and the model version and score date of each EPSS file |
+| `data/backtest_kev_additions.json` | The KEV additions of the backtest: for each, the EPSS percentile and the LEV value read 1, 7 and 30 days before its listing, and the CVSS vector of the NVD feeds as downloaded on 21 December 2026, which is the same for each read |
+| `data/backtest_snapshots.json` | The counts of the backtest on each snapshot day, and the count of CVEs by the source of their CVSS vector |
+| `data/backtest_sweep.json` | The 24 cells of M7 of the backtest: the LEV condition at six LEV cutoffs and four history windows, and for each summed group the count of distinct CVEs behind its summed count of listings |
+| `data/conversion_measurement.json` | The measurement of the conversion of a CVSS v4.0 base vector to a CVSS v3.1 base vector by the rule of Table 6a: the name, size, SHA-256 and timestamp of each NVD yearly feed, the rule of the pair selection and the rule of the last conversion row, the counts of each group of pairs, of the assumed-vector substitute and of the diagnostic, the two largest sources, and the count of the pairs whose source is the NVD |
 | `data/study5_replies_discarded.jsonl` | The 83 records of the first run of the panel of Study 5, of 10 December 2026, which no label uses. Each record holds the level that the rule of 9 December 2026 in the validation plan gave its reply |
 | `FIT_RECORD.md` | The fit record: procedure, results, the rulings on 2-2 splits, the refit and the limitations |
 | `VALIDATION_PLAN.md` | The validation plan: the method and the acceptance criteria of each study that tests a limit of the fit |

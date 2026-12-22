@@ -13,9 +13,11 @@ import (
 // of the fifth study: the CVSS base score with the classification offset, the
 // proximate offsets and the cross-tenant term. The frozen model is score A,
 // the adjusted score that the vectors files record, at the frozen thresholds.
-// No fit applies the KEV minimum rating, which acts after the thresholds. The
-// tallies of the three models count the findings before that rating and
-// after it. The fit record states the figures that changedModelFit returns.
+// No fit applies a KEV minimum rating. The tallies count the three models on
+// every labeled finding, and one tally counts the frozen model with its KEV
+// minimum rating, which acted after its thresholds. Version 2.0 of the model
+// applies no KEV minimum rating. The fit record states the figures that
+// changedModelFit returns.
 
 // changedModelPair holds the figures of the changed model and of the frozen
 // model on one set of n findings, each against the published panel labels.
@@ -65,6 +67,13 @@ const (
 	changedModelNameAmended = "changed model after the changes"
 )
 
+// The names of the four tallies, as the rows of the fit record name them.
+const (
+	changedModelTallyFrozen    = changedModelNameFrozen + ", without its KEV minimum rating"
+	changedModelTallyFrozenKEV = changedModelNameFrozen + ", with its KEV minimum rating"
+	changedModelTallyAmended   = changedModelNameAmended + " (version 2.0)"
+)
+
 // changedModelFacts are the facts of one labeled finding that the two changes
 // read and score B does not.
 type changedModelFacts struct {
@@ -83,10 +92,10 @@ type changedModelMove struct {
 }
 
 // changedModelTally counts one model on every labeled finding at its
-// thresholds, before the KEV minimum rating and after it.
+// thresholds.
 type changedModelTally struct {
-	name          string
-	before, after changedModelCount
+	name  string
+	count changedModelCount
 }
 
 // changedModelCount is one count of a tally: the exact matches and the ids
@@ -170,7 +179,7 @@ func changedModelTakesAssumed(f study5Finding) bool {
 
 // changedModelCountAt counts points at t. With floor, a finding in the KEV
 // catalog is not predicted below debilitating, which is the level of the KEV
-// minimum rating for an asset that serves one agency.
+// minimum rating of the frozen model for an asset that serves one agency.
 func changedModelCountAt(points []labeledPoint, t triple, kev map[string]bool, floor bool) changedModelCount {
 	var c changedModelCount
 	for _, p := range points {
@@ -254,20 +263,12 @@ func changedModelAmend(dir string, rows []study5Row, changed study5Fit, fit stud
 			label: label, published: rankWord[r.published],
 		})
 	}
-	for _, m := range []struct {
-		name   string
-		points []labeledPoint
-		t      triple
-	}{
-		{changedModelNameFrozen, changedModelPoints(rows, study5ScoreA), lockedThresholds},
-		{changedModelNameChanged, changedModelPoints(rows, study5ScoreB), changed.t},
-		{changedModelNameAmended, all, out.main.t},
-	} {
-		out.tallies = append(out.tallies, changedModelTally{
-			name:   m.name,
-			before: changedModelCountAt(m.points, m.t, kev, false),
-			after:  changedModelCountAt(m.points, m.t, kev, true),
-		})
+	frozen := changedModelPoints(rows, study5ScoreA)
+	out.tallies = []changedModelTally{
+		{changedModelTallyFrozen, changedModelCountAt(frozen, lockedThresholds, kev, false)},
+		{changedModelTallyFrozenKEV, changedModelCountAt(frozen, lockedThresholds, kev, true)},
+		{changedModelNameChanged, changedModelCountAt(changedModelPoints(rows, study5ScoreB), changed.t, kev, false)},
+		{changedModelTallyAmended, changedModelCountAt(all, out.main.t, kev, false)},
 	}
 	return out, nil
 }
@@ -286,18 +287,13 @@ func printChangedModelAmended(a changedModelAmended, mainN, outsideN int) {
 	for _, m := range a.moves {
 		fmt.Printf("  %-5s %.4f -> %.4f\n", m.id, m.before, m.after)
 	}
-	fmt.Println("\nAll labeled findings, each model at its thresholds, before and after the KEV minimum rating:")
+	fmt.Println("\nAll labeled findings, each model at its thresholds:")
 	for _, t := range a.tallies {
-		for _, c := range []struct {
-			when string
-			n    changedModelCount
-		}{{"before", t.before}, {"after", t.after}} {
-			fmt.Printf("  %-31s %-6s exact %3d  over %3d  under %3d  underestimated: %s\n",
-				t.name, c.when, c.n.exact, len(c.n.over), len(c.n.under), changedModelIDs(c.n.under))
-		}
+		fmt.Printf("  %-45s exact %3d  over %3d  under %3d  underestimated: %s\n",
+			t.name, t.count.exact, len(t.count.over), len(t.count.under), changedModelIDs(t.count.under))
 	}
 	for _, t := range a.tallies {
-		fmt.Printf("  %s, overestimated before the KEV minimum rating: %s\n", t.name, changedModelIDs(t.before.over))
+		fmt.Printf("  %s, overestimated: %s\n", t.name, changedModelIDs(t.count.over))
 	}
 	fmt.Println("\nFindings whose level differs between the frozen model and the changed model after the changes:")
 	for _, d := range a.diffs {
@@ -406,7 +402,7 @@ func cmdChangedModel(args []string) error {
 // order of the validation plan.
 func printChangedModel(r *changedModelResult) {
 	fmt.Println("=== Changed model: score B of Study 5 against the frozen model, score A ===")
-	fmt.Println("No fit applies the KEV minimum rating, which acts after the thresholds. The last tallies count the findings before it and after it.")
+	fmt.Println("No fit applies a KEV minimum rating. One of the last tallies counts the frozen model with its KEV minimum rating, which acted after its thresholds.")
 	fmt.Printf("\nMain labeled set, published panel labels, %d findings:\n", r.main.n)
 	printStudy5Fit(study5ScoreB, "zero underestimates", r.main.changed, r.main.n)
 	printStudy5Fit(study5ScoreA, "frozen thresholds", r.main.frozen, r.main.n)

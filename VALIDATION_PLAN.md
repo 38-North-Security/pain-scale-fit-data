@@ -4,10 +4,13 @@ This plan states how four limits of the PAIN Scale fit will be tested. The paper
 its Limitations section: no labeled set was held out, the panel is four prompted AI-model personas of
 one model family, no independent human validation exists, and the offset sizes are asserted. Studies
 1 to 3 test the first three limits, and Study 4 tests the fourth. Study 5 tests a fifth limit, which
-a review of the paper raised after its release: the labels were recorded with reachability and
-exploitability in view. The plan fixes the method and the acceptance criteria of each study before
-any new data exist. A reader can therefore compare each later result with the criteria that were set
-for it.
+a review of the paper raised after its release: the labels were recorded while the labeling sheet
+showed reachability and exploitability. Study 6 tests the rules of the likely-exploitable and
+internet-reachable determinations of the deadline calculation, four of which changed on 18 and
+19 December 2026, and the rules that the amendment of 22 December 2026 states as changed or added.
+The plan fixes the method and the acceptance criteria of each
+study before any new data exist. A reader can therefore compare each later result with the criteria
+that were set for it.
 
 ## Rules That Apply to Every Study
 
@@ -33,6 +36,27 @@ The following rules were fixed before any study began.
    Amendment of 16 December 2026. The same section states a change to the countermeasure credit and
    corrects one sentence of the amendment of 15 December 2026 after the first fit. Neither changes a
    threshold, an offset, a term or a figure of a fit.
+
+   Amendment of 19 December 2026. The section Study 6 states four changes to the rules of the two
+   determinations of the deadline calculation. No change moves a threshold, an offset, a term or a
+   figure of a fit.
+
+   Amendment of 21 December 2026. The section Study 4 states an amendment to Part A, which adds
+   the panel labels of arm 3 of Study 5, the changed model after the changes and three further
+   forms of the score. It changes no constant of the model.
+
+   Amendment of 22 December 2026. Version 2.0 of the paper states the changed model after the
+   changes, with two rules removed, the KEV minimum rating and the agency-count ceiling. Both rules
+   acted on the rating after the thresholds. The base score of a vector is computed with a
+   requirement weight on each of its Confidentiality, Integrity and Availability values, and each
+   weight is 1.0, so the base score equals the CVSS v3.1 base score of the vector. A finding with
+   no valid CVSS v3.0 or v3.1 score and vector, no CVSS v4.0 vector and no reported severity takes
+   the severity level Debilitating. The labeled sets hold no such finding. A finding with no valid
+   CVSS v3.0 or v3.1 score and vector and with a CVSS v4.0 vector takes a CVSS v3.1 vector converted
+   from the CVSS v4.0 vector. The section Study 4 states an amendment to Part A, the section Offset
+   Fits After Study 4 states an amendment to its three events, and the section Study 6 states an
+   amendment to the rules and the cases of that study. No change moves a threshold, an offset, a
+   term or a figure of a fit.
 2. No panel label and no human label is changed after it is recorded.
 3. No finding is removed from a study after its labels are recorded.
 4. Every result is published in this repository, whether or not it meets its acceptance criteria.
@@ -222,7 +246,7 @@ Table 1. Inputs of the derived score.
 
 | Model input | Environmental metric | Value |
 |---|---|---|
-| Confidentiality, integrity and availability requirements of the winning classification | CR, IR and AR | High, Medium or Low, as the paper states for the classification |
+| Confidentiality, integrity and availability requirements of the applied classification | CR, IR and AR | High, Medium or Low, as the paper states for the classification |
 | Exposure tier Public-Unauthenticated | No modified metric | The base metrics are unchanged |
 | Exposure tier Public-Authenticated | Modified Privileges Required | Low, when the base value is None |
 | Exposure tier Internal-Routable | Modified Attack Vector | Adjacent, when the base value is Network |
@@ -255,6 +279,152 @@ A form of the derived score is reported as a candidate when both of the followin
 
 Part A changes no constant, whatever its result. Part B scores both forms of the derived score,
 whether or not Part A reports them as candidates.
+
+### Amendment of 21 December 2026 to Part A
+
+Part A had not run when this amendment was written, and no figure of Part A existed. The amendment
+adds a second set of labels, a second model and three further forms of the score to Part A. It
+changes no constant of the model.
+
+The reason for the amendment is a count over the published label file of Study 5. Among the 121
+findings with a panel label in arm 3, the most common label of each asset classification is the
+label of 100 findings. The classification offsets of the model lie between -2.0 and +2.5, and the
+base score lies between 0 and 10. Part A as stated above tests the offsets against the published
+panel labels only, and for the frozen model only.
+
+**Labels.** Each analysis of Part A is computed against the published panel labels of the 135
+findings, as stated above, and against the panel labels of arm 3 of Study 5 on the 121 findings
+that have one.
+
+**Models.** Each analysis of Part A is computed for the frozen model, as stated above, and for the
+changed model after the changes, which the section Model Change After the FedRAMP Reply of 14
+December 2026 states. The following holds for the changed model after the changes.
+
+- The offsets of the sensitivity analysis are the seven classification offsets and the three
+  proximate-vulnerability offsets. The declared-fact terms are not varied. The thresholds that stay
+  fixed are 0.1500, 0.3362 and 0.4714.
+- The derived score takes the confidentiality, integrity and availability requirements of the
+  applied classification, as the first row of Table 1 states. The changed model reads no exposure
+  tier, so the three exposure-tier rows of Table 1 do not apply and the base metrics are unchanged.
+  The second form of the derived score adds the proximate-vulnerability offsets and the
+  declared-fact terms at their values in the changed model after the changes.
+
+**Three classification-first forms.** Three further forms of the score are computed for the
+changed model after the changes. Each gives the asset classification more effect on the severity
+level than the classification offset gives.
+
+- The scaled-offset form multiplies each of the seven classification offsets by one factor. The
+  product is applied as the model applies an offset: a positive value is multiplied by the base
+  score divided by 10, and a negative value is added unscaled. The factor takes each of the values
+  1, 2, 3, 4, 6 and 8. A factor of 1 gives the changed model after the changes.
+- The weight form removes the classification offset and multiplies the base score by a weight of
+  the classification before the other terms are added. Each of the seven weights takes a value
+  from 0.25 to 2.00 in steps of 0.25.
+- The range form keeps the adjusted score of the changed model after the changes and limits the
+  severity level of a finding to a range of its classification. The range is a lowest level and a
+  highest level. A finding that the thresholds classify below the lowest level takes the lowest
+  level, and a finding that they classify above the highest level takes the highest level.
+
+The normalizing maximum stays 21.0 in each form. For each value of the parameters of a form, the
+fitting code fits three thresholds under the zero-underestimate condition. The chosen value gives
+the smallest ordinal loss, and among values with equal loss the most exact matches. The
+scaled-offset form is computed at each of its six factors. The weight form and the range form are
+fitted by a search over one classification at a time, as follows.
+
+1. The search starts with every weight at 1.00, or with every range from Minimal to Debilitating.
+2. The classifications are visited in this order: Boundary Asset, ID, Secrets & Control,
+   Multi-Tenant Federal Data Store, Single-Tenant Federal Data Store, Fed Processing, Non-Fed
+   Processing, Ancillary.
+3. At each visit, the parameter of that classification takes the value that gives the smallest
+   ordinal loss, then the most exact matches, with every other parameter held. A value under
+   which no thresholds meet the zero-underestimate condition is not taken. Among equal values the
+   current value is kept. When the current value is not among them, the weight nearest 1.00 is
+   taken, and the lower weight of two at the same distance. For a range, the range with the most
+   levels is taken, and the range with the lower lowest level of two with the same number.
+4. The search ends when one pass over the seven classifications changes no parameter, or after 20
+   passes.
+
+The following is reported for each form, on each of the two sets of labels.
+
+- The chosen parameters and the three thresholds.
+- The exact matches, the overestimates, the underestimates and the ordinal loss, beside the same
+  figures for the changed model after the changes with its thresholds fitted to the same labels.
+- The leave-one-out figures: the number of findings classified exactly and the number
+  underestimated when each finding in turn is left out and the whole fit, parameters and
+  thresholds, is repeated on the others.
+- The figures across the two sets of labels: the parameters and thresholds fitted to the labels of
+  arm 3, scored against the published panel labels, and the reverse.
+
+A form is reported as a candidate on a set of labels when both of the following hold for its
+leave-one-out figures on that set.
+
+- The number of findings classified exactly is at least that of the changed model after the
+  changes.
+- The number of findings underestimated is no greater than that of the changed model after the
+  changes.
+
+The amendment changes no constant, whatever its result. The labels of both sets come from prompted
+AI-model personas and informed the model, so the amendment can rank the forms and cannot validate
+one. Part B scores each form that is reported as a candidate, at the parameters and thresholds
+fitted to the labels of arm 3. A change to a term of the rating is a new version of the model.
+
+### Amendment of 22 December 2026 to Part A
+
+Part A has run, and the fit record states its result. No figure of the weighted model below on a
+set of labels existed when this amendment was written. The amendment adds the weighted model to
+Part A. It changes no constant of the model.
+
+One figure on scores existed when this amendment was written. Over the 2,592 CVSS v3.1 base
+vectors, the base score of a vector under the weights below moves by at most +2.1 against the
+weights of 1.0 when the three requirements are High, and by at most -2.6 when the three
+requirements are Low.
+
+The reason for the amendment is a rule of version 2.0 of the paper. The base score of a finding is
+computed with a requirement weight on each of the Confidentiality, Integrity and Availability
+values of its vector. Each weight is 1.0 in version 2.0, and the paper classes the weights as not
+fitted. Part A tests the requirements of the classification in place of the classification
+offset, in the derived score. It does not test requirement weights beside the classification
+offset.
+
+**The weighted model.** The weighted model is the changed model after the changes, with the base
+score of each finding computed with the weight of the requirement of the applied classification in
+each of the three dimensions. The weight is 1.5 for High, 1.0 for Medium and 0.5 for Low, the
+weights of the security requirements in the CVSS v3.1 environmental equation. The requirements of a
+classification are those of the first row of Table 1. The paper reads the resolved requirement of
+the asset. On the labeled sets the two are equal, because the inputs of a labeled finding state the
+classification of its asset and no other source of a requirement. The base score is the CVSS v3.1
+base equation with each of the Confidentiality, Integrity and Availability values of the vector
+multiplied by its weight, and with the impact sub score of the three weighted values limited to
+0.915. A positive classification offset is multiplied by that base score divided by 10, as in the
+model. Every other term keeps its value in the changed model after the changes, and the normalizing
+maximum stays 21.0. A finding with an assumed vector takes the weights as a finding with a vector
+from a source does.
+
+**Fit and labels.** The fitting code fits three thresholds to the normalized score of the weighted
+model under the zero-underestimate condition, on the published panel labels and on the panel
+labels of arm 3 of Study 5, as the amendment of 21 December 2026 states for a form.
+
+**Reported figures.** The following is reported on each of the two sets of labels, beside the same
+figures for the changed model after the changes with its thresholds fitted to the same labels.
+
+- The three thresholds.
+- The exact matches, the overestimates, the underestimates and the ordinal loss.
+- The leave-one-out figures, as the amendment of 21 December 2026 states them for a form.
+- The figures across the two sets of labels, as that amendment states them for a form.
+
+The weighted model is reported as a candidate on a set of labels when both of the following hold
+for its leave-one-out figures on that set.
+
+- The number of findings classified exactly is at least that of the changed model after the
+  changes.
+- The number of findings underestimated is no greater than that of the changed model after the
+  changes.
+
+**Effect.** The amendment changes no constant, whatever its result. The labels of both sets come
+from prompted AI-model personas and informed the model, so the amendment can rank the weighted
+model and cannot validate it. Part B scores the weighted model when it is reported as a candidate,
+at the thresholds fitted to the labels of arm 3. A weight changes only in a later version of the
+model, after a study with independent human labels has a result.
 
 ### Part B. Matched Labeled Set With Human Labels
 
@@ -359,11 +529,20 @@ Study 4 tests the offset sizes once. After Study 4, an offset is fitted again wh
 following occurs.
 
 1. Study 3 finds disagreement concentrated in one classification, exposure tier or signal.
-2. A panel round isolates one offset and separates it beyond what its size explains.
+2. A panel round varies a single offset alone, and the panel labels differ by more than the current
+   size of the offset explains.
 3. Ratings in use show systematic mis-ranking traced to one classification or tier.
 
 A fit of an offset uses a new labeled set in which one input varies at a time. That set is held to the
 rules of this plan, and a part of it is held out.
+
+Amendment of 22 December 2026. No result of event 2 or of event 3 existed when this amendment was
+written. Version 2.0 of the paper states a change policy (Section 2.6 of the paper): after version
+2.0, a value of the model changes only in a later version, after a study with an independent
+reference has a result. For the rating, the paper names the labels of the second round of Study 3
+as the independent reference. Under that policy, event 1 leads to a fit of an offset only when the
+second round of Study 3 finds the disagreement. Events 2 and 3 are measurements. Each is reported,
+and neither leads to a fit of an offset, because neither has an independent reference.
 
 ## Study 5. Impact If Exploited
 
@@ -768,11 +947,11 @@ The fitting code fits three thresholds to the normalized score of the changed mo
 These are the findings, the labels and the condition of the fit of the frozen model. No label is
 changed and no finding is removed.
 
-The published panel labels were recorded with the CVSS base score, the exposure tier and the
-exploitability signals in view, as the section Study 5 states. The fit therefore has no acceptance
-criterion on the number of exact matches. The reading of the rule decides the change of terms, and
-the fit sets only the thresholds. The paper that states the changed model states that its thresholds
-were fitted to labels recorded with those inputs in view.
+The published panel labels were recorded while the labeling sheet showed the CVSS base score, the
+exposure tier and the exploitability signals, as the section Study 5 states. The fit therefore has no
+acceptance criterion on the number of exact matches. The reading of the rule decides the change of
+terms, and the fit sets only the thresholds. The paper that states the changed model states that its
+thresholds were fitted to labels recorded while the labeling sheet showed those inputs.
 
 The fit reports the following.
 
@@ -807,9 +986,9 @@ model.
 
 This amendment was written on 15 December 2026, after the fit of the section Fit of the Thresholds
 was run. It states the result of that fit, two further changes to the model, and the fit that
-follows them. Both changes were selected after the result was known, with the published panel labels
-in view. The amendment is therefore not a statement made before the data existed, and the fit record
-states it as a departure under rule 6.
+follows them. Both changes were selected after the result was known, when the author knew the published
+panel labels. The amendment is therefore not a statement made before the data existed, and the fit
+record states it as a departure under rule 6.
 
 **Result of the first fit.** On the 94 findings of the main labeled set, the changed model of Table 5
 classifies 84 findings exactly, overestimates 10 and underestimates none, at the thresholds 0.1500,
@@ -849,7 +1028,7 @@ The assumed vector changes when all of the following hold.
 - The finding has no CVSS v3.0 or v3.1 score and no CVSS v3.0 or v3.1 vector.
 - The reported severity is high.
 - The finding reports a network port and is not a declared misconfiguration.
-- The winning classification of the asset carries a High confidentiality requirement.
+- The applied classification of the asset carries a High confidentiality requirement.
 
 The size of the public-data-exposure term was selected from the sizes 0.5 to 1.5 in steps of 0.25,
 as the smallest size at which G106 classifies at its panel label. The model keeps no third change
@@ -910,12 +1089,218 @@ record states. G104 has the EPSS percentile 0.97, and G109 has none recorded. Th
 reads neither input, so the statement that no input of the changed model separates G104 from G109
 stands.
 
+## Study 6. Likely-Exploitable and Internet-Reachable Determinations
+
+This section was added on 19 December 2026, before any finding or label of the study exists. It
+states four changes to the rules of the two determinations of the deadline calculation, and a study
+that measures whether human assessors make the two determinations as the changed rules make them.
+
+The likely-exploitable determination (VER-EVA-ELX) and the internet-reachable determination
+(VER-EVA-EIR) select the column of the Remediation Timeframe Matrix. They do not enter the rating.
+Studies 1 to 5 test the rating, and the labeled sets hold no label of either determination.
+
+### Changed Rules
+
+The scoring owner ruled on 18 and 19 December 2026 on the four changes of Table 7. The reason is
+the reply that the section Model Change After the FedRAMP Reply of 14 December 2026 cites. A fact
+about how an attacker reaches a vulnerability, or about how likely exploitation is, belongs to the
+two determinations and not to the rating. After the amendment of 16 December 2026, a countermeasure
+that changes Attack Vector changed neither the rating nor the deadline.
+
+Table 7. Rules of the two determinations before and after the change.
+
+| Subject | Rule before the change | Rule after the change |
+|---|---|---|
+| A value of "not exploitable" that a scan source supplies | The value is an explicit determination, and it selects the not-likely-exploitable column. | The value selects the not-likely-exploitable column only when the finding satisfies no condition of the exploitability test. A finding that satisfies a condition is likely exploitable. A determination that an operator records with a reason and a review date is unchanged. |
+| The attack vector condition of the internet-reachable determination | A finding is reachable only when its attack vector is Network. | A finding with the attack vector Local and User Interaction Required keeps the value that the other rules give. A finding with the attack vector Adjacent or Physical, or with the attack vector Local and no user interaction, is determined not reachable. |
+| A countermeasure that changes Attack Vector | The countermeasure has no effect on the determination. | The determination reads the attack vector after the countermeasure. A finding whose attack vector after the countermeasure is not reachable under the attack vector condition is determined not reachable. The rule applies only to a countermeasure that a named person approved. It does not apply to a finding that a scanner observed as reachable. |
+| An asset that processes payloads that arrive from the internet | The exposure tier of the asset is the only source of an inferred value. | An operator can record for an asset, with a reason, that the asset processes payloads that arrive from the internet. A finding on that asset is inferred reachable, whatever the exposure tier of the asset. A value that a scanner observed and a value that an operator set on the finding take precedence. The attack vector condition still applies. |
+
+The reason for the second change is the FedRAMP definition of an internet-reachable vulnerability,
+which is one that a payload from the public internet can trigger. The CVSS v3.1 specification uses
+the attack vector Local for an attacker with local access to the system and for an attacker who
+relies on a user to open a malicious document. The second case can carry a payload from the
+internet, and CVSS marks it with User Interaction Required.
+
+No change of Table 7 changes a rating. The section Changed Terms states that the deadline
+calculation is unchanged. Table 7 supersedes that statement for the four rules that it names. The
+Remediation Timeframe Matrix and the exploitability test are unchanged. The four changes are a new
+version of the model, and the paper that states that version states this study.
+
+### Findings of the Study
+
+The study set holds at least 48 new findings. A person other than the scoring owner writes them.
+Each finding is a written scenario with a narrative and test inputs, in the form of the existing
+labeled sets. The narrative states the facts that the two determinations need: what the
+vulnerability is, how an attacker reaches the asset, what a scanner observed, which countermeasures
+are in place and who approved them, and what the scan source reports about exploitation. The 135
+findings of the five labeled sets are not used. None of them has a countermeasure, and none is on
+an asset that an operator recorded as processing payloads from the internet.
+
+Each finding is written for one case of Table 8, and the set holds at least four findings for each
+case.
+
+Table 8. Cases of the study set.
+
+| Case | Determination | Facts of the finding |
+|---|---|---|
+| 1 | Likely exploitable | The scan source supplies "not exploitable", and the finding satisfies only the low-friction vector condition of the exploitability test. |
+| 2 | Likely exploitable | The scan source supplies "not exploitable", and the finding satisfies the KEV, EPSS or LEV condition. |
+| 3 | Likely exploitable | The scan source supplies "not exploitable", and the finding satisfies no condition. |
+| 4 | Likely exploitable | The scan source supplies no value, and the finding satisfies no condition. |
+| 5 | Likely exploitable | An operator recorded, with a reason and a review date, that the finding is not exploitable, and the finding satisfies the low-friction vector condition. |
+| 6 | Internet-reachable | The attack vector is Network, the asset is in an internal exposure tier, and no scanner observed reachability. |
+| 7 | Internet-reachable | The attack vector is Network, the asset is in an internal exposure tier, and an operator recorded that the asset processes payloads that arrive from the internet. |
+| 8 | Internet-reachable | The attack vector is Local with User Interaction Required, and the asset is in a public exposure tier. |
+| 9 | Internet-reachable | The attack vector is Adjacent or Physical, or Local with no user interaction, and the asset is in a public exposure tier. |
+| 10 | Internet-reachable | The attack vector is Network, the asset is in a public exposure tier, a named person approved a countermeasure that changes Attack Vector, and no scanner observed reachability. |
+| 11 | Internet-reachable | The facts of case 10, and a scanner observed the finding as reachable. |
+| 12 | Internet-reachable | The facts of case 10, and no named person approved the countermeasure. |
+
+The study runs in the following order.
+
+1. The findings and their test inputs are written and published in this repository.
+2. The scoring code of VER computes the two determinations of each finding under the rules after
+   the change, and the determinations are published.
+3. The assessors label the findings from the narrative only.
+4. The labels are published.
+
+### Amendment of 22 December 2026
+
+This amendment was written on 22 December 2026. No finding and no label of the study existed when
+it was written. It states the rules of the two determinations and of the deadline that version 2.0
+of the paper changes or adds, seven cases that test them, and the facts that the narratives of
+cases 1 to 12 fix under those rules.
+
+**Changed rules.** The scoring owner ruled on 21 and 22 December 2026 on the changes of Table 9.
+An internet-payload record is the record of Table 7 that an asset processes payloads that arrive
+from the internet. An approved countermeasure is one that a named person approved. The changes of
+Table 9 are rules of version 2.0 of the model, and no change of Table 9 changes a rating. The
+section Changed Rules states that the exploitability test is unchanged. Table 9 supersedes that
+statement. The Remediation Timeframe Matrix is unchanged.
+
+Table 9. Rules of the two determinations and of the deadline before and in version 2.0.
+
+| Subject | Rule before version 2.0 | Rule in version 2.0 |
+|---|---|---|
+| The seventh condition of the exploitability test, and a value of "not exploitable" that a scan source supplies | The exploitability test has no condition on internet reachability. A value of "not exploitable" that a scan source supplies selects the not-likely-exploitable column when the finding satisfies no condition of the test (Table 7). | The test has a seventh condition, which holds when the finding is internet-reachable and its CVSS vector has no privileges required (PR:N) and no user interaction (UI:N). The condition reads a vector that a source or a person supplied, and not an assumed vector. It reads the internet-reachable determination after an approved countermeasure that changes Attack Vector, so a finding that such a countermeasure makes not reachable does not meet it. A value of "not exploitable" that a scan source supplies does not select the not-likely-exploitable column for a finding that meets the condition. |
+| A CVSS v4.0 supplemental Automatable value of yes | The exploitability test reads no CVSS v4.0 supplemental value. | A CVSS v4.0 vector that a source supplied with the supplemental value Automatable Yes (AU:Y) counts as an Automatable value of yes, which satisfies the exploitability test. |
+| Unknown reachability | Reachability is unknown when no rule gives a value. Unknown reachability gives not reachable, and the finding is flagged. | Unknown reachability gives reachable, and the finding keeps its flag. The attack vector condition applies to that value. |
+| A chain of forwarding paths | The internet-reachable determination reads no path between assets. | A forwarding path is a recorded path on which one asset passes the requests that it receives to a second asset. When a chain of forwarding paths from an internet-reachable asset reaches the asset of the finding, the finding is inferred reachable. The rule applies after an operator value, a scanner observation and an internet-payload record, and before the exposure tier. A chain has any length and visits each asset once. An approved payload-deflection countermeasure on an asset of the chain ends the chain at that asset. On the asset of the finding, it also stops the internet-payload record of that asset from applying. A payload-deflection countermeasure declares that it deflects the payloads that trigger the vulnerability before the vulnerable resource processes them, and it does not act on a finding that a scanner observed as reachable. A chain that gives reachable stops the read of an approved countermeasure that changes Attack Vector. |
+| An operator value of reachable for a finding with the attack vector Local and no user interaction | Such a finding is determined not reachable, also when an operator set it as reachable (Table 7). | An operator value of reachable with a reason stands for such a finding. The reason is expected to name the path of the payload, and the model does not verify a reason. An internet-payload record of the asset does not have that effect. |
+| An operator value of not reachable | An operator value set on the finding takes precedence over an inferred value, with no condition on a reason or a review date (Table 7). | The value applies only when it has a reason and a review date. The review date is later than the day of the record and not more than 365 days after it. After the review date, the value does not apply, and the next rule that applies gives the value. |
+| A VEX value of false | The likely-exploitable determination reads no VEX value. | A VEX statement is a statement that the supplier of a product publishes about one vulnerability in that product. A status of "not affected" or "false positive" gives the VEX value false only with a justification label that describes the product, as the paper lists the statuses and the labels. Every other justification label, and free text, gives no VEX value. A VEX value applies after an operator determination and a KEV listing, and ahead of the other conditions of the exploitability test. |
+| The deadline of a KEV-listed finding under an N0 attestation | A finding that an attestation rates N0 has no remediation deadline while the attestation is in effect. | A KEV-listed finding under an N0 attestation keeps the CISA due date as its deadline, when its KEV entry has one, and takes no timeframe of the Remediation Timeframe Matrix. |
+
+**Added cases.** Table 10 adds cases 13 to 19 to the study set, in the form of Table 8. The study
+set then holds 19 cases and at least 76 findings, with at least four findings for each case. The
+minimum of 48 findings in the section Findings of the Study becomes 76.
+
+Table 10. Cases added to the study set.
+
+| Case | Determination | Facts of the finding |
+|---|---|---|
+| 13 | Likely exploitable | The finding is internet-reachable, its vector from a source has PR:N, UI:N and AC:H, it satisfies no other condition of the exploitability test, and the scan source supplies "not exploitable". The finding has no operator determination and no VEX value, and no approved countermeasure that changes Attack Vector covers it. |
+| 14 | Internet-reachable | The attack vector is Network, and no source gives a reachability value. The finding has no scanner observation and no operator value, and its asset has no exposure tier, no internet-payload record and no forwarding path into it. No approved countermeasure that changes Attack Vector covers the finding. |
+| 15 | Internet-reachable | The attack vector is Network, the asset is in an internal exposure tier, and the asset is reached through a chain of two recorded forwarding paths from an internet-reachable asset. No scanner observed reachability, no operator set a value, and the asset of the finding has no internet-payload record. |
+| 16 | Internet-reachable | The facts of case 15, and a payload-deflection countermeasure acts on the middle asset of the chain for the finding. The countermeasure is in effect, it covers that asset, its applicability rule matches the finding, and a named person approved it. |
+| 17 | Internet-reachable | The attack vector is Local with no user interaction, and an operator recorded the finding as reachable with a reason that names the path of the payload. No approved countermeasure that changes Attack Vector covers the finding. |
+| 18 | Likely exploitable | The finding is not KEV-listed, satisfies no condition of the exploitability test, and has no operator determination and no scan-source value. A VEX statement of the supplier gives "not affected" with a justification label that describes the product. |
+| 19 | Likely exploitable | The facts of case 18, except that the VEX statement gives "not affected" with a justification label that does not describe the product, or with free text only. |
+
+A VEX value enters the likely-exploitable determination, so cases 18 and 19 test that
+determination. The rule on the review date of an operator value and the rule on the Automatable
+value have no case, because neither is a judgment that an assessor makes from a narrative. The
+rule on the deadline of a KEV-listed finding under an N0 attestation has no case, because it is
+not a rule of either determination. A VEX value of true, and the rule that merges several
+statements of one supplier, have no case. Table 9 states the rule for a VEX value of false only,
+and the paper states the other two rules.
+
+**Cases 1 to 12 under version 2.0.** Table 8 is unchanged. The narratives of cases 1 to 12 fix the
+following facts, so that each case still tests its rule under the rules of Table 9.
+
+- The findings of case 1 are not internet-reachable, so that they satisfy only the low-friction
+  vector condition.
+- The findings of cases 3 and 4 are not internet-reachable, or have a vector with Privileges
+  Required or User Interaction other than None.
+- No VEX value applies to a finding of cases 1 to 4.
+- The review date of the operator determination of case 5 is not more than 365 days after the day
+  of the record and has not passed.
+- The asset of each finding of case 6 has its internal exposure tier stated, no internet-payload
+  record, no operator value and no chain of forwarding paths into it, so that its reachability is
+  not unknown.
+- No approved payload-deflection countermeasure acts on the asset of a finding of case 7.
+- No operator set a finding of case 9 as reachable.
+- Each finding of cases 10 to 12 has a vector that a source supplied, no internet-payload record
+  applies to it, and no chain of forwarding paths reaches its asset.
+
+Case 8 needs no further fact.
+
+The assessors, the labels, the figures and the acceptance criteria are unchanged. Each statement of
+the section Assessors and Labels or of the section Figures and Criteria that names Table 7 or
+Table 8 applies in the same way to Table 9 or Table 10. The labeling sheet shows no rule of
+Table 9 and no case of Table 10.
+
+### Assessors and Labels
+
+The assessors are those of Study 3, under the same conditions and in the same two rounds. The first
+round uses the internal assessors and is reported as an internal result. Only the second round,
+with independent assessors, can support or reject a rule. Each round has at least three assessors.
+
+Each assessor answers two questions for each finding: whether the vulnerability is likely
+exploitable, and whether it is internet-reachable. The labeling sheet shows the narrative of the
+finding and the published FedRAMP text of the rules VER-EVA-ELX, VER-EVA-EIR and VER-EVA-AIA, with
+the definitions of the terms that those rules use. The sheet shows no determination of the model,
+no rule of Table 7, no case of Table 8, no rating and no deadline. An assessor sees no label of
+another assessor. The order of the findings is set by a stable hash. The labeling sheet is
+published in full.
+
+A human label of a determination is the answer that a majority of the assessors give. A finding
+with no majority for a determination receives no human label for it and is reported as a split.
+
+### Figures and Criteria
+
+Each round reports the following for each of the two determinations.
+
+- The Fleiss kappa among the assessors.
+- The share of the labeled findings on which the determination of the model equals the human
+  label, with a 95 percent confidence interval.
+- The number of findings on which the model determines not likely exploitable, or not
+  internet-reachable, and the human label is the opposite. On such a finding the model gives a
+  longer deadline than the human label gives.
+- The number of findings on which the model determines likely exploitable, or internet-reachable,
+  and the human label is the opposite.
+- The same share and the same two counts for each case of Table 8.
+
+A round meets the acceptance criteria when all of the following hold for each of the two
+determinations.
+
+- The determination of the model equals the human label on at least 85 percent of the labeled
+  findings.
+- The model gives a longer deadline than the human label gives on at most 5 percent of the labeled
+  findings.
+
+The first round is reported against the criteria, and its result changes no rule. A first round
+that fails a criterion is reported as a failure, and the second round still runs.
+
+The rules after the change are supported when the second round meets the criteria. A second round
+that fails a criterion is reported as a failure of the rules. Each case of Table 8 in which the
+model gives a longer deadline than the human label gives on a majority of the findings of the case
+is then reported as a rule that the human labels do not support. A change to a rule after the
+study is a new version of the model.
+
+The study has two limits. The findings are written scenarios and are not sampled from scan
+results, so a share of the study set is not a rate among the findings of a deployment. A case
+holds as few as four findings, so the counts of one case describe that case and do not estimate a
+rate for it.
+
 ## Order and Reporting
 
 The studies run after the paper is released. Studies 1, 2 and 5 and Part A of Study 4 need no outside
 party. The first round of Study 3 runs when the internal assessors are engaged, and the second round
 runs when the open call has produced at least three assessors. Each round of Part B of Study 4 runs
-after the same round of Study 3, with the same assessors. Each study, each part and each round is
+after the same round of Study 3, with the same assessors. Each round of Study 6 also runs after the
+same round of Study 3, with the same assessors. Each study, each part and each round is
 reported when it completes, without waiting for the others.
 
 The data of each study are added to this repository in the form of the existing labeled sets. The fit

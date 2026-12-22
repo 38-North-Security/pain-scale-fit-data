@@ -1,0 +1,1503 @@
+{
+  "d0": "2025-03-17",
+  "d1": "2026-12-20",
+  "cutoffs": {
+    "epss_percentile": 0.95,
+    "lev_value": 0.1
+  },
+  "horizon_days": 90,
+  "vector_sources": [
+    {
+      "source": "cvssMetricV31 Primary",
+      "cves": 155807
+    },
+    {
+      "source": "cvssMetricV30 Primary",
+      "cves": 41450
+    },
+    {
+      "source": "cvssMetricV31 Secondary",
+      "cves": 141240
+    },
+    {
+      "source": "cvssMetricV30 Secondary",
+      "cves": 2459
+    },
+    {
+      "source": "no vector",
+      "cves": 109756
+    }
+  ],
+  "snapshots": [
+    {
+      "day": "2025-04-01",
+      "m2": {
+        "cves_with_epss_row": 272875,
+        "c1": 1313,
+        "c2": 13647,
+        "c3": 61818,
+        "c4": 14094,
+        "c4_and_not_c2": 641,
+        "c2_or_c4": 14288,
+        "any_of_c2_c3_c4": 71749,
+        "c3_alone": 57461,
+        "no_vector": 73098
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 12677,
+            "added_within_horizon": 8
+          },
+          {
+            "group": "C4",
+            "cves": 13109,
+            "added_within_horizon": 8
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 622,
+            "added_within_horizon": 0
+          },
+          {
+            "group": "C3",
+            "cves": 61269,
+            "added_within_horizon": 9
+          },
+          {
+            "group": "C3 alone",
+            "cves": 57407,
+            "added_within_horizon": 4
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 13299,
+            "added_within_horizon": 8
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 70706,
+            "added_within_horizon": 12
+          },
+          {
+            "group": "None",
+            "cves": 200856,
+            "added_within_horizon": 11
+          },
+          {
+            "group": "All",
+            "cves": 271562,
+            "added_within_horizon": 23
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1313,
+        "with_epss_row": 1313,
+        "c4": 985,
+        "c2": 970,
+        "c3": 549,
+        "any_of_c2_c3_c4": 1043
+      }
+    },
+    {
+      "day": "2025-05-01",
+      "m2": {
+        "cves_with_epss_row": 276877,
+        "c1": 1329,
+        "c2": 13845,
+        "c3": 62902,
+        "c4": 26319,
+        "c4_and_not_c2": 12481,
+        "c2_or_c4": 26326,
+        "any_of_c2_c3_c4": 82210,
+        "c3_alone": 55884,
+        "no_vector": 73223
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 12912,
+            "added_within_horizon": 12
+          },
+          {
+            "group": "C4",
+            "cves": 25228,
+            "added_within_horizon": 13
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 12320,
+            "added_within_horizon": 1
+          },
+          {
+            "group": "C3",
+            "cves": 62345,
+            "added_within_horizon": 16
+          },
+          {
+            "group": "C3 alone",
+            "cves": 55851,
+            "added_within_horizon": 8
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 25232,
+            "added_within_horizon": 13
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 81083,
+            "added_within_horizon": 21
+          },
+          {
+            "group": "None",
+            "cves": 194465,
+            "added_within_horizon": 6
+          },
+          {
+            "group": "All",
+            "cves": 275548,
+            "added_within_horizon": 27
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1329,
+        "with_epss_row": 1329,
+        "c4": 1091,
+        "c2": 933,
+        "c3": 557,
+        "any_of_c2_c3_c4": 1127
+      }
+    },
+    {
+      "day": "2025-06-01",
+      "m2": {
+        "cves_with_epss_row": 280851,
+        "c1": 1351,
+        "c2": 14044,
+        "c3": 64133,
+        "c4": 34430,
+        "c4_and_not_c2": 20397,
+        "c2_or_c4": 34441,
+        "any_of_c2_c3_c4": 89893,
+        "c3_alone": 55452,
+        "no_vector": 73386
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 13093,
+            "added_within_horizon": 16
+          },
+          {
+            "group": "C4",
+            "cves": 33281,
+            "added_within_horizon": 17
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 20198,
+            "added_within_horizon": 1
+          },
+          {
+            "group": "C3",
+            "cves": 63566,
+            "added_within_horizon": 15
+          },
+          {
+            "group": "C3 alone",
+            "cves": 55430,
+            "added_within_horizon": 7
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 33291,
+            "added_within_horizon": 17
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 88721,
+            "added_within_horizon": 24
+          },
+          {
+            "group": "None",
+            "cves": 190779,
+            "added_within_horizon": 5
+          },
+          {
+            "group": "All",
+            "cves": 279500,
+            "added_within_horizon": 29
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1351,
+        "with_epss_row": 1351,
+        "c4": 1149,
+        "c2": 951,
+        "c3": 567,
+        "any_of_c2_c3_c4": 1172
+      }
+    },
+    {
+      "day": "2025-07-01",
+      "m2": {
+        "cves_with_epss_row": 284576,
+        "c1": 1373,
+        "c2": 14229,
+        "c3": 65111,
+        "c4": 40693,
+        "c4_and_not_c2": 26469,
+        "c2_or_c4": 40698,
+        "any_of_c2_c3_c4": 95703,
+        "c3_alone": 55005,
+        "no_vector": 73543
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 13265,
+            "added_within_horizon": 9
+          },
+          {
+            "group": "C4",
+            "cves": 39505,
+            "added_within_horizon": 14
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 26245,
+            "added_within_horizon": 5
+          },
+          {
+            "group": "C3",
+            "cves": 64535,
+            "added_within_horizon": 12
+          },
+          {
+            "group": "C3 alone",
+            "cves": 54981,
+            "added_within_horizon": 4
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 39510,
+            "added_within_horizon": 14
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 94491,
+            "added_within_horizon": 18
+          },
+          {
+            "group": "None",
+            "cves": 188712,
+            "added_within_horizon": 4
+          },
+          {
+            "group": "All",
+            "cves": 283203,
+            "added_within_horizon": 22
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1373,
+        "with_epss_row": 1373,
+        "c4": 1188,
+        "c2": 964,
+        "c3": 576,
+        "any_of_c2_c3_c4": 1212
+      }
+    },
+    {
+      "day": "2025-08-01",
+      "m2": {
+        "cves_with_epss_row": 288362,
+        "c1": 1391,
+        "c2": 14418,
+        "c3": 66180,
+        "c4": 46244,
+        "c4_and_not_c2": 31827,
+        "c2_or_c4": 46245,
+        "any_of_c2_c3_c4": 100877,
+        "c3_alone": 54632,
+        "no_vector": 73804
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 13437,
+            "added_within_horizon": 17
+          },
+          {
+            "group": "C4",
+            "cves": 45031,
+            "added_within_horizon": 21
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 31594,
+            "added_within_horizon": 4
+          },
+          {
+            "group": "C3",
+            "cves": 65590,
+            "added_within_horizon": 14
+          },
+          {
+            "group": "C3 alone",
+            "cves": 54604,
+            "added_within_horizon": 5
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 45031,
+            "added_within_horizon": 21
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 99635,
+            "added_within_horizon": 26
+          },
+          {
+            "group": "None",
+            "cves": 187336,
+            "added_within_horizon": 7
+          },
+          {
+            "group": "All",
+            "cves": 286971,
+            "added_within_horizon": 33
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1391,
+        "with_epss_row": 1391,
+        "c4": 1213,
+        "c2": 981,
+        "c3": 590,
+        "any_of_c2_c3_c4": 1242
+      }
+    },
+    {
+      "day": "2025-09-01",
+      "m2": {
+        "cves_with_epss_row": 292020,
+        "c1": 1406,
+        "c2": 14600,
+        "c3": 67267,
+        "c4": 51181,
+        "c4_and_not_c2": 36584,
+        "c2_or_c4": 51184,
+        "any_of_c2_c3_c4": 105545,
+        "c3_alone": 54361,
+        "no_vector": 74093
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 13602,
+            "added_within_horizon": 13
+          },
+          {
+            "group": "C4",
+            "cves": 49938,
+            "added_within_horizon": 16
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 36337,
+            "added_within_horizon": 3
+          },
+          {
+            "group": "C3",
+            "cves": 66672,
+            "added_within_horizon": 15
+          },
+          {
+            "group": "C3 alone",
+            "cves": 54340,
+            "added_within_horizon": 6
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 49939,
+            "added_within_horizon": 16
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 104279,
+            "added_within_horizon": 22
+          },
+          {
+            "group": "None",
+            "cves": 186335,
+            "added_within_horizon": 9
+          },
+          {
+            "group": "All",
+            "cves": 290614,
+            "added_within_horizon": 31
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1406,
+        "with_epss_row": 1406,
+        "c4": 1243,
+        "c2": 998,
+        "c3": 595,
+        "any_of_c2_c3_c4": 1266
+      }
+    },
+    {
+      "day": "2025-10-01",
+      "m2": {
+        "cves_with_epss_row": 296495,
+        "c1": 1422,
+        "c2": 14823,
+        "c3": 68317,
+        "c4": 55754,
+        "c4_and_not_c2": 40935,
+        "c2_or_c4": 55758,
+        "any_of_c2_c3_c4": 110016,
+        "c3_alone": 54258,
+        "no_vector": 74278
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 13816,
+            "added_within_horizon": 13
+          },
+          {
+            "group": "C4",
+            "cves": 54492,
+            "added_within_horizon": 15
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 40678,
+            "added_within_horizon": 2
+          },
+          {
+            "group": "C3",
+            "cves": 67716,
+            "added_within_horizon": 17
+          },
+          {
+            "group": "C3 alone",
+            "cves": 54237,
+            "added_within_horizon": 9
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 54494,
+            "added_within_horizon": 15
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 108731,
+            "added_within_horizon": 24
+          },
+          {
+            "group": "None",
+            "cves": 186342,
+            "added_within_horizon": 10
+          },
+          {
+            "group": "All",
+            "cves": 295073,
+            "added_within_horizon": 34
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1422,
+        "with_epss_row": 1422,
+        "c4": 1262,
+        "c2": 1007,
+        "c3": 601,
+        "any_of_c2_c3_c4": 1285
+      }
+    },
+    {
+      "day": "2025-11-01",
+      "m2": {
+        "cves_with_epss_row": 300639,
+        "c1": 1453,
+        "c2": 15029,
+        "c3": 69381,
+        "c4": 60352,
+        "c4_and_not_c2": 45328,
+        "c2_or_c4": 60357,
+        "any_of_c2_c3_c4": 114556,
+        "c3_alone": 54199,
+        "no_vector": 74641
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 14004,
+            "added_within_horizon": 5
+          },
+          {
+            "group": "C4",
+            "cves": 59049,
+            "added_within_horizon": 7
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 45049,
+            "added_within_horizon": 3
+          },
+          {
+            "group": "C3",
+            "cves": 68762,
+            "added_within_horizon": 8
+          },
+          {
+            "group": "C3 alone",
+            "cves": 54180,
+            "added_within_horizon": 4
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 59053,
+            "added_within_horizon": 8
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 113233,
+            "added_within_horizon": 12
+          },
+          {
+            "group": "None",
+            "cves": 185953,
+            "added_within_horizon": 5
+          },
+          {
+            "group": "All",
+            "cves": 299186,
+            "added_within_horizon": 17
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1453,
+        "with_epss_row": 1453,
+        "c4": 1303,
+        "c2": 1025,
+        "c3": 619,
+        "any_of_c2_c3_c4": 1323
+      }
+    },
+    {
+      "day": "2025-12-01",
+      "m2": {
+        "cves_with_epss_row": 303688,
+        "c1": 1464,
+        "c2": 15181,
+        "c3": 70322,
+        "c4": 64325,
+        "c4_and_not_c2": 49149,
+        "c2_or_c4": 64330,
+        "any_of_c2_c3_c4": 118513,
+        "c3_alone": 54183,
+        "no_vector": 74882
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 14145,
+            "added_within_horizon": 10
+          },
+          {
+            "group": "C4",
+            "cves": 62998,
+            "added_within_horizon": 14
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 48857,
+            "added_within_horizon": 4
+          },
+          {
+            "group": "C3",
+            "cves": 69697,
+            "added_within_horizon": 11
+          },
+          {
+            "group": "C3 alone",
+            "cves": 54167,
+            "added_within_horizon": 2
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 63002,
+            "added_within_horizon": 14
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 117169,
+            "added_within_horizon": 16
+          },
+          {
+            "group": "None",
+            "cves": 185055,
+            "added_within_horizon": 7
+          },
+          {
+            "group": "All",
+            "cves": 302224,
+            "added_within_horizon": 23
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1464,
+        "with_epss_row": 1464,
+        "c4": 1327,
+        "c2": 1036,
+        "c3": 625,
+        "any_of_c2_c3_c4": 1344
+      }
+    },
+    {
+      "day": "2026-01-01",
+      "m2": {
+        "cves_with_epss_row": 309165,
+        "c1": 1484,
+        "c2": 15453,
+        "c3": 71718,
+        "c4": 68149,
+        "c4_and_not_c2": 52702,
+        "c2_or_c4": 68155,
+        "any_of_c2_c3_c4": 122740,
+        "c3_alone": 54585,
+        "no_vector": 75771
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 14400,
+            "added_within_horizon": 12
+          },
+          {
+            "group": "C4",
+            "cves": 66803,
+            "added_within_horizon": 16
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 52408,
+            "added_within_horizon": 4
+          },
+          {
+            "group": "C3",
+            "cves": 71083,
+            "added_within_horizon": 18
+          },
+          {
+            "group": "C3 alone",
+            "cves": 54567,
+            "added_within_horizon": 6
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 66808,
+            "added_within_horizon": 16
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 121375,
+            "added_within_horizon": 22
+          },
+          {
+            "group": "None",
+            "cves": 186306,
+            "added_within_horizon": 15
+          },
+          {
+            "group": "All",
+            "cves": 307681,
+            "added_within_horizon": 37
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1484,
+        "with_epss_row": 1484,
+        "c4": 1346,
+        "c2": 1053,
+        "c3": 635,
+        "any_of_c2_c3_c4": 1365
+      }
+    },
+    {
+      "day": "2026-02-01",
+      "m2": {
+        "cves_with_epss_row": 313496,
+        "c1": 1501,
+        "c2": 15668,
+        "c3": 73131,
+        "c4": 71783,
+        "c4_and_not_c2": 56122,
+        "c2_or_c4": 71790,
+        "any_of_c2_c3_c4": 126833,
+        "c3_alone": 55043,
+        "no_vector": 76053
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 14595,
+            "added_within_horizon": 18
+          },
+          {
+            "group": "C4",
+            "cves": 70420,
+            "added_within_horizon": 21
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 55830,
+            "added_within_horizon": 3
+          },
+          {
+            "group": "C3",
+            "cves": 72486,
+            "added_within_horizon": 22
+          },
+          {
+            "group": "C3 alone",
+            "cves": 55022,
+            "added_within_horizon": 10
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 70425,
+            "added_within_horizon": 21
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 125447,
+            "added_within_horizon": 31
+          },
+          {
+            "group": "None",
+            "cves": 186548,
+            "added_within_horizon": 18
+          },
+          {
+            "group": "All",
+            "cves": 311995,
+            "added_within_horizon": 49
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1501,
+        "with_epss_row": 1501,
+        "c4": 1363,
+        "c2": 1073,
+        "c3": 645,
+        "any_of_c2_c3_c4": 1386
+      }
+    },
+    {
+      "day": "2026-03-01",
+      "m2": {
+        "cves_with_epss_row": 318133,
+        "c1": 1529,
+        "c2": 15903,
+        "c3": 74560,
+        "c4": 75272,
+        "c4_and_not_c2": 59373,
+        "c2_or_c4": 75276,
+        "any_of_c2_c3_c4": 130896,
+        "c3_alone": 55620,
+        "no_vector": 76260
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 14814,
+            "added_within_horizon": 18
+          },
+          {
+            "group": "C4",
+            "cves": 73884,
+            "added_within_horizon": 23
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 59073,
+            "added_within_horizon": 5
+          },
+          {
+            "group": "C3",
+            "cves": 73902,
+            "added_within_horizon": 17
+          },
+          {
+            "group": "C3 alone",
+            "cves": 55599,
+            "added_within_horizon": 7
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 73887,
+            "added_within_horizon": 23
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 129486,
+            "added_within_horizon": 30
+          },
+          {
+            "group": "None",
+            "cves": 187118,
+            "added_within_horizon": 16
+          },
+          {
+            "group": "All",
+            "cves": 316604,
+            "added_within_horizon": 46
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1529,
+        "with_epss_row": 1529,
+        "c4": 1388,
+        "c2": 1089,
+        "c3": 658,
+        "any_of_c2_c3_c4": 1410
+      }
+    },
+    {
+      "day": "2026-04-01",
+      "m2": {
+        "cves_with_epss_row": 324462,
+        "c1": 1556,
+        "c2": 16215,
+        "c3": 76763,
+        "c4": 79195,
+        "c4_and_not_c2": 62990,
+        "c2_or_c4": 79205,
+        "any_of_c2_c3_c4": 136079,
+        "c3_alone": 56874,
+        "no_vector": 76387
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 15113,
+            "added_within_horizon": 14
+          },
+          {
+            "group": "C4",
+            "cves": 77782,
+            "added_within_horizon": 19
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 62675,
+            "added_within_horizon": 5
+          },
+          {
+            "group": "C3",
+            "cves": 76093,
+            "added_within_horizon": 10
+          },
+          {
+            "group": "C3 alone",
+            "cves": 56854,
+            "added_within_horizon": 4
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 77788,
+            "added_within_horizon": 19
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 134642,
+            "added_within_horizon": 23
+          },
+          {
+            "group": "None",
+            "cves": 188264,
+            "added_within_horizon": 8
+          },
+          {
+            "group": "All",
+            "cves": 322906,
+            "added_within_horizon": 31
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1556,
+        "with_epss_row": 1556,
+        "c4": 1413,
+        "c2": 1102,
+        "c3": 670,
+        "any_of_c2_c3_c4": 1437
+      }
+    },
+    {
+      "day": "2026-05-01",
+      "m2": {
+        "cves_with_epss_row": 330244,
+        "c1": 1587,
+        "c2": 16504,
+        "c3": 78696,
+        "c4": 82885,
+        "c4_and_not_c2": 66393,
+        "c2_or_c4": 82897,
+        "any_of_c2_c3_c4": 140716,
+        "c3_alone": 57819,
+        "no_vector": 76539
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 15371,
+            "added_within_horizon": 6
+          },
+          {
+            "group": "C4",
+            "cves": 81427,
+            "added_within_horizon": 10
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 66065,
+            "added_within_horizon": 4
+          },
+          {
+            "group": "C3",
+            "cves": 78015,
+            "added_within_horizon": 6
+          },
+          {
+            "group": "C3 alone",
+            "cves": 57804,
+            "added_within_horizon": 3
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 81436,
+            "added_within_horizon": 10
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 139240,
+            "added_within_horizon": 13
+          },
+          {
+            "group": "None",
+            "cves": 189417,
+            "added_within_horizon": 1
+          },
+          {
+            "group": "All",
+            "cves": 328657,
+            "added_within_horizon": 14
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1587,
+        "with_epss_row": 1587,
+        "c4": 1458,
+        "c2": 1133,
+        "c3": 681,
+        "any_of_c2_c3_c4": 1476
+      }
+    },
+    {
+      "day": "2026-06-01",
+      "m2": {
+        "cves_with_epss_row": 337264,
+        "c1": 1608,
+        "c2": 16855,
+        "c3": 80685,
+        "c4": 86897,
+        "c4_and_not_c2": 70050,
+        "c2_or_c4": 86905,
+        "any_of_c2_c3_c4": 145755,
+        "c3_alone": 58850,
+        "no_vector": 76951
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 15703,
+            "added_within_horizon": 6
+          },
+          {
+            "group": "C4",
+            "cves": 85416,
+            "added_within_horizon": 10
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 69717,
+            "added_within_horizon": 4
+          },
+          {
+            "group": "C3",
+            "cves": 79993,
+            "added_within_horizon": 14
+          },
+          {
+            "group": "C3 alone",
+            "cves": 58834,
+            "added_within_horizon": 10
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 85420,
+            "added_within_horizon": 10
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 144254,
+            "added_within_horizon": 20
+          },
+          {
+            "group": "None",
+            "cves": 191402,
+            "added_within_horizon": 4
+          },
+          {
+            "group": "All",
+            "cves": 335656,
+            "added_within_horizon": 24
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1608,
+        "with_epss_row": 1608,
+        "c4": 1481,
+        "c2": 1152,
+        "c3": 692,
+        "any_of_c2_c3_c4": 1501
+      }
+    },
+    {
+      "day": "2026-07-01",
+      "m2": {
+        "cves_with_epss_row": 345963,
+        "c1": 1631,
+        "c2": 17250,
+        "c3": 82953,
+        "c4": 93857,
+        "c4_and_not_c2": 76786,
+        "c2_or_c4": 94036,
+        "any_of_c2_c3_c4": 153205,
+        "c3_alone": 59169,
+        "no_vector": 77744
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 16017,
+            "added_within_horizon": 11
+          },
+          {
+            "group": "C4",
+            "cves": 92322,
+            "added_within_horizon": 12
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 76474,
+            "added_within_horizon": 3
+          },
+          {
+            "group": "C3",
+            "cves": 82245,
+            "added_within_horizon": 22
+          },
+          {
+            "group": "C3 alone",
+            "cves": 59159,
+            "added_within_horizon": 13
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 92491,
+            "added_within_horizon": 14
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 151650,
+            "added_within_horizon": 27
+          },
+          {
+            "group": "None",
+            "cves": 192682,
+            "added_within_horizon": 5
+          },
+          {
+            "group": "All",
+            "cves": 344332,
+            "added_within_horizon": 32
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1631,
+        "with_epss_row": 1631,
+        "c4": 1535,
+        "c2": 1233,
+        "c3": 708,
+        "any_of_c2_c3_c4": 1555
+      }
+    },
+    {
+      "day": "2026-08-01",
+      "m2": {
+        "cves_with_epss_row": 355399,
+        "c1": 1656,
+        "c2": 17739,
+        "c3": 85619,
+        "c4": 103946,
+        "c4_and_not_c2": 86248,
+        "c2_or_c4": 103987,
+        "any_of_c2_c3_c4": 163031,
+        "c3_alone": 59044,
+        "no_vector": 78301
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 16471,
+            "added_within_horizon": 12
+          },
+          {
+            "group": "C4",
+            "cves": 102358,
+            "added_within_horizon": 17
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 85921,
+            "added_within_horizon": 5
+          },
+          {
+            "group": "C3",
+            "cves": 84893,
+            "added_within_horizon": 22
+          },
+          {
+            "group": "C3 alone",
+            "cves": 59035,
+            "added_within_horizon": 12
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 102392,
+            "added_within_horizon": 17
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 161427,
+            "added_within_horizon": 29
+          },
+          {
+            "group": "None",
+            "cves": 192316,
+            "added_within_horizon": 8
+          },
+          {
+            "group": "All",
+            "cves": 353743,
+            "added_within_horizon": 37
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1656,
+        "with_epss_row": 1656,
+        "c4": 1588,
+        "c2": 1268,
+        "c3": 726,
+        "any_of_c2_c3_c4": 1604
+      }
+    },
+    {
+      "day": "2026-09-01",
+      "m2": {
+        "cves_with_epss_row": 367533,
+        "c1": 1687,
+        "c2": 18352,
+        "c3": 89208,
+        "c4": 115559,
+        "c4_and_not_c2": 97230,
+        "c2_or_c4": 115582,
+        "any_of_c2_c3_c4": 175116,
+        "c3_alone": 59534,
+        "no_vector": 79912
+      },
+      "m3": {
+        "groups": [
+          {
+            "group": "C2",
+            "cves": 17048,
+            "added_within_horizon": 7
+          },
+          {
+            "group": "C4",
+            "cves": 113930,
+            "added_within_horizon": 11
+          },
+          {
+            "group": "C4 and not C2",
+            "cves": 96899,
+            "added_within_horizon": 5
+          },
+          {
+            "group": "C3",
+            "cves": 88464,
+            "added_within_horizon": 21
+          },
+          {
+            "group": "C3 alone",
+            "cves": 59526,
+            "added_within_horizon": 15
+          },
+          {
+            "group": "C2 or C4",
+            "cves": 113947,
+            "added_within_horizon": 12
+          },
+          {
+            "group": "Any of C2, C3, C4",
+            "cves": 173473,
+            "added_within_horizon": 27
+          },
+          {
+            "group": "None",
+            "cves": 192373,
+            "added_within_horizon": 8
+          },
+          {
+            "group": "All",
+            "cves": 365846,
+            "added_within_horizon": 35
+          }
+        ]
+      },
+      "m4": {
+        "catalog_entries": 1687,
+        "with_epss_row": 1687,
+        "c4": 1629,
+        "c2": 1304,
+        "c3": 744,
+        "any_of_c2_c3_c4": 1643
+      }
+    },
+    {
+      "day": "2026-10-01",
+      "m2": {
+        "cves_with_epss_row": 382308,
+        "c1": 1730,
+        "c2": 19094,
+        "c3": 92671,
+        "c4": 126394,
+        "c4_and_not_c2": 107312,
+        "c2_or_c4": 126406,
+        "any_of_c2_c3_c4": 186476,
+        "c3_alone": 60070,
+        "no_vector": 82239
+      },
+      "m3": null,
+      "m4": {
+        "catalog_entries": 1731,
+        "with_epss_row": 1730,
+        "c4": 1644,
+        "c2": 1305,
+        "c3": 773,
+        "any_of_c2_c3_c4": 1679
+      }
+    },
+    {
+      "day": "2026-11-01",
+      "m2": {
+        "cves_with_epss_row": 399446,
+        "c1": 1765,
+        "c2": 19950,
+        "c3": 96742,
+        "c4": 136934,
+        "c4_and_not_c2": 117006,
+        "c2_or_c4": 136956,
+        "any_of_c2_c3_c4": 197834,
+        "c3_alone": 60878,
+        "no_vector": 84490
+      },
+      "m3": null,
+      "m4": {
+        "catalog_entries": 1766,
+        "with_epss_row": 1765,
+        "c4": 1679,
+        "c2": 1359,
+        "c3": 791,
+        "any_of_c2_c3_c4": 1711
+      }
+    },
+    {
+      "day": "2026-12-01",
+      "m2": {
+        "cves_with_epss_row": 416808,
+        "c1": 1810,
+        "c2": 20816,
+        "c3": 100158,
+        "c4": 147392,
+        "c4_and_not_c2": 126622,
+        "c2_or_c4": 147438,
+        "any_of_c2_c3_c4": 208875,
+        "c3_alone": 61437,
+        "no_vector": 87829
+      },
+      "m3": null,
+      "m4": {
+        "catalog_entries": 1810,
+        "with_epss_row": 1810,
+        "c4": 1714,
+        "c2": 1411,
+        "c3": 818,
+        "any_of_c2_c3_c4": 1760
+      }
+    },
+    {
+      "day": "2026-12-20",
+      "m2": {
+        "cves_with_epss_row": 431890,
+        "c1": 1861,
+        "c2": 21569,
+        "c3": 103103,
+        "c4": 153710,
+        "c4_and_not_c2": 132174,
+        "c2_or_c4": 153743,
+        "any_of_c2_c3_c4": 216309,
+        "c3_alone": 62566,
+        "no_vector": 90942
+      },
+      "m3": null,
+      "m4": {
+        "catalog_entries": 1861,
+        "with_epss_row": 1861,
+        "c4": 1756,
+        "c2": 1454,
+        "c3": 846,
+        "any_of_c2_c3_c4": 1802
+      }
+    }
+  ],
+  "m5_m2_last_snapshot": [
+    {
+      "cutoffs": {
+        "epss_percentile": 0.9,
+        "lev_value": 0.1
+      },
+      "m2": {
+        "cves_with_epss_row": 431890,
+        "c1": 1861,
+        "c2": 43131,
+        "c3": 103103,
+        "c4": 153710,
+        "c4_and_not_c2": 110768,
+        "c2_or_c4": 153899,
+        "any_of_c2_c3_c4": 216387,
+        "c3_alone": 62488,
+        "no_vector": 90942
+      }
+    },
+    {
+      "cutoffs": {
+        "epss_percentile": 0.99,
+        "lev_value": 0.1
+      },
+      "m2": {
+        "cves_with_epss_row": 431890,
+        "c1": 1861,
+        "c2": 4318,
+        "c3": 103103,
+        "c4": 153710,
+        "c4_and_not_c2": 149393,
+        "c2_or_c4": 153711,
+        "any_of_c2_c3_c4": 216301,
+        "c3_alone": 62590,
+        "no_vector": 90942
+      }
+    },
+    {
+      "cutoffs": {
+        "epss_percentile": 0.95,
+        "lev_value": 0.05
+      },
+      "m2": {
+        "cves_with_epss_row": 431890,
+        "c1": 1861,
+        "c2": 21569,
+        "c3": 103103,
+        "c4": 217152,
+        "c4_and_not_c2": 195593,
+        "c2_or_c4": 217162,
+        "any_of_c2_c3_c4": 261122,
+        "c3_alone": 43960,
+        "no_vector": 90942
+      }
+    },
+    {
+      "cutoffs": {
+        "epss_percentile": 0.95,
+        "lev_value": 0.2
+      },
+      "m2": {
+        "cves_with_epss_row": 431890,
+        "c1": 1861,
+        "c2": 21569,
+        "c3": 103103,
+        "c4": 88528,
+        "c4_and_not_c2": 67041,
+        "c2_or_c4": 88610,
+        "any_of_c2_c3_c4": 168652,
+        "c3_alone": 80042,
+        "no_vector": 90942
+      }
+    }
+  ],
+  "m6": {
+    "cves_c4_and_not_c2_on_a_snapshot_day": 142931,
+    "in_catalog_on_d1_added_after_first_such_day": 46
+  }
+}

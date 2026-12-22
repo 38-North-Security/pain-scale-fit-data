@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 )
 
@@ -27,6 +28,17 @@ func changedModelTestFits() study5Fitter {
 		return study5At(points, tr)
 	}}
 }
+
+// changedModelTestResult returns the result and the error of changedModelFit
+// on the data of the repository with changedModelTestFits. The fit runs once
+// per test binary, and each caller gets the same result and the same error.
+// Every caller reads the result. A test that changes a part of it changes a
+// copy of that part: a clone of the rows, or a copy of the amended figures
+// with their own points. A test that needs other inputs calls changedModelFit
+// itself.
+var changedModelTestResult = sync.OnceValues(func() (*changedModelResult, error) {
+	return changedModelFit(study5SheetDataDir, changedModelTestFits())
+})
 
 // changedModelOutput runs fn and returns what it prints. The output is
 // drained while fn runs: captureStdout reads only after fn returns, and an
@@ -93,7 +105,7 @@ func (w changedModelWant) check(t *testing.T, got study5Fit, n int) {
 // labels of arm 3 are the figures that the fit record already states. Under the
 // race detector the test skips the leave-one-out figures and logs the skip.
 func TestChangedModelFigures(t *testing.T) {
-	r, err := changedModelFit(study5SheetDataDir, changedModelTestFits())
+	r, err := changedModelTestResult()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -182,7 +194,7 @@ func TestChangedModelFigures(t *testing.T) {
 // the repository, and holds the five findings whose score the two changes
 // move to that list.
 func TestChangedModelAmendedFigures(t *testing.T) {
-	r, err := changedModelFit(study5SheetDataDir, changedModelTestFits())
+	r, err := changedModelTestResult()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -202,28 +214,27 @@ func TestChangedModelAmendedFigures(t *testing.T) {
 		t.Errorf("the findings whose score the two changes move:\n got %q\nwant %q", moves, wantMoves)
 	}
 
-	// Each row: model, exact and overestimates before the KEV minimum rating,
-	// the underestimated findings before it, then the same three after it.
+	// Each row: model, exact matches, overestimates and the underestimated
+	// findings. Only the second row applies the KEV minimum rating of the
+	// frozen model.
 	wantTallies := []string{
-		"frozen model 113 22 [] 107 28 []",
-		"changed model of the first fit 112 18 [G93 G94 G95 G104 G106] 107 24 [G93 G94 G95 G106]",
-		"changed model after the changes 115 19 [G104] 110 25 []",
+		"frozen model, without its KEV minimum rating 113 22 []",
+		"frozen model, with its KEV minimum rating 107 28 []",
+		"changed model of the first fit 112 18 [G93 G94 G95 G104 G106]",
+		"changed model after the changes (version 2.0) 115 19 [G104]",
 	}
 	var tallies []string
 	for _, c := range a.tallies {
-		tallies = append(tallies, fmt.Sprintf("%s %d %d %v %d %d %v",
-			c.name, c.before.exact, len(c.before.over), c.before.under, c.after.exact, len(c.after.over), c.after.under))
-		for _, n := range []changedModelCount{c.before, c.after} {
-			if got := n.exact + len(n.over) + len(n.under); got != study5FindingCount {
-				t.Errorf("%s: a tally counts %d findings, want %d", c.name, got, study5FindingCount)
-			}
+		tallies = append(tallies, fmt.Sprintf("%s %d %d %v", c.name, c.count.exact, len(c.count.over), c.count.under))
+		if got := c.count.exact + len(c.count.over) + len(c.count.under); got != study5FindingCount {
+			t.Errorf("%s: the tally counts %d findings, want %d", c.name, got, study5FindingCount)
 		}
 	}
 	if !slices.Equal(tallies, wantTallies) {
 		t.Errorf("the tallies:\n got %q\nwant %q", tallies, wantTallies)
 	}
 	wantOver := "G11 G14 G20 G36 G55 G57 G75 G77 G78 G81 G96 G99 G101 G108 G113 G116 G119 G120 G131"
-	if got := strings.Join(a.tallies[len(a.tallies)-1].before.over, " "); got != wantOver {
+	if got := strings.Join(a.tallies[len(a.tallies)-1].count.over, " "); got != wantOver {
 		t.Errorf("after the changes, overestimated findings:\n got %s\nwant %s", got, wantOver)
 	}
 
@@ -280,9 +291,10 @@ func TestChangedModelAmendedFigures(t *testing.T) {
 		"  G96   frozen disruptive   after the changes debilitating Study 5 label debilitating published disruptive ",
 		fmt.Sprintf("main set thresholds    exact %3d/%d  over   9  under   1  loss  10  LOO %6s  {0.1500, 0.3362, 0.4714}", 31, 41, study5NotAvailable),
 		"  G106  0.4286 -> 0.4762",
-		"  changed model of the first fit  before exact 112  over  18  under   5  underestimated: G93, G94, G95, G104, G106",
-		"  changed model after the changes before exact 115  over  19  under   1  underestimated: G104",
-		"  changed model after the changes after  exact 110  over  25  under   0  underestimated: none",
+		fmt.Sprintf("  %-45s exact 113  over  22  under   0  underestimated: none\n", changedModelTallyFrozen),
+		fmt.Sprintf("  %-45s exact 107  over  28  under   0  underestimated: none\n", changedModelTallyFrozenKEV),
+		fmt.Sprintf("  %-45s exact 112  over  18  under   5  underestimated: G93, G94, G95, G104, G106\n", changedModelNameChanged),
+		fmt.Sprintf("  %-45s exact 115  over  19  under   1  underestimated: G104\n", changedModelTallyAmended),
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("the output does not hold %q", want)
@@ -298,7 +310,7 @@ func TestChangedModelAmendedFigures(t *testing.T) {
 // the published panel label Minimal that the frozen model classifies Narrow,
 // and the findings with no CVSS score.
 func TestChangedModelBreakdown(t *testing.T) {
-	r, err := changedModelFit(study5SheetDataDir, changedModelTestFits())
+	r, err := changedModelTestResult()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -401,7 +413,7 @@ func TestChangedModelBreakdown(t *testing.T) {
 // an undeclared cross-tenant read declares the cross-tenant class, and when a
 // named finding is not in the labeled sets.
 func TestChangedModelBreakdownFailsClosed(t *testing.T) {
-	r, err := changedModelFit(study5SheetDataDir, changedModelTestFits())
+	r, err := changedModelTestResult()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -435,7 +447,7 @@ func TestChangedModelBreakdownFailsClosed(t *testing.T) {
 // row, when the points and the rows differ in length, and when a labeled set
 // outside the main labeled set selects no finding.
 func TestChangedModelBreakdownPairsPoints(t *testing.T) {
-	r, err := changedModelFit(study5SheetDataDir, changedModelTestFits())
+	r, err := changedModelTestResult()
 	if err != nil {
 		t.Fatal(err)
 	}

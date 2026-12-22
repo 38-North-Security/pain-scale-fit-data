@@ -1,0 +1,238 @@
+{
+  "feeds": [
+    {
+      "name": "nvd/nvdcve-2.0-2002.json.gz",
+      "size": 2192985,
+      "sha256": "f15e1ded843f02f6d506b61270d21e9afd092e19c93c4a611e34c8ebab9024a6",
+      "timestamp": "2026-11-12T03:02:58.8381505"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2003.json.gz",
+      "size": 729848,
+      "sha256": "389647fd119f24250de58bf961da2d72eed6328fd26a6aa747a12d8dbc6925df",
+      "timestamp": "2026-12-18T03:06:57.6822234"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2004.json.gz",
+      "size": 1490126,
+      "sha256": "8dbd1651a3b5e42e785732322a09daf5ccdd3fea27429221e546ca00ea2944c5",
+      "timestamp": "2026-11-25T03:03:53.5582346"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2005.json.gz",
+      "size": 2172806,
+      "sha256": "380190361c509d26704ce988756bf64281abf055920e11a98158d31b18516331",
+      "timestamp": "2026-10-21T03:05:24.5920158"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2006.json.gz",
+      "size": 3500858,
+      "sha256": "8c8bbac52d8ff5471bac1929538975d9ad3784270252654f2acfc1c92df3ee13",
+      "timestamp": "2026-12-10T03:08:24.5210669"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2007.json.gz",
+      "size": 3605971,
+      "sha256": "7eea8dc7f0a12ec0570f671fbdeb3acb727bee489abcd8522c4120c415da072e",
+      "timestamp": "2026-11-07T03:03:40.7275217"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2008.json.gz",
+      "size": 4185685,
+      "sha256": "4122419cb3a718d94c6a20f3b0a8662f702a7f7dae805e8501cbaf182e938095",
+      "timestamp": "2026-12-10T03:08:14.330073"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2009.json.gz",
+      "size": 4529552,
+      "sha256": "c63f0684a72e5799a36f3d74f96fb80897f42cddf0a5e4403bdff735e961d5de",
+      "timestamp": "2026-12-01T03:07:20.2946826"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2010.json.gz",
+      "size": 4360963,
+      "sha256": "937b8246f1811438c8b2ddf511f124a4c533c99d589b73e5e37e0b074fcd2040",
+      "timestamp": "2026-12-10T03:08:06.4259667"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2011.json.gz",
+      "size": 4277137,
+      "sha256": "a928030111c3e1e2d99aed58dbd0925fc21515ec97cd1fca8712890b33e00a8e",
+      "timestamp": "2026-12-10T03:07:56.5659302"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2012.json.gz",
+      "size": 4873249,
+      "sha256": "7aa3152fe6dc67671d0dafb7b821d6669b20b557dfc1029ae66469b55cb40d60",
+      "timestamp": "2026-12-18T03:06:22.3547523"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2013.json.gz",
+      "size": 5803616,
+      "sha256": "e5f6d68a2a14b425f5413216baf6c4e617a300af83497f8017334838419b3b56",
+      "timestamp": "2026-12-10T03:07:18.4521338"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2014.json.gz",
+      "size": 4551991,
+      "sha256": "4a6345ba35a5f13fa57c864397e52a181d22fcbd9a690bcd5e4423b7e5bcd116",
+      "timestamp": "2026-12-01T03:07:13.9160374"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2015.json.gz",
+      "size": 4214832,
+      "sha256": "f3d68da66795888050936bdc49f91381d510211e396355952c9af6886e0fcb1a",
+      "timestamp": "2026-12-10T03:07:00.2478699"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2016.json.gz",
+      "size": 5172886,
+      "sha256": "afe56c850484091412183885a4070e6a41d6b867d7793d7a7ea78dbd48d81b68",
+      "timestamp": "2026-12-19T03:05:29.1221158"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2017.json.gz",
+      "size": 7711157,
+      "sha256": "569fd76c9f08e79f85b2206052be9cb6d1e5efd9d5e98d72e5f226733d932f9c",
+      "timestamp": "2026-12-10T03:06:40.1739687"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2018.json.gz",
+      "size": 8275489,
+      "sha256": "a721820b07a4c61231ecc9ba09bc47a08888b4798082c21b1ca50670865b6720",
+      "timestamp": "2026-12-18T03:05:50.1606986"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2019.json.gz",
+      "size": 10212429,
+      "sha256": "999945864e88cdda469e2c8d120f3c6e3f790f76e9d1b159425b028385bcee0e",
+      "timestamp": "2026-12-16T03:04:31.5966263"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2020.json.gz",
+      "size": 14019986,
+      "sha256": "cf8d090cfbe5587733e9793f3f32e1e6d18aa61133b26f1293fc37e1a329281b",
+      "timestamp": "2026-12-18T03:05:25.9214392"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2021.json.gz",
+      "size": 16876496,
+      "sha256": "170af40cc442fca1353fadb4158eabe6846eb6e72182cbb0bed854b4d402c4a0",
+      "timestamp": "2026-12-19T03:04:47.4402318"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2022.json.gz",
+      "size": 18472814,
+      "sha256": "25fc2ccf3716aef2f79e8cd38b3d48bc4d166fb510313822f522e717f20b886c",
+      "timestamp": "2026-12-19T03:04:19.5608106"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2023.json.gz",
+      "size": 20341569,
+      "sha256": "2de3ab1191c6848ec10280a34f03a9a1aa0df90af373196f284618d17a76894f",
+      "timestamp": "2026-12-19T03:03:48.0129151"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2024.json.gz",
+      "size": 25233642,
+      "sha256": "811d161febf936b497520f05d3c83bffabfce85022bd104bf0d32991ebdcded5",
+      "timestamp": "2026-12-21T03:02:38.8176843"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2025.json.gz",
+      "size": 25993893,
+      "sha256": "1eff08400f20ed0eb428d79dfd46eda7593bed3b83b3f78ab4fbc28610c75268",
+      "timestamp": "2026-12-21T03:01:57.693692"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2026.json.gz",
+      "size": 57078726,
+      "sha256": "41ee0f8e11d8e46f0bd48b3569d169e8c38b916ea0a019d096840200ff3b86c4",
+      "timestamp": "2026-12-21T03:00:08.7177144"
+    }
+  ],
+  "pair_rule": "The pair of a CVE joins the first cvssMetricV40 entry, in the order of its list, that has a cvssMetricV31 entry with the same source to the first such cvssMetricV31 entry, in the order of its list, where a cvssMetricV40 entry counts when its vector holds the 11 base metrics with values of the CVSS v4.0 specification and a cvssMetricV31 entry counts when its vector holds the 8 base metrics and its cvssData states a baseScore.",
+  "impact_rule": "The CVSS v3.1 metrics C, I and A take the three values of one system: the system with more High values among its three impact metrics, the system with more Low values when the counts of High values are equal, and the vulnerable system when both counts are equal.",
+  "groups": [
+    {
+      "name": "Every pair",
+      "sources": 97,
+      "figures": {
+        "pairs": 35955,
+        "equal": 32765,
+        "abs_diff_tenths": 40465,
+        "other_band": 1587,
+        "lower_band": 787,
+        "higher_band": 800,
+        "converted_zero": 1,
+        "converted_zero_published_above_zero": 0
+      }
+    },
+    {
+      "name": "Two largest sources",
+      "sources": 2,
+      "figures": {
+        "pairs": 30061,
+        "equal": 28252,
+        "abs_diff_tenths": 25821,
+        "other_band": 1042,
+        "lower_band": 524,
+        "higher_band": 518,
+        "converted_zero": 0,
+        "converted_zero_published_above_zero": 0
+      }
+    },
+    {
+      "name": "Other sources",
+      "sources": 95,
+      "figures": {
+        "pairs": 5894,
+        "equal": 4513,
+        "abs_diff_tenths": 14644,
+        "other_band": 545,
+        "lower_band": 263,
+        "higher_band": 282,
+        "converted_zero": 1,
+        "converted_zero_published_above_zero": 0
+      }
+    }
+  ],
+  "largest": [
+    {
+      "source": "cna@vuldb.com",
+      "pairs": 15425
+    },
+    {
+      "source": "disclosure@vulncheck.com",
+      "pairs": 14636
+    }
+  ],
+  "substitute": {
+    "no_severity": 1,
+    "substitute": {
+      "pairs": 35954,
+      "equal": 4291,
+      "abs_diff_tenths": 377393,
+      "other_band": 13908,
+      "lower_band": 9465,
+      "higher_band": 4443,
+      "converted_zero": 0,
+      "converted_zero_published_above_zero": 0
+    },
+    "conversion": {
+      "pairs": 35954,
+      "equal": 32764,
+      "abs_diff_tenths": 40465,
+      "other_band": 1587,
+      "lower_band": 787,
+      "higher_band": 800,
+      "converted_zero": 0,
+      "converted_zero_published_above_zero": 0
+    }
+  },
+  "published_differs": 0,
+  "nvd": {
+    "source": "nvd@nist.gov",
+    "pairs": 1
+  }
+}

@@ -67,7 +67,7 @@ const impactBaseEPSSCutoff = 0.95
 // and Low, User Interaction None, Privileges Required and User Interaction
 // both required, the EPSS offset and the ransomware campaign offset. The
 // variants with four offsets removed add none of them. No variant applies
-// the KEV minimum rating, which acts after the thresholds.
+// the KEV minimum rating of the frozen model.
 var impactBaseSignals = []impactBaseSignal{
 	{0.5, func(_ impactBaseFinding, m map[string]string) bool { return m["PR"] == "N" }},
 	{-0.5, func(_ impactBaseFinding, m map[string]string) bool { return m["PR"] == "H" }},

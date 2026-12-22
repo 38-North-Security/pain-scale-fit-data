@@ -15,6 +15,11 @@ const usageText = `usage: pain-scale-fit fit [-out DIR] [-set golden|exposure|no
                       [-parallel N] [-max-input N] [-max-output N]
        pain-scale-fit impact-base [-out DIR]
        pain-scale-fit changed-model [-out DIR]
+       pain-scale-fit backtest [-sweep] -inputs DIR -out DIR
+       pain-scale-fit conversion -inputs DIR -out DIR
+       pain-scale-fit study5-residuals [-out DIR]
+       pain-scale-fit bootstrap [-replicates N] [-seed N] [-out DIR]
+       pain-scale-fit study4-a [-out DIR]
   fit     read <set>_vectors.json, <set>_ratings.json and the adjudication file
           from DIR (default data, so run it from the repository root), fit the
           three word thresholds and report the fit; -constrained adds the
@@ -56,9 +61,42 @@ const usageText = `usage: pain-scale-fit fit [-out DIR] [-set golden|exposure|no
           on the main labeled set and on the other labeled findings, every
           finding whose level differs between the two models, and the fit
           of score B to the panel labels of arm 3, then the same for the
-          changed model after the changes, with the three models before and
-          after the KEV minimum rating; DIR must hold the labeled sets, their
-          ratings and adjudication files and study5_ratings.json`
+          changed model after the changes, with the three models and the
+          frozen model with its KEV minimum rating; DIR must hold the
+          labeled sets, their ratings and adjudication files and
+          study5_ratings.json
+  backtest  compute the backtest of the exploitability test on public data:
+          the directory that -inputs names holds the directories epss (the
+          daily EPSS files), kev (the KEV catalog) and nvd (the NVD yearly
+          feeds), which the command reads from local files only; print the
+          measures M1 to M6 and write backtest_inputs.json,
+          backtest_kev_additions.json and backtest_snapshots.json into the
+          directory that -out names, which has no default; the command may
+          write a cache of the parsed vectors into the nvd directory; -sweep
+          also computes M7 at the LEV cutoffs 0.10 to 0.90 with the history
+          windows all, 365, 180 and 90 days and writes backtest_sweep.json
+  conversion  measure the conversion of a CVSS v4.0 base vector to a CVSS
+          v3.1 base vector by the rule of Table 6a on public data: the
+          directory that -inputs names holds the directory nvd (the NVD
+          yearly feeds), which the command reads from local files only and
+          does not write; print the figures of each group of pairs, the
+          count of the pairs whose source is the NVD, the figures of the
+          assumed-vector substitute and the diagnostic count, and write
+          conversion_measurement.json into the directory that -out names,
+          which has no default; feeds that give no pair are an error, and
+          no record is then written
+  study5-residuals  print, as Markdown tables, the residual study of the
+          fit of the changed model after the changes to the panel labels of
+          arm 3 of Study 5, and those labels by asset classification; DIR
+          must hold the inputs of the study5 command
+  bootstrap  print, as Markdown tables, the bootstrap intervals of the three
+          thresholds of three zero-underestimate fits: -replicates N
+          resamples (default 2000), drawn with replacement from the PCG
+          generator at -seed N (default 20261221); DIR must hold the inputs
+          of the study5 command
+  study4-a  print, as Markdown tables, Part A of Study 4 with its amendment
+          of 21 December 2026, the three classification-first forms
+          included; DIR must hold the inputs of the study5 command`
 
 func main() {
 	if len(os.Args) < 2 {
@@ -79,6 +117,19 @@ func main() {
 		err = cmdImpactBase(withDefaultOut(os.Args[2:]))
 	case "changed-model":
 		err = cmdChangedModel(withDefaultOut(os.Args[2:]))
+	case "backtest":
+		// No default -out: a run writes its record files, and the record in
+		// data/ is not overwritten unless -out names it.
+		err = cmdBacktest(os.Args[2:])
+	case "conversion":
+		// No default -out, for the reason of the backtest.
+		err = cmdConversion(os.Args[2:])
+	case "study5-residuals":
+		err = cmdStudy5Residuals(withDefaultOut(os.Args[2:]))
+	case "bootstrap":
+		err = cmdBootstrap(withDefaultOut(os.Args[2:]))
+	case "study4-a":
+		err = cmdStudy4A(withDefaultOut(os.Args[2:]))
 	default:
 		fmt.Fprintln(os.Stderr, usageText)
 		os.Exit(2)

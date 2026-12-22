@@ -31,9 +31,9 @@ Table 1. Candidate sources of a detectability term and the outcome of their eval
 
 | Candidate source | Outcome |
 |---|---|
-| CVSS vector components (AV, AC, PR, UI) | Attacker-side, but they describe the attack, not the discovery. The exploitability and privilege offsets already read them. |
-| EPSS score and percentile | Discoverability is an inseparable input to EPSS. The model already reads EPSS in both calculations. |
-| KEV and the ransomware campaign flag | Evidence that discovery already happened, not of how easy discovery is. This is the known-threats factor. |
+| CVSS vector components (AV, AC, PR, UI) | Attacker-side, but they describe the attack, not the discovery. The exploitability and privilege factors already carry them. They enter the CVSS base score, the exploitability test reads PR, UI and AC, and the internet-reachable determination reads AV and UI. |
+| EPSS score and percentile | Discoverability is an inseparable input to EPSS. The model already reads the EPSS percentile, as a condition of the exploitability test in the deadline calculation. |
+| KEV and the ransomware campaign flag | Evidence that discovery already happened, not of how easy discovery is. KEV membership is the known-threats factor. The model does not read the flag. |
 | Internet reachability and exposure tier | A precondition for discovery, not awareness of the specific vulnerability. This is the reachability factor. |
 | External attack-surface observation (internet-wide scanning of the estate) | Attacker-side and substantially independent of the scored factors. Not used by the model. |
 | The provider's own scanner telemetry | Defender-side by definition, so excluded. |
@@ -65,21 +65,27 @@ Table 2. The parts of attacker awareness and the factor that carries each.
 
 | Part of attacker awareness | Carried by |
 |---|---|
-| Discovery by internet probing or scanning | Reachability: the exposure-tier offset and the internet-reachable column of the deadline matrix |
-| Awareness through public disclosure, exploit publication and discussion | Exploitability: the EPSS offset, because the EPSS inputs include exploit publication and public discussion |
-| Awareness of active, publicly cataloged exploitation | Known threats: the KEV minimum rating and the ransomware campaign offset |
+| Discovery by internet probing or scanning | Reachability: the internet-reachable determination, which selects the internet-reachable column of the deadline matrix |
+| Awareness through public disclosure, exploit publication and discussion | Exploitability: the EPSS percentile condition of the exploitability test, because the EPSS inputs include exploit publication and public discussion |
+| Awareness of active, publicly cataloged exploitation | Known threats: the KEV listing and the exploitation record, each a condition of the exploitability test |
 | Targeted reconnaissance of the estate of one provider | Not carried. It needs attack-surface observation data mapped to assets. |
 
+The CVSS vector metrics describe the attack and not its discovery, and the exploitability and
+privilege factors carry them (Table 1). In the model, the reachability, exploitability and
+known-threats factors affect the deadline and not the rating. The privilege factor has its effect
+through the CVSS base score and the exploitability test (Section 6.3 of the white paper).
+
 A separate detectability term built from the CVSS vector, EPSS, KEV or the exposure tier would
-score the same evidence twice. Criticality, privilege, proximate vulnerabilities and prevalence
-read nothing about discovery, so they cannot overlap.
+score the same evidence twice. Criticality, proximate vulnerabilities and prevalence read nothing
+about discovery, so they cannot overlap.
 
 ## Comparison With Public Frameworks
 
 - CVSS: Attack Vector and Attack Complexity are preconditions of the attack. CVSS has no metric for
   how likely an attacker is to find the vulnerability.
 - SSVC: System Exposure is the analogue of the exposure tiers. The Exploitation decision point
-  handles attacker awareness only through observed evidence, as the known-threats factor does. SSVC
+  handles attacker awareness only through observed evidence, as the known-threats factor does, and
+  the model reads the Exploitation value active that CISA records as an exploitation record. SSVC
   does not score discoverability as a likelihood.
 - EPSS: it combines publicity and exploit availability into one exploitation probability.
   Discoverability is inside it and cannot be separated.
@@ -93,8 +99,9 @@ read nothing about discovery, so they cannot overlap.
 2. The overlap analysis is qualitative. No correlation study supports the judgment that a source
    repeats an existing factor. The judgment rests on what each source measures by definition.
 3. The survey covers the sources available or known when it was done.
-4. No term exists, so no fit evidence exists in either direction. A detectability term would need
-   a panel round and a refit before it changed a score.
+4. No term exists, so no fit evidence exists in either direction. A detectability term would be a
+   new input, and a new input is a new major version of the model (Section 2.6 of the white
+   paper). Its value would stay zero until a study with an independent reference set it.
 
 The decision is reopened, and the survey is done again, when any of the following occurs:
 

@@ -1,0 +1,4642 @@
+{
+  "files": [
+    {
+      "name": "epss/epss_scores-2025-03-17.csv.gz",
+      "size": 1809444,
+      "sha256": "80371273585efe8366ff50db4b7213e99e29a0759c582727418a000f403a9f58",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-18.csv.gz",
+      "size": 1810014,
+      "sha256": "703ae91b603febb730e0291bf6646ef37e97f7e1a656c52e8e381a60c7c72f2f",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-19.csv.gz",
+      "size": 1816291,
+      "sha256": "5a7c15aec687a86609b7b8362a3e28a8da81ea57ada961561bd87d41d3c6ae0a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-20.csv.gz",
+      "size": 1814239,
+      "sha256": "e1ccec7a300b2279806d60424374fda0f2244fc2ac33afcb282b3e72647065ac",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-21.csv.gz",
+      "size": 1814992,
+      "sha256": "24719bbbc941e483a1a7dafe24123d7dc7066154d63bd8d41131825eb8386071",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-22.csv.gz",
+      "size": 1815681,
+      "sha256": "fced38463bf69f6e27667bfca4fb5be19476e348118cedaef7eb7b90d6e17916",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-23.csv.gz",
+      "size": 1835047,
+      "sha256": "c601b91945f46f39f5554666934935f1f41732cb50fbc10ab6d8ee703bb0f851",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-24.csv.gz",
+      "size": 1817385,
+      "sha256": "2b1493641778ba351534c70454c5a09ca4417c91d6b166a0dc90abed995c5c57",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-25.csv.gz",
+      "size": 1819515,
+      "sha256": "7b8c74dcd326963a77e8e314fed687c22f75df41b2dd714f5c188efc3ab52654",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-26.csv.gz",
+      "size": 1820073,
+      "sha256": "6d79ea8ffd5fdcc797a1ef3f87309d167de4c5c74d9133e4daf1df31dfea37ba",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-27.csv.gz",
+      "size": 1826578,
+      "sha256": "aa40b53d9fe70eabf9822b08a5d756d68a68ca4ec4fef148c266262a1db3ba0d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-28.csv.gz",
+      "size": 1823352,
+      "sha256": "cbcedd7bdaf0d08552ab95f3dda5ac638fdd21fecc541adec78fd960b8121877",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-29.csv.gz",
+      "size": 1902715,
+      "sha256": "ad188f86e328f876f8ecfc3d854ebb5f13e68896f65dbda305c9c3e7c049ed50",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-30.csv.gz",
+      "size": 1823332,
+      "sha256": "c44a1033650692691b1c9e6c3266d616430064fc5d5991c3f969a3ed1dddd9b6",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-03-31.csv.gz",
+      "size": 1824782,
+      "sha256": "6e21e8b96ec31bd33cd911aa55c3003be152e6cc2163548f790c3edac36e9d95",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-03-31T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-01.csv.gz",
+      "size": 1825748,
+      "sha256": "87d6744e6bc7b5e3b05095d60d69e3f01a475dcf7cd1f02bdc1f1562535a9530",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-02.csv.gz",
+      "size": 1828636,
+      "sha256": "04f2dfb6978c930c3fe7ae22243a083977d2ecfeae7e213c255da557f67360d3",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-03.csv.gz",
+      "size": 1828815,
+      "sha256": "9795a9ae30d07a89c83e46882a5974c8bb1374135aa18adedfe1e5bcc6ef6633",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-04.csv.gz",
+      "size": 1829877,
+      "sha256": "c2c8a98c2014edaceccba2f95ee3ec3182e6fe1b5b9887dfd3ec8d19f94951d9",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-05.csv.gz",
+      "size": 1831492,
+      "sha256": "6744fd7ddfbf8429f313a3389de65aa95398a08cf16aca2070156c51eaa012ca",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-06.csv.gz",
+      "size": 1831707,
+      "sha256": "fe08eebd86d460a17462329fa2379a4f1aab33d540604542193ea4c8bb4da6f7",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-07.csv.gz",
+      "size": 1831938,
+      "sha256": "d95381210d9139bc9bad24e2d26d5b9feb154e4c42b9ba174f2462670010d7da",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-08.csv.gz",
+      "size": 1832734,
+      "sha256": "51f4a96e049407ae58a51af3b7c9d6a8774a66e09fa967342f4f12c176d422ec",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-09.csv.gz",
+      "size": 1835092,
+      "sha256": "c7047797c21bf42e9073a46793e3c8c1a10aec450b8614a1ffbb99c0b213ffb4",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-10.csv.gz",
+      "size": 1835876,
+      "sha256": "fa6c3b583c3ade03d1a6923acac3b3a4e2b18a289d5b152ed4747d55475e5ca2",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-11.csv.gz",
+      "size": 1837468,
+      "sha256": "9f7167264b5be2550aba93acdab0d2696383156eed305bec3e6ecf84d9cb6fed",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-12.csv.gz",
+      "size": 1837310,
+      "sha256": "998a9a4b4255f1881e120eb8c0f98617abc7f6aefe85e5f013eafb1be22fdb65",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-13.csv.gz",
+      "size": 1837524,
+      "sha256": "f0799035a5db08fd8ef2e47d183fb0e5cee11b5fd3ee7b1b61fe35b794cc8b5b",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-14.csv.gz",
+      "size": 1838582,
+      "sha256": "82367deb16464a835c11cef444efbcf75fc3d2195736cd7d01cd1694ee94bbc1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-15.csv.gz",
+      "size": 1841435,
+      "sha256": "3f6f38e20186ccae857aa4ada43acf9ca0669af371a5f44a3b2e086576551085",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-16.csv.gz",
+      "size": 1842655,
+      "sha256": "6fcd576f479b88f27cff337e2ba7b5b374346e62b79612bef862c3e62622958d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-17.csv.gz",
+      "size": 1843916,
+      "sha256": "94fb2305be2c0c34d6825611b83c701a37aec0c14942d6fbcc3b9714003bcd21",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-18.csv.gz",
+      "size": 1846380,
+      "sha256": "226196b6dcbbc690f33f0168126a69410cd986b224f158ffab72a904a6525a0a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-19.csv.gz",
+      "size": 1846084,
+      "sha256": "18a161734ed4225231f797811fb922da3da67d59017478f59c49fd9a9328af73",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-20.csv.gz",
+      "size": 1846508,
+      "sha256": "f181e0bbbad1577376ca52f058f9e2f9e65db54cb904e745d3684f57b352f327",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-21.csv.gz",
+      "size": 1847256,
+      "sha256": "94bbcfbd574971fa300d6bff03508f65169b6d2e6498ef021d9e410b990eebb3",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-22.csv.gz",
+      "size": 1847150,
+      "sha256": "7e80b9daa9276e8df18ed15a46ff2b063ab8400c0038ffe95cf7121823fe924f",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-23.csv.gz",
+      "size": 1848042,
+      "sha256": "c196bcb604621a6295af75459d2735746d84f32d176b328112c9cc658f9f65ff",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-24.csv.gz",
+      "size": 1848904,
+      "sha256": "892665cb77841332a827126d2dc8b6ad40e1fb6220ca1228f2e2c835c216a965",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-25.csv.gz",
+      "size": 1850226,
+      "sha256": "83214a292301f8064e69284cd9f2cd301459779eb1f03013720828cf202a7d7a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-26.csv.gz",
+      "size": 1850469,
+      "sha256": "63a90a26c6ae340db5f13c4727d40e7d5b8e4f03be7cf7e397898f70898dc84e",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-27.csv.gz",
+      "size": 1851194,
+      "sha256": "82452397ce7369da3599063a8089475c068995098d811f731745ee5ee10433a3",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-28.csv.gz",
+      "size": 1851002,
+      "sha256": "c03fa25e9c50abcf3962bf6d874cd8632b678d88293bae80b718d3248f7cebc3",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-29.csv.gz",
+      "size": 1851944,
+      "sha256": "d075cfe6455aefca88151e6e3fc3d0267004170115672975cef8708bbd31d0d0",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-04-30.csv.gz",
+      "size": 1852429,
+      "sha256": "308947299fee5caed5129f5fda42d9235579e50e4fe4d43aa8763e1b108f95a7",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-04-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-01.csv.gz",
+      "size": 1851185,
+      "sha256": "bc55b5f3f066e5b1a83538e748390b317e001eea2cede5e1aad8f96710b77c3e",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-02.csv.gz",
+      "size": 1852121,
+      "sha256": "b6584d31d5c57f6cf01aa134871a1b69f88cb901005f9842b9422b03c4585ac7",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-03.csv.gz",
+      "size": 1852668,
+      "sha256": "fa698563002075488cce858cd387b3f9c4217d566c2b42289212dba9232dfafd",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-04.csv.gz",
+      "size": 1855931,
+      "sha256": "317e931c6f6ed3db729bfeefd92ce02b9588f30e18cafa4621049db23604615c",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-05.csv.gz",
+      "size": 1856156,
+      "sha256": "1113e13aecb9886386e27ce55ff7a57f4d3d5f09fe40db3eefb25cd0d2a4a608",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-06.csv.gz",
+      "size": 1856853,
+      "sha256": "2b1f8ee473c5147815f51da0c89df786e3fabf96316507689cb9ca8a3108de57",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-07.csv.gz",
+      "size": 1858392,
+      "sha256": "0fb630acba440da0ac7d6b58507bf5cb529af6cf3e6f4aadd2fcebe927393f07",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-08.csv.gz",
+      "size": 1859424,
+      "sha256": "8e5232670a6f24dc4ec18eb67a038a204db5ffec0c08ef617d4f198b3021f86c",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-09.csv.gz",
+      "size": 1861650,
+      "sha256": "1b7035a25b7391a74329f668e5704bffca35c2e67582df3c6e874f288a3d06ce",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-10.csv.gz",
+      "size": 1861587,
+      "sha256": "7bc695456391408a42ba787930cb2779161aa7b737175f836980ef9383bce107",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-11.csv.gz",
+      "size": 1860596,
+      "sha256": "e6304b41ed7d125155bd2fa53451bb7f46cabad7d0f300d862333d989f3cac21",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-12.csv.gz",
+      "size": 1861426,
+      "sha256": "4553f1f74196e0c6d9290028bddff23796a858f67afc9e7420881de3ad166ffe",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-13.csv.gz",
+      "size": 1862943,
+      "sha256": "2c085f01c72ff43b1992390f4abeb1523fbeec4ade33812a3c33d40f60c4ec79",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-14.csv.gz",
+      "size": 1864766,
+      "sha256": "ad855607a572d42386a65529494f23617ffc2b99c73c6741d8dca9f42d3d1ffd",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-15.csv.gz",
+      "size": 1866403,
+      "sha256": "8d4991ffbbaf846d9f8a9eaf60926176edda606053c232311911f34532bcaa4a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-16.csv.gz",
+      "size": 1868102,
+      "sha256": "216c6d27e3672893e463cdf588b7d8bf0a25f2e1632d7c88204595189ac4efce",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-17.csv.gz",
+      "size": 1868575,
+      "sha256": "a9cffa6e4d638456ce02cc794d691758377bac9a170f9210527d0010846dc75e",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-18.csv.gz",
+      "size": 1869207,
+      "sha256": "9a5f207e132256d14f0074614d1f0c55a6a4f51f86a1af5898777e1d3064c170",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-19.csv.gz",
+      "size": 1869508,
+      "sha256": "6595cf41342510b282ac87e02c7ea3a39b174e1b50782281466a097c44b5125e",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-20.csv.gz",
+      "size": 1871179,
+      "sha256": "2d34c3cb919eac09c037d9f2d1158b526aee0749cb82388629a6434915f2a6ce",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-21.csv.gz",
+      "size": 1871120,
+      "sha256": "fb1ebe8008c1bc01de3291ceb73381429b5361cd9f35eff110b7d869148f7814",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-22.csv.gz",
+      "size": 1871967,
+      "sha256": "79f45c4e99e11b09152044895a9b3aa2c4e42f7a2624f1177eaa55082aa2c920",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-23.csv.gz",
+      "size": 1872984,
+      "sha256": "d989e13d27ae3ca0349af3bd417b8e29a3e7c6030ebfd7a43642861a1f1d4442",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-24.csv.gz",
+      "size": 1874092,
+      "sha256": "507c5da54fbcfd96eb9f5f38085eaaa623090a6cb9bd8bbf40387d729957afd6",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-25.csv.gz",
+      "size": 1873585,
+      "sha256": "8b85a959e4320b24af5b4abc16c35dfa74f84963beab40ebf8bf87d4c4944c39",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-26.csv.gz",
+      "size": 1874675,
+      "sha256": "c3ca12d2a0757a99069c9eaa2a4433d0590a25d4bd1c1840a600cfea4a13bbb3",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-27.csv.gz",
+      "size": 1874727,
+      "sha256": "9a4c853dc4d089667bb5ada454d7f51b53e75670cedcdaa6406d1224fd42387f",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-28.csv.gz",
+      "size": 1874870,
+      "sha256": "6e35212ea1e438578ca8e367f96943b3a5006bff2f760c26e0aeb43ca6849004",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-29.csv.gz",
+      "size": 1875930,
+      "sha256": "ba571ac9f41fa925b6f168970055cc2fefa29c38723fa9643fe4c6cb00f66375",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-30.csv.gz",
+      "size": 1876391,
+      "sha256": "f56f4994194b098acc3c834041ca8b6c057136504faad9b40f2cebf5460bd92f",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-05-31.csv.gz",
+      "size": 1877057,
+      "sha256": "c71bda1fb2777f128b888f2d88e351a10c80dfcb3596738ce5285d971a22c92e",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-05-31T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-01.csv.gz",
+      "size": 1874754,
+      "sha256": "72f56f8b47737e0a57ae5416b4065eb78c58090bdcb494042b25f3351738a4e3",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-02.csv.gz",
+      "size": 1875085,
+      "sha256": "91a486200cde1f9c1eecc684ff715d41f565eddfefd39fd91977413e39c13495",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-03.csv.gz",
+      "size": 1877063,
+      "sha256": "5f35d5ec5260a3b554f05e9f973262b961dd80ae196118d3ca95751a44007c5f",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-04.csv.gz",
+      "size": 1879843,
+      "sha256": "14a07a6fdb056358049402b20392ea2652ec20665bc23b8aed0cdbaeef8bf89f",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-05.csv.gz",
+      "size": 1881133,
+      "sha256": "a6d759b95a53f203160162f8f87764903a3686e031fdceb3756fea8703b0422b",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-06.csv.gz",
+      "size": 1882002,
+      "sha256": "1f3b460ba77dd54cb9326272d98af4b92ca1a643b4d4396e4c417857eb507bdf",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-07.csv.gz",
+      "size": 1883723,
+      "sha256": "e9e6ab2ca037e98cdc7e500d8df4850310b6dcde34a99f4605df9b84bfffc9e1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-08.csv.gz",
+      "size": 1883296,
+      "sha256": "ee0066127717c807896ed0304c59a52c79c3ab274de85c68f15e253bff93e556",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-09.csv.gz",
+      "size": 1883190,
+      "sha256": "2c45422140f09fcdeac060b8335c1f2ecf9884ad47e6fa71c19f6befb9050e42",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-10.csv.gz",
+      "size": 1884133,
+      "sha256": "65c99928eac5333969757b4f80cc496ba6259f6b109d068d7f9852e0cec5ccae",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-11.csv.gz",
+      "size": 1886726,
+      "sha256": "91f0fd4c55f420314ec8c0872e4b4a8fbf812ee76443f62e3c44a67010216669",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-12.csv.gz",
+      "size": 1887270,
+      "sha256": "8509ac2c8c025559478d4d9606f093baf7677725e5768923261cbec4aa6c7074",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-13.csv.gz",
+      "size": 1887551,
+      "sha256": "a22715084209f0d173d3fa745854324a4b3d39880735bdf515cb3331d31df124",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-14.csv.gz",
+      "size": 1888765,
+      "sha256": "7f707eacc65da80bbd4d9d53cc81d082e9dee49cdca78e40b0543f7958cd1e5e",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-15.csv.gz",
+      "size": 1889400,
+      "sha256": "c2bd39594947dfe6dea69d19cd918d20e010dc4f238325c54fc2ca59f446a7f9",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-16.csv.gz",
+      "size": 1889100,
+      "sha256": "4e7389518713d82f4c23690a742b8b61cad4aad5a440482c5097da911d833430",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-17.csv.gz",
+      "size": 1890433,
+      "sha256": "fdac5f2a2af1c0b0f906814158e95b2348d2ccdf04a82acda9937dda9c897479",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-18.csv.gz",
+      "size": 1892642,
+      "sha256": "0b47755720fa5c9d46113459c226d320f02d2b226d27efc106fc82c888368c0f",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-19.csv.gz",
+      "size": 1892492,
+      "sha256": "c2df03bfd21b50b45d3031139c48164dbc6a93f3d8b1f4e2ff6fcad0440a3786",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-20.csv.gz",
+      "size": 1893275,
+      "sha256": "b89f71fdd4763951ac4783b1e894a19b6bbf3ad526006b9e4ffb2efbabf7f4a6",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-21.csv.gz",
+      "size": 1895175,
+      "sha256": "94a7cbb2fc2425859123a995a1d12e52fb40774faea6aabc5c96ec8b42023f01",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-22.csv.gz",
+      "size": 1895422,
+      "sha256": "a19ecad2bee8f1697da09afc1a6e6a32dcdb9c0a23e64dbc40d779bdff92013d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-23.csv.gz",
+      "size": 1894985,
+      "sha256": "bafcd5997535f02c26bfddb251b7837620d2ea7b59f5fa515ff473baf6d1f878",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-24.csv.gz",
+      "size": 1895695,
+      "sha256": "e7eef3a8a43555814f806a49756db5a96c2392466ea75586769bc25f6d8abbcd",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-25.csv.gz",
+      "size": 1896536,
+      "sha256": "1c1148b061dd33e0bdef8b1e9af5ac69e65fef3800e1a3d6e7e1e418fe1298dd",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-26.csv.gz",
+      "size": 1896922,
+      "sha256": "5b4727a7f6f9f834a51cb25d1f1fa90fef6c6965cfcf72af3821da58d8df89ea",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-27.csv.gz",
+      "size": 1899664,
+      "sha256": "f557a66ea007d6866b57596e24e7057daa5abf392b86fcc4f29426d463fa66da",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-28.csv.gz",
+      "size": 1899078,
+      "sha256": "e3978f82395023c9913b8873dbf666d9cb4b0bb87d8ef30a0518b765ceb9ef24",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-29.csv.gz",
+      "size": 1899749,
+      "sha256": "45a9b5f0753c68de03bf1173b58bd412e0a0fb3edc25084b685b75b04837f876",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-06-30.csv.gz",
+      "size": 1900596,
+      "sha256": "5ddb8c384063f841e44014e9b1a08657e67ed3696a303d45b7f6975b5ed8df31",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-06-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-01.csv.gz",
+      "size": 1899113,
+      "sha256": "fc9ffea6438f0ab87a337b45884330c899ac36313cd80c44a8632876d93966a9",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-02.csv.gz",
+      "size": 1899483,
+      "sha256": "40df1a7a719e65532e1208b623691629f3077aeaae7704168d9c3bac01458531",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-03.csv.gz",
+      "size": 1900125,
+      "sha256": "c87e10e6d48e59facfa9b90b148e4db7fdda97522e46762d4ea8581cf4fdc868",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-04.csv.gz",
+      "size": 1903451,
+      "sha256": "8fc2ee097ef18105659e66f2ce960d1c6ba78a065f6b908f8cb969fcfc9727d1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-05.csv.gz",
+      "size": 1903468,
+      "sha256": "bf029413c5a8d0fdd5e00cbbaf53cef5e5609c1ae54b6ea13ffa1ba505f60a36",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-06.csv.gz",
+      "size": 1904118,
+      "sha256": "f20538f9cdcaad497fbb8166328476fce7e5a9a902d0d3f2f32408c30c65c57a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-07.csv.gz",
+      "size": 1904544,
+      "sha256": "2cc1328f1676568801fea92190ab2e406fb09d62b6eb3bec737347c33a3ab524",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-08.csv.gz",
+      "size": 1905595,
+      "sha256": "52845b85be392fd03459f18f694c51541ffac1264029b9ace849aa0ad792ea65",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-09.csv.gz",
+      "size": 1907081,
+      "sha256": "8816da861582759c14b32c68fb55490901058890fc6f63c08503b8c49eb8f260",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-10.csv.gz",
+      "size": 1909443,
+      "sha256": "95241634a82ad901ea63f78b404d36a64c442592179d13874810a7fa9eecfae2",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-11.csv.gz",
+      "size": 1909680,
+      "sha256": "748ec2aa38b3442bbb641d884323bfa489d1a1b8b3126536ef0e96d2e9151659",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-12.csv.gz",
+      "size": 1910717,
+      "sha256": "bcf8797186762ae770d5667176c9b6ba280991e364805333a08b7635c0503199",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-13.csv.gz",
+      "size": 1911448,
+      "sha256": "5d3267bb7bc228fd1b99cad21dfe0f056822c830eb70a659d573de4c3383f462",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-14.csv.gz",
+      "size": 1911690,
+      "sha256": "a0f12d74ea91734689e1a7c60050ec3ea3302e3d33099fc05e638d34d9a70d82",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-15.csv.gz",
+      "size": 1912908,
+      "sha256": "3dca23a9c4f8276fa795c9df8fb54863403f70acd78b5a9f2307cc9c379e28ea",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-16.csv.gz",
+      "size": 1914816,
+      "sha256": "7a87b358c076d474b987ae8385b606712cab3e978ed252269ea050514457798a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-17.csv.gz",
+      "size": 1914869,
+      "sha256": "7b86956eb6d1107b71d4156dbd311708a02fb4823caf05ad4c6696e6cbea4a71",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-18.csv.gz",
+      "size": 1916092,
+      "sha256": "a57e34c96af0399918ea7d3673a27e52d8d4f633618d53140e420a1846717cca",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-19.csv.gz",
+      "size": 1916540,
+      "sha256": "33929e5542a6c38a7681034201d3147340acf6d3de8246371ac15de4bc42ad6d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-20.csv.gz",
+      "size": 1917145,
+      "sha256": "fc0c3d5ef0789d4d08c98655b83b714581d80ca3e68a394bf330e4298fb174ad",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-21.csv.gz",
+      "size": 1917729,
+      "sha256": "edbd774a465053e3f66bbf94fbdc00a4fd3ba2dcc8ce787321f80e351cdc3c55",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-22.csv.gz",
+      "size": 1917867,
+      "sha256": "184d712d8a7c28396d446043a5f966f64b90d4f1b21ba7e8e851e7a1c9a6f364",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-23.csv.gz",
+      "size": 1920049,
+      "sha256": "792427b174ac91a9d54133861c32079cc6b5d7a86fedc2c071ca54395f3b18c8",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-24.csv.gz",
+      "size": 1919974,
+      "sha256": "a1011d576a0fcf9c285d8fecc5d4df6986a25584c964d45dc393dd5cc0c8d4f8",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-25.csv.gz",
+      "size": 1920474,
+      "sha256": "517702ece450113a579c30d7b15e66577770c10f1f59838849e96e24201107c6",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-26.csv.gz",
+      "size": 1922213,
+      "sha256": "32864785db774bad65f10aafca79718ec9d48c15a361d102eaf82fe2ae066c1e",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-27.csv.gz",
+      "size": 1922121,
+      "sha256": "167b9732e08cd6da63ae0f26d419e2c5283deefc3fba20689a5df109ee419f9c",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-28.csv.gz",
+      "size": 1922625,
+      "sha256": "1d5ea252e0ebd0e2561ed4b00823c70b694504dce6ca167f5eb73bac2877aa6d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-29.csv.gz",
+      "size": 1923539,
+      "sha256": "d494ca9ff21bfaadfc4ca2696b97d95526af2d2565c14c84d0f87028f3a3f612",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-30.csv.gz",
+      "size": 1923176,
+      "sha256": "c2a623c1ac843e22d939f047f28dc0eb9ba6ccb993cfc445152513523b42d56d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-07-31.csv.gz",
+      "size": 1924059,
+      "sha256": "b45de0d1bddb4286b0b7b9d40ae362bda9cdb5e7367097cbbe38bd942aaa4867",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-07-31T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-01.csv.gz",
+      "size": 1921796,
+      "sha256": "8631f94569e7bad03e6bd1da7d393a7a030b0b2c39dcdcfadd85a051dc751eb0",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-02.csv.gz",
+      "size": 1922843,
+      "sha256": "25a5029240088f6830ee34a50ba471c6cec28ff8c0ef94964dc690141beb7cc6",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-03.csv.gz",
+      "size": 1923829,
+      "sha256": "83e41a599092f9a66ec958addbdda2cffcd37825a838ae025086287cf1609925",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-04.csv.gz",
+      "size": 1926351,
+      "sha256": "a074ee6c2bfc9a8ab838562308b546ddae17f8fc49be3c6622631cc75145c57a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-05.csv.gz",
+      "size": 1927742,
+      "sha256": "700103dce6bf061f90a357e827f5e54120aca209273f0c533de13f043665e2b2",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-06.csv.gz",
+      "size": 1929035,
+      "sha256": "e59c42eeb8bcf58186803a72eb22c9f4aa80fb0ef2e7898c1da470b2b468bac5",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-07.csv.gz",
+      "size": 1929611,
+      "sha256": "7de0c9e33d19b7a0b2fba6dfd81f2061ddb64a82e804fbdf80b184f56614d402",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-08.csv.gz",
+      "size": 1929866,
+      "sha256": "065f6791837252c396dae2e70d1ac968f16608c31fbb8e03cce674051975dc60",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-09.csv.gz",
+      "size": 1931016,
+      "sha256": "39c3cc65f8331667f0d305e0db13e7c2e986c34b041ea0274c99760bae99833c",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-10.csv.gz",
+      "size": 1931514,
+      "sha256": "2fe88460ad22a012c7f830407eb2a026f8955bf41c6eca61bbebcf4cdc0ff105",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-11.csv.gz",
+      "size": 1931939,
+      "sha256": "beb835cc090bc7eff2d0a6ad8bc20070086b8b2eedc5d6e2d875e1fd6b39e983",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-12.csv.gz",
+      "size": 1932374,
+      "sha256": "b019a40d0b2488dc2cd71847490f80683c5505c64a343e0c56d79ecc622f5544",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-13.csv.gz",
+      "size": 1934594,
+      "sha256": "6b427bd8690e5fe309e10d64dd6acdb7cccbb75c7635813eac1635d628f5d7d1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-14.csv.gz",
+      "size": 1936217,
+      "sha256": "1a4bfcfb67f0f4a4aa8e5f3b3ca80ecce9f0829f4d1046b6dbec9758eb6685e9",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-15.csv.gz",
+      "size": 1937296,
+      "sha256": "3ebfc6f21d1071286e81a1036c956e985edc14a847c3dce6244e86f08c627c0d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-16.csv.gz",
+      "size": 1938123,
+      "sha256": "9d52275126166b234bbd99cc1c8393373054e18f8be6be6f0679cf98858498b8",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-17.csv.gz",
+      "size": 1938653,
+      "sha256": "8e2e3336d8e1828d459cff475e395e2ace94ff96f0a88638cad740a89f1f2f47",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-18.csv.gz",
+      "size": 1938784,
+      "sha256": "fbfaf578f0840ed8ee0c0623e03837251e9b404fec5a5395f7be9bd5fde41a4d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-19.csv.gz",
+      "size": 1939987,
+      "sha256": "d76f90d1ec623521b9e248502cddacc863201476bd17b055f11ec526896ff2f2",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-20.csv.gz",
+      "size": 1940740,
+      "sha256": "5968ca2bb206e9f4a71e9ebfb7c589c99857558d51fad8739fbef916ffdcf587",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-21.csv.gz",
+      "size": 1941612,
+      "sha256": "53ddbdf921266e681125b3ca4d83d8e1a7c3262a03f25c5d8616c6b913663577",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-22.csv.gz",
+      "size": 1942362,
+      "sha256": "9ba6285ffb44666b0a7b10278caf6faf023af9ef80ddc656528d3553e1e3b62d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-23.csv.gz",
+      "size": 1943978,
+      "sha256": "ef977c22a77b5626d014f5c358ad08960f7b1ceb6f7a4bda5fe3d7c2faf6c674",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-24.csv.gz",
+      "size": 1944810,
+      "sha256": "51c0ff003c4b00708b5b8f1b2d50b469d26f1d305e17b0eb1c400b4914c2fa89",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-25.csv.gz",
+      "size": 1944808,
+      "sha256": "30f0d09293099483da37648b6ff5b72e9b6ae3e62cdc5b7e045bd906b568778e",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-26.csv.gz",
+      "size": 1946055,
+      "sha256": "37e93e3f5b62b49c5fa38919f74ece2c9e56dbcab330460c6c8bcfc9bdcf47d0",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-27.csv.gz",
+      "size": 1947025,
+      "sha256": "b14f2e1e71248639127adf6e195c8829ea08f9a2a47dfb9d40ad4e57db5d15c1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-28.csv.gz",
+      "size": 1947232,
+      "sha256": "90c223da49a68741826f64529aae0e1eae29ac98dedcb4cad69decd1051bf283",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-29.csv.gz",
+      "size": 1948839,
+      "sha256": "0ce199794fd3d8063071c37861302b44c2f52cf6563a3ac0e02779b348072998",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-30.csv.gz",
+      "size": 1949526,
+      "sha256": "d44ce02a8e916b8eec175fb56217b2aa434730026dd53d83490eec06e9743109",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-08-31.csv.gz",
+      "size": 1949222,
+      "sha256": "8a8a0839e5fafd555dff9a80a530e5f671ec11a3400981b2732b23ecc54a6b60",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-08-31T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-01.csv.gz",
+      "size": 1947223,
+      "sha256": "3f2cae4fdd8f7609dc4795fa0fdbc31ab915ffad7329cce4127b534068153b38",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-02.csv.gz",
+      "size": 1946877,
+      "sha256": "8fa5ddb75072040c0cb3b9166e57963fea805afa497e49726cd01b99b8052118",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-03.csv.gz",
+      "size": 1947243,
+      "sha256": "ffd6295f637624d0f67bc5dfa4f8a18fdb7311b7901403810978e0ac229da369",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-04.csv.gz",
+      "size": 1951711,
+      "sha256": "ea6f13b9fa9ff1a110be0b208b6b870721b293baca842d83c74701d38db6bcc3",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-05.csv.gz",
+      "size": 1953226,
+      "sha256": "fcd9145f433a39b49bde1783472ab965efee567cf9dc1358251e0c4a039ff4bc",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-06.csv.gz",
+      "size": 1955103,
+      "sha256": "be4ae595ae801521cd4f6e8f059fa9a8d75ca67a6f1946ba680d681a6f0c8ce4",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-07.csv.gz",
+      "size": 1955394,
+      "sha256": "58308f0c8f5f711ce3a1f9427f0cf834698c0d4545d623705d9ea6e2d1f57716",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-08.csv.gz",
+      "size": 1955516,
+      "sha256": "e0181be149d73bec2123486d4f61d7750bc6c8c0dc354e8b36cb3aacbce1152f",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-09.csv.gz",
+      "size": 1956126,
+      "sha256": "82b0a6e0e34cdf75910a706fde002aa3cd4ba60908d4f1453f0baa9e6b227eb0",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-10.csv.gz",
+      "size": 1958062,
+      "sha256": "3efdf877762c882604d202fb328f66eafbabe62b25d2c6180583e7c7bc8b3336",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-11.csv.gz",
+      "size": 1958865,
+      "sha256": "cc22818baa3a7874e25204beea3bd94a5d4a23a5c59b7b811b8d0d3386d86e77",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-12.csv.gz",
+      "size": 1959967,
+      "sha256": "d12f8c41239854a5c71f79f3ec1669a5c8470e71a594285b3057d73368437e51",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-13.csv.gz",
+      "size": 1961146,
+      "sha256": "b31b3cab73435d551b2dc7c1a545026c7ab600834bda46d79a20fe792712ad6c",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-14.csv.gz",
+      "size": 1960741,
+      "sha256": "1f815fabcf9c2887c4d1b1889660204591ef78cac3522c2ad3b4b667e3894c84",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-15.csv.gz",
+      "size": 1960659,
+      "sha256": "ae8b22b80720ec93ce5c09e8122492c91a152b95a11ae4e98ce61e01f8c3c76b",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-16.csv.gz",
+      "size": 1963669,
+      "sha256": "54fa4de5620562449c7d7eca878deaad48722682b2698a8991335ab0c3310fa6",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-17.csv.gz",
+      "size": 1965805,
+      "sha256": "c450c062d67f49975b6469c3272d07d29b1b18d4e92f24826a8f989464ea1df1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-18.csv.gz",
+      "size": 1965822,
+      "sha256": "7c059664e31ffe8a61691a94c988aa975f70c62e8a6e1d3dedee2d743218d597",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-19.csv.gz",
+      "size": 1967145,
+      "sha256": "6abbff2ae9493c2b418cceaa222f9480cc7e6905214ef29ec9a915fc8f5deac4",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-20.csv.gz",
+      "size": 1967600,
+      "sha256": "4753c201eb2cf672915ed7f0b0e831234b099c47c3c909e9c4abc1b5513b21aa",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-21.csv.gz",
+      "size": 1968825,
+      "sha256": "b6ba048b02afbd2419ff34a5343c956c04b48a72d5031aa708a528756f41da01",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-22.csv.gz",
+      "size": 1967929,
+      "sha256": "1e74e65bce3c65f561f051974f7f751b920fe6c73719d6812e08b8e59e6c6025",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-23.csv.gz",
+      "size": 1970478,
+      "sha256": "67ed20e7d1baf099ac6d5b3c080f6d903ca350f4fe611072abcaf790e2b9d15d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-24.csv.gz",
+      "size": 1970809,
+      "sha256": "b9d50b3195f42c47d7ce15f67f6abe161877f7c2f0413ddee1c151575961fd74",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-25.csv.gz",
+      "size": 1971982,
+      "sha256": "8ad51ccc2f7c731ca0210f35c1111cc1202944f5819559c0f237a09ab81cba5e",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-26.csv.gz",
+      "size": 1973261,
+      "sha256": "6de977c407d750a3419da2cbd12290986ae5bb2160ebd63268a905198be3ec70",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-27.csv.gz",
+      "size": 1973663,
+      "sha256": "62844d027251ae62e414eef8bb46179d21f41cc6b5d8d454d304e29aa599ee4e",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-28.csv.gz",
+      "size": 1973730,
+      "sha256": "034aa8185734d08614b8c6ce395d0956a8ba925b7296fed273f063041d66cd27",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-29.csv.gz",
+      "size": 1974544,
+      "sha256": "22777178c727be33d4ab5f7c0214d1d6cd949e0556aeda0e82dc52c537b5385d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-09-30.csv.gz",
+      "size": 1975428,
+      "sha256": "8c586d251f5ca8abbfaeb0c28aa263df8a5c97b13eea5ff031b4fbdf1002f9bb",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-09-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-01.csv.gz",
+      "size": 1977008,
+      "sha256": "d8a34baffdb8dedfe6c3ce06bb6763cbbb200d20afda7d1bb6259c3a426fe12b",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-02.csv.gz",
+      "size": 1977790,
+      "sha256": "b1157f1c8d53bf78bef1bca934ad32bcc69d4b1d0620bdf2d4fc48305c0ffa24",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-03.csv.gz",
+      "size": 1978217,
+      "sha256": "faa83553b0bf3ff5a088d74150136bcefacec25f524f42fbaea1b5c01a31bd9d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-04.csv.gz",
+      "size": 1981661,
+      "sha256": "018d1da5f0daaf4ee07a2c403777ecd9e122bd82ea774ae7abf0731a008c49a1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-05.csv.gz",
+      "size": 1981987,
+      "sha256": "24ded7778f583399107f998e111b582be3a8c5f874992a035bf3fe31acd7ed64",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-06.csv.gz",
+      "size": 1982404,
+      "sha256": "fb1c9ca895c548bb3cd36df7da8927fc4ec27e78376001fdcdff7aed8a65bb09",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-07.csv.gz",
+      "size": 1983092,
+      "sha256": "8dd6a43beb9c81b256f7de5f564873233c616e137c9d3642ce9cf8251b98fc86",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-08.csv.gz",
+      "size": 1984598,
+      "sha256": "67aee1472bf8a6d26924a295fbee67b5f3eddd47e1269e981983c2c9b9c73c25",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-09.csv.gz",
+      "size": 1984763,
+      "sha256": "2ce653e67321d3e0fe8c81e77e521a55185b024f535393dd059ed28932fdb314",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-10.csv.gz",
+      "size": 1986430,
+      "sha256": "4b45e1955e617fe20901ae02792d05be1000f530aefc72c63ae71ad72bf8263c",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-11.csv.gz",
+      "size": 1987166,
+      "sha256": "bc492c5c9b75d6fd172cf94e0bc8b4b9e7d9f5ca03c81462dd24a8ed08269057",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-12.csv.gz",
+      "size": 1987374,
+      "sha256": "026c6ad6e7a46ed076b951e07b55447745d375005aa355a68757c6fc314e9842",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-13.csv.gz",
+      "size": 1987318,
+      "sha256": "a6ba8c2740bf662399e3a59e8f41b7e011b45b5f889d5280415ef9549e2116d9",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-14.csv.gz",
+      "size": 1987913,
+      "sha256": "b5faa6d101fb803b2a0d7a11165c1fe045d6021d3a49c92e75c4d87e60046ed9",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-15.csv.gz",
+      "size": 1990094,
+      "sha256": "16bf149698ab682cd61bf0c634c95d7886122ff1b1e84665bbf8f6a3d2a4d56e",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-16.csv.gz",
+      "size": 1991524,
+      "sha256": "91e78b2f9f9fa63cb84d554a12b45209b4ead8e35a40f4834dee9bcbae654b59",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-17.csv.gz",
+      "size": 1992926,
+      "sha256": "254cf70d26f0316118b8070c8f77b6b3404cd3471d534d001136ba419e967db7",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-18.csv.gz",
+      "size": 1993028,
+      "sha256": "ab8e8f658431910a5e40e21c3d13f3ec0cb77bf9d2aa34c2f6d383d8c31f9ef1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-19.csv.gz",
+      "size": 1994140,
+      "sha256": "ba0f2332d09d9eee6b9c9c2a9a61dc86af1521ca71d678924142f58b84262fb3",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-20.csv.gz",
+      "size": 1993982,
+      "sha256": "5cc7e8da4a0225d3b771c26fe09371231254e06bf4f831a2aa7338352185e5d8",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-21.csv.gz",
+      "size": 1994842,
+      "sha256": "fb0e79919d9ca6bcc39a37e4313ded87912cd4c31881a5fdcfed561c21fa226f",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-22.csv.gz",
+      "size": 1995639,
+      "sha256": "ca41a807377942d37e5d48e33d4a3cb80bb7a6ae2c984f8013d03bd5b69414dd",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-23.csv.gz",
+      "size": 1998050,
+      "sha256": "d036d29d19a60a2aee92455374d2c3f6676f801ca17f1129d16623ca36bbec8a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-24.csv.gz",
+      "size": 1998550,
+      "sha256": "db40a41d56d99755db90e47552f9d6f85d8f6df1149af255fcc5687b401adad1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-25.csv.gz",
+      "size": 1999221,
+      "sha256": "1e783ee21ce1cb26494904c930dd62800dc441de0c275a5559e8910b6309f1d1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-26.csv.gz",
+      "size": 1998872,
+      "sha256": "0e71f3e42557d3d35662cc7fe955861d8408e58465be421d3dddc5669b2563bc",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-27.csv.gz",
+      "size": 1996822,
+      "sha256": "6b0c8588c319bde67d4c9e97e5c5790ded2a2f31de7daebe699f28511769ee41",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-28.csv.gz",
+      "size": 2001096,
+      "sha256": "39646df6bc1aa103c17ba5897af10f2c8e8b399b430cf40ae33585cb2fd1fa7f",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-29.csv.gz",
+      "size": 2001615,
+      "sha256": "abb5a674cba352ffc0f0e9c6ff16df3076a5a4fd78f08af8b4388311260dca82",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-30.csv.gz",
+      "size": 2002882,
+      "sha256": "bedc5ad6d2ce8ca607ccf442018bc69406ee7232d9d1a9e458013b9132c63e9c",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-10-31.csv.gz",
+      "size": 2003973,
+      "sha256": "763cac0bb2699c1fe80c334a08349f374557da4951536246e15e1deb9ef89c54",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-10-31T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-01.csv.gz",
+      "size": 2001479,
+      "sha256": "524ebbe3773f97480c97edcc479cb8d60562014dfa86739f00c5d9f6b31a9563",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-02.csv.gz",
+      "size": 2002490,
+      "sha256": "78b92afbcceb380d64cb8f7345405133105368b37931755cc729b71810d7287a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-03.csv.gz",
+      "size": 2002136,
+      "sha256": "44c296c9729134ff20109755157ef34ac9e69e6ad7c204983bc5a5e240f1aeef",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-04.csv.gz",
+      "size": 2006735,
+      "sha256": "8f654a280292aea284fb4a1a42e3b80d2aac9ad7572192845614659c2466aa34",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-05.csv.gz",
+      "size": 2007639,
+      "sha256": "e6e474977d13f44bb28c46b8e783fde89a541c8e5328637e80e626acc49e8860",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-06.csv.gz",
+      "size": 2008001,
+      "sha256": "b942ddc77bf115c1923217e68838916d88e4afab0e50b07a5933899a324ee0be",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-07.csv.gz",
+      "size": 2009505,
+      "sha256": "0b6f6bed2dda453737beb1180ca39c3bd28d9c110fe61d9694b6526f97153c8a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-08.csv.gz",
+      "size": 2010241,
+      "sha256": "f95e1f43f4dac72fde85ca823a5cf32f6c9207eee56c450fc8a213676aa02173",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-09.csv.gz",
+      "size": 2010779,
+      "sha256": "105177a4dba81fb2a8226b7afa819d52494d52b7e23b3cc470b36cb48e376168",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-10.csv.gz",
+      "size": 2011218,
+      "sha256": "7adc5e01e86abeca999f07ef0a2c804a3629fdbed5fb0be778ed2844388b7380",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-11.csv.gz",
+      "size": 2011726,
+      "sha256": "2782058bccca7e985463ceb0840ea706a9e7f37a9d62710961d22a45323f5eec",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-12.csv.gz",
+      "size": 2013959,
+      "sha256": "d9b6d245782a65ca52fd9cca50fd326ab0ddce1c8f8516fab48526789535c63a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-13.csv.gz",
+      "size": 2014596,
+      "sha256": "e020b801f829e0c213ae700ce38ac8049728650a1031e313fb33a242b35e9410",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-14.csv.gz",
+      "size": 2015490,
+      "sha256": "d82a32a302c44173bd3daececdb025bc8614eaae58fb723b5c52b94c99b75e4a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-15.csv.gz",
+      "size": 2016221,
+      "sha256": "d3103e0f7d25c5ac16b9f4877fa3727658754a0c493f085005975c217d1adef2",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-16.csv.gz",
+      "size": 2016758,
+      "sha256": "b3a7095f8b2e1b108f353e3006952a2933ef5690aa74511a0098b7b0496f35ea",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-17.csv.gz",
+      "size": 2017140,
+      "sha256": "654c6c52280fd78dee6793640ac2271d2393d6d4beb6652c147fe90da5f07093",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-18.csv.gz",
+      "size": 1987800,
+      "sha256": "818186953b3da96f7dae4586835121fd7dbee8dd5faf283fcd5fa428ec555253",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-19.csv.gz",
+      "size": 1989283,
+      "sha256": "4acd6de9d51d6cdbbbc8da8eeb6e975f4d914548a0148539314a2995824c6027",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-20.csv.gz",
+      "size": 1989497,
+      "sha256": "74835ca6a44b9879deea522d98b660f86700c76466f190e103d094af1f9b30ac",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-21.csv.gz",
+      "size": 2021379,
+      "sha256": "1083d6aefddba26a30fc2e7abf9ab6c032bfc81140f609754104f7cd2deeb3b6",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-22.csv.gz",
+      "size": 2022407,
+      "sha256": "afbb88a3d38f56fa6cc60294e22b019c906496b73c84870608c633bd2c72653f",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-23.csv.gz",
+      "size": 2023130,
+      "sha256": "88f3d498fa3fdbaf9fd67f59bbc5dffc4faf70342acca045414dc1390ea71375",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-24.csv.gz",
+      "size": 2022935,
+      "sha256": "755bb622760cb72fa67fdb225cfd71d73a212af667713d3599f193299b874966",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-25.csv.gz",
+      "size": 2023329,
+      "sha256": "6ab901fdb69d7b5e155f05541e63f53501a7c4472a05d5fb677230bee6107ea1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-26.csv.gz",
+      "size": 2024835,
+      "sha256": "8f5d1562be3ced5fa8e43c226f4f74e72a95374aadb6ae212767ed1e6ba1fd20",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-27.csv.gz",
+      "size": 2024391,
+      "sha256": "e142b5e39f8668b0b46013bafb648ed4e488c68781a4dbaeae1217709c6f3614",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-28.csv.gz",
+      "size": 2025767,
+      "sha256": "05c0ac24a032edf3a753f3c83ed55f7ebbea6861d5e001c6bea29baf0d2053f2",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-29.csv.gz",
+      "size": 2026328,
+      "sha256": "f1ed6f8c6714cf49055b9e5b138905fd6a0915062e61155b5097e913888a7c92",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-11-30.csv.gz",
+      "size": 2025845,
+      "sha256": "867b789116a6be53f1eeb54f9b2c47249ae375a1f7cab4770c7c2260c47f27db",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-11-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-01.csv.gz",
+      "size": 2023296,
+      "sha256": "186a873eb896a48c47c6a6c663b2d75867f461b87939efb3009d610c4dc2888a",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-02.csv.gz",
+      "size": 2024553,
+      "sha256": "2d882f010e0c45c07de2642ae147220296fb7f9728020a04ae58118862ba6c98",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-03.csv.gz",
+      "size": 2026340,
+      "sha256": "29c08d5d77290ae461331911e3a20b43aceb260a5e6d91ca7fea5e8b2406c4ea",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-04.csv.gz",
+      "size": 2029248,
+      "sha256": "3b3e551f0202781b6a6dedeebe84af0afa6bbbfde744da09576e94d2f4ab5f41",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-05.csv.gz",
+      "size": 2031130,
+      "sha256": "ebaf9e5c56c6ba47e2ce80d1d0a4a4c03cec73ed92df5fc297f5ff3f9f013e33",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-06.csv.gz",
+      "size": 2031947,
+      "sha256": "76d5d2768322b30a4afbcbc55a7ac197d733468d50b4a2fad77e560efea4a7f8",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-07.csv.gz",
+      "size": 2031657,
+      "sha256": "9223f7e05a4f54788e23ddd2b4bf9e76e5742fc349d85be9440513204cf56294",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-08.csv.gz",
+      "size": 2032607,
+      "sha256": "eff73ebedd32383519673bcdd4a0c57d3fa4e0514cefdc9f8f135364e5c8fa78",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-09.csv.gz",
+      "size": 2033386,
+      "sha256": "fcbd3b20f23dd3c8602e748792f6764dc2c0b5f877ce165ada64bd9b41a792fe",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-10.csv.gz",
+      "size": 2036051,
+      "sha256": "534cacf2480a548ed3e6e5066d75d050e0d4451f2518bfa63b8593918c53bcc8",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-11.csv.gz",
+      "size": 2038762,
+      "sha256": "ddf3ab72c08bac02a3a14171e05804e4e965903e16485c71e50d349116b97384",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-12.csv.gz",
+      "size": 2039769,
+      "sha256": "2e9994a18df6cba03d8d4b4be8c5e383bf7b402af3cc0029e66362e7c2e72ee8",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-13.csv.gz",
+      "size": 2041254,
+      "sha256": "3ec07f686548305c5256b654daac322fb78e9b8c4ff04d36dd0bc2f5279a4d8c",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-14.csv.gz",
+      "size": 2041397,
+      "sha256": "480e23ec81c1ea6959a895bae6d4f12d168335671b9874755479ec8a1f262305",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-15.csv.gz",
+      "size": 2041158,
+      "sha256": "d9c4772f1be3fdae64b88b3f2db7c35aa612eacb901b5b86a846c08b9a9b7dee",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-16.csv.gz",
+      "size": 2043524,
+      "sha256": "6c101db686346b9d70c8b04e34c19aaf7199e998b60589559657336e8336e0a5",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-17.csv.gz",
+      "size": 2044722,
+      "sha256": "bfaa645c914bab50d1b17923fd73a6dff0b85decb40478e08d1af169d4a8898d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-18.csv.gz",
+      "size": 2047418,
+      "sha256": "6e73739d422d85e5ebd58a3776fd292074b1e1411b81c6c899e1e28e084a3286",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-19.csv.gz",
+      "size": 2047959,
+      "sha256": "cf84f3d0e176a093c272f9f6aced88c984c2dbd26ade30a99b953dde75341cf7",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-20.csv.gz",
+      "size": 2049256,
+      "sha256": "2bcc5c5e77c041917b1b0ae5f0391a65e211d14571df1e0518749485ad5de157",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-21.csv.gz",
+      "size": 2049653,
+      "sha256": "548dd74bd928945778bdf1f6ee84800d40283fd76442881c36a84641ebc5bdeb",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-22.csv.gz",
+      "size": 2049854,
+      "sha256": "d1e95f524fa64f3b039b7c7ed235c3d224e927547b671de5fa525368984f9848",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-23.csv.gz",
+      "size": 2050004,
+      "sha256": "19f70a890aba30719fee9c3ae3b43958ecb4cb705ad9060673d7800241ff9612",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-24.csv.gz",
+      "size": 2052301,
+      "sha256": "7f41d96fffddab8bac6b702622cde610b18ba19ceb9566c7c53c042627614ee1",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-25.csv.gz",
+      "size": 2053366,
+      "sha256": "3612f194cd1aac8aebf42219be1ec4825a0b08154f56865992bbea4086f5bcc0",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-26.csv.gz",
+      "size": 2053401,
+      "sha256": "1b1a68dd91516e15c6907cacc0b151ce203c180d8368e20016aa6a22b44f8c24",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-27.csv.gz",
+      "size": 2050670,
+      "sha256": "2bdb37eeea73a1e6c7dd8868449b27d285effb3b8aeda6d49d925be0d01ba749",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-28.csv.gz",
+      "size": 2054049,
+      "sha256": "990a88bfd36a6fe429d8eebac431015ae8ef86ad46cfa6e8292960e60010df7d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-29.csv.gz",
+      "size": 2054385,
+      "sha256": "a42421c54fb81441a857a417a37b1e707eed98a698f0d4f89ee9fbd3c13ddf8d",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-30.csv.gz",
+      "size": 2055333,
+      "sha256": "f5e33d3c6ef8c089ca61e3bf03b9e9006a6a9917e40c6f68211973b091a0e4f2",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2025-12-31.csv.gz",
+      "size": 2058204,
+      "sha256": "f8b323ba6b7f1fa355df7e8e9931d4a75a33f905a6f611c71ba73fd933c4dc61",
+      "model_version": "v2025.03.14",
+      "score_date": "2025-12-31T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-01.csv.gz",
+      "size": 2055383,
+      "sha256": "24c0b7ed6ce5a385b16899e5496c15820fcf8df1e307b194b8c64c7c0549e354",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-02.csv.gz",
+      "size": 2055532,
+      "sha256": "64474c039c046c009e0ec59c33e234d57ab7ed3d9070def805599d3c9712e99b",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-03.csv.gz",
+      "size": 2056770,
+      "sha256": "111e68a37994890b2011291593ef271d3197928489672dc028b5a305c38fddac",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-04.csv.gz",
+      "size": 2060144,
+      "sha256": "2b2cf8ea4c0c57248144233582a4d20b7a0aade35cdbc8fab0489f7859c1d7a3",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-05.csv.gz",
+      "size": 2060440,
+      "sha256": "11cef26a0b3a442396458f50348acc17b2669d3ecc1ec8dbb034cc9d485fd340",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-06.csv.gz",
+      "size": 2061128,
+      "sha256": "7646ce008bf16941764afb304bdada89ba9aeeda23b931baf340d000ac5b1f7f",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-07.csv.gz",
+      "size": 2062000,
+      "sha256": "f78036a7e08c1cf60647cdbf9670ee4049a3725a2af2f8e0ad4f1db9075c53c1",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-08.csv.gz",
+      "size": 2063911,
+      "sha256": "20acedd49a865793431a08a04465698ab66296defc29fffd4982a6a81d86d5e7",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-09.csv.gz",
+      "size": 2065067,
+      "sha256": "67bbfbf7b1477f3f3de33499a3db447e6b21f8c29565a26b271321c240b05dbd",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-10.csv.gz",
+      "size": 2065469,
+      "sha256": "5994812a384ca37c96bc45165aa9db80967d75e3e5a6be41d5a17cbe1caa3659",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-11.csv.gz",
+      "size": 2065829,
+      "sha256": "d1cd3d527a03c189ada156e8d43e4163ad076711e8b3bdf6a507574fec199cfc",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-12.csv.gz",
+      "size": 2066311,
+      "sha256": "2fa63a1deeb731f26a657ccfd8acb59fba5625de63ff061df5c6246520e2381a",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-13.csv.gz",
+      "size": 2067910,
+      "sha256": "3b3cdf73bd653f2b117b200943e3fa5e39683be7043b6d8027b262e89c9af558",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-14.csv.gz",
+      "size": 2069694,
+      "sha256": "5e82d16684bc27e45766352e6a7d8dd7695699b731a29c9ffccc242f8c71a90c",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-15.csv.gz",
+      "size": 2070945,
+      "sha256": "edf124349600ae6e9532288e4dcafe60b6061efdc7929c596b772a023935db6f",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-16.csv.gz",
+      "size": 2071840,
+      "sha256": "7dd6e47b627b7e9c105d9af425a4293799596b003f9489a6a7ece3e8c8431218",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-17.csv.gz",
+      "size": 2074009,
+      "sha256": "876a110394b1e01f42339d6627f9686253097d90122c8cac434cb79d93733544",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-18.csv.gz",
+      "size": 2075028,
+      "sha256": "5e1117ea69f827bc4bc316963660b92c308d94c0e65ae302035516b12c74bdb8",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-19.csv.gz",
+      "size": 2075084,
+      "sha256": "2f9904ed1f97cdfdc1503a7bb516401ca60a8e33ba060db9f019ad2806024ef2",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-20.csv.gz",
+      "size": 2076998,
+      "sha256": "be1ad387b4938a49b2e72bba47d5d74f0f83fc062f97dcbffbbb3b9e46c77db5",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-21.csv.gz",
+      "size": 2077891,
+      "sha256": "f2743bae6714f769ecdf66060c15a6b243cab7ba5b70d5da17eb9691c9a3442b",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-22.csv.gz",
+      "size": 2078844,
+      "sha256": "94ca722338ce7c7c03a2d469e5497aeca70a07f04df7927f7810c98675877346",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-23.csv.gz",
+      "size": 2082003,
+      "sha256": "a6a4d3607ec922cc68ff1de8c286f5110b5b8568f09133098ea5de21c067937f",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-24.csv.gz",
+      "size": 2082721,
+      "sha256": "89f77c68dc52242e35a5337c7d9bbef989587ecdd3f9d4974e98d6ad525bdf70",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-25.csv.gz",
+      "size": 2083083,
+      "sha256": "d0a6999b532042860b0373df6944f3ba0e2ce051c0234ad1b9a1c0f219bfb598",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-26.csv.gz",
+      "size": 2083884,
+      "sha256": "b00273eb9af1d5adc3242667f68ffed8606beecab446a3d5b50f9539827706da",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-27.csv.gz",
+      "size": 2084710,
+      "sha256": "54e7a33d13533e2f95c223b2797469c9001deb42ad374f504c344d38c19a8f42",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-28.csv.gz",
+      "size": 2085850,
+      "sha256": "1892ce3eecf961da56f7879387e43368387a215e86430dde37d5a4807ac63f53",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-29.csv.gz",
+      "size": 2086710,
+      "sha256": "8b344ba5e2144927e5ae3fbfe76668eff4b5c337332637387aa1a0bf7cf288e9",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-30.csv.gz",
+      "size": 2087459,
+      "sha256": "c016007aec41fae1a75e502290ff054cab8b4824516105a0f085b4b30bd3ae2c",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-01-31.csv.gz",
+      "size": 2088633,
+      "sha256": "6d484bc714fde18b5567fadc95d24a03c10f846b8ceed91123f54c8314b7bfe8",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-01-31T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-01.csv.gz",
+      "size": 2085994,
+      "sha256": "e4387473a8b92b0c85aff8837c4669d41ce8801c1019dee2dd54fb43b54b8c96",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-02.csv.gz",
+      "size": 2087006,
+      "sha256": "25b601047fe735773ac194fddba461891c6cd47f02de11b818ac6648f9b53c1a",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-03.csv.gz",
+      "size": 2088251,
+      "sha256": "c431aac74a92329443a8af38cf89c86341f9cdbe9db49c5bc0752fa784989964",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-04.csv.gz",
+      "size": 2094343,
+      "sha256": "257d86bf5e2e40544b28a0cbdd2ddbeb91ac78f7a00564c129d26116d86c4775",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-05.csv.gz",
+      "size": 2094376,
+      "sha256": "47d926372df602fcbdfdfd8efa1603211cea7e2408efd0eecfba7c4baba23347",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-06.csv.gz",
+      "size": 2094495,
+      "sha256": "ead1b1487ee89dc515f1d7ef954bd314dbfe1b328d2dd30fd2025e2e90d5cee8",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-07.csv.gz",
+      "size": 2096766,
+      "sha256": "4b69d0e69c1e3c7875fd9c7202af838bf34e74a7d89e2836a6221864c0f52c2e",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-08.csv.gz",
+      "size": 2095845,
+      "sha256": "05ab962644a652ba1f391c9d6e685b3d1912798d1860f926245ce612847dd912",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-09.csv.gz",
+      "size": 2097029,
+      "sha256": "c7ef6c0d6dffb73c7f96806fd3fdfe39aa4ef09f6bec92b201da1c9221d6994b",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-10.csv.gz",
+      "size": 2098326,
+      "sha256": "d7a00c5546a2d3c6bf7e8b97db00803e2c6abe623239099720da1dfee9e8808f",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-11.csv.gz",
+      "size": 2099822,
+      "sha256": "47ca947188508948ff47d3f706e9161be339c94982f3ce54de66af643ec6f5d2",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-12.csv.gz",
+      "size": 2101515,
+      "sha256": "0cff968969ed93a6a30d6af6bfae767f9e7eaf68f3818ac52fe03ee96fb37150",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-13.csv.gz",
+      "size": 2103005,
+      "sha256": "c80dc755e2baa3486a66bd58c24e72c7b4086c12dd0e33e7c0d6a245ecd21af8",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-14.csv.gz",
+      "size": 2103929,
+      "sha256": "9e8fa58f3d6f24e08241218aa47d4ada88ba3a10be9e15bbfbc3b71fda078f5f",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-15.csv.gz",
+      "size": 2104746,
+      "sha256": "e414483c67101614108fc18d02420a3b920986fe25ff760203dbbab22d817d8a",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-16.csv.gz",
+      "size": 2105747,
+      "sha256": "c01abcd6cc242a3ceeff22e935e9ec82bcf72124be2b8abdb9e3ffb76b16d0b3",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-17.csv.gz",
+      "size": 2106535,
+      "sha256": "d7460ea488a41c7b458bbb06587dec31c9abb8b3a138a8c16e9f8b0eaf353057",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-18.csv.gz",
+      "size": 2107078,
+      "sha256": "fad8e64bea11b7ee1dd40341375d69210937536f3b7aded89217fada2af6a2f1",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-19.csv.gz",
+      "size": 2110333,
+      "sha256": "93dacbf23e8635a4ff60187377cfc08875073be195c2e1ffb0df9e0585c5cf9c",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-20.csv.gz",
+      "size": 2111180,
+      "sha256": "acd4f2457bbdb378afbf9e5a1d3061627e7a43a530871743305958230de5d13d",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-21.csv.gz",
+      "size": 2113597,
+      "sha256": "d24b119d421cc341a483bf0d5f8059b45f2f456a9b0842811673b6b6502d6416",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-22.csv.gz",
+      "size": 2114524,
+      "sha256": "73c6218a8a10dd5684fedf336e5d44a32b0bdbeb9922c6241144273472b2f26e",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-23.csv.gz",
+      "size": 2115039,
+      "sha256": "fab834f2c45d51053b319ac049e22e6dfeb2b837eaa6db141d3d06e719f47f6c",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-24.csv.gz",
+      "size": 2116158,
+      "sha256": "465e658ee30bb7652e7e86519200932e6fc6dccddcf11601b2a4d460bdf28a22",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-25.csv.gz",
+      "size": 2117108,
+      "sha256": "f5b2a2e2dabf3722d6ed25e7cd7b2f41e8a02d69743efd771dd352180bc798e8",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-26.csv.gz",
+      "size": 2119029,
+      "sha256": "a9809d0dea707abf45dca612c9b51a2b0b8067ed58c813e8f5894cdaa19c24b4",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-27.csv.gz",
+      "size": 2120186,
+      "sha256": "e53a1b49641288616d4093c06e4b726204096317ff389f96803316eb3154b058",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-02-28.csv.gz",
+      "size": 2121770,
+      "sha256": "e0b0fcf729b285d6ad8ad87040ef80610c40d6d6c3c54339c6301c126b84caac",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-02-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-01.csv.gz",
+      "size": 2119564,
+      "sha256": "a09cf639aac8aec106e5999bce4e28d1a9cd82e0134d01528dffced6f1b82b69",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-02.csv.gz",
+      "size": 2119444,
+      "sha256": "b6fbb0d689f26d1909deb807f7bcb54f3d09a2d80fa11c8561eaa4a1f6212b7e",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-03.csv.gz",
+      "size": 2120136,
+      "sha256": "2a8cadc9a94634553d021f390681b315d118ff2300f4ae8e55ef1ecc2e6ce7a5",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-04.csv.gz",
+      "size": 2126203,
+      "sha256": "8027ddf05041f0b7c25c7f325c462e72806f92a1b07691c00cb6e32466742044",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-05.csv.gz",
+      "size": 2127928,
+      "sha256": "887651a79764737b3b904e4e2d23b834ee692b268a6b4e4a683e6d58287afa2e",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-06.csv.gz",
+      "size": 2130304,
+      "sha256": "ff3a65e799ab6a0593b16cd8f1db4d7c3d72758a1ca2bd29042ee2d5d0da721f",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-07.csv.gz",
+      "size": 2131079,
+      "sha256": "baf6c040de212af9a05f5885d480b94775f468169ec21e29d5a323f8d3f56ed4",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-08.csv.gz",
+      "size": 2131829,
+      "sha256": "9b8295fef66dd1a5e213bc80c7654c0d6e5fd4ea401600e54e61755bb0f77b30",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-09.csv.gz",
+      "size": 2131999,
+      "sha256": "0ee7cd06695a541a2546b9374e268ebbd6743376f272fe87d36eced26e7207f4",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-10.csv.gz",
+      "size": 2133228,
+      "sha256": "3ffa3d37422de0efc5fd19262ede776d9d538d354c9c97243e642235e110c795",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-11.csv.gz",
+      "size": 2134763,
+      "sha256": "b932d0ebae55cd67753c814c4348040951a0cfeb36e28de6c49a4c46047958f9",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-12.csv.gz",
+      "size": 2137200,
+      "sha256": "c75310910a46dbef3c356b52ecc14f1633c33a659bdbac6c89eb21e48347e86b",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-13.csv.gz",
+      "size": 2139429,
+      "sha256": "d9bdc48ef6177c65bd641a90376c40103243e6ba2a93ca0d562d030d79089be7",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-14.csv.gz",
+      "size": 2139870,
+      "sha256": "8dfa361f66bced0c8e4dad782515b47992c03baae7bf1980c8b2309135cdc159",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-15.csv.gz",
+      "size": 2140669,
+      "sha256": "d10b87f49fe0c2e9c4512d676d04e40b91fb887e31959fac04e6a08cb4a31995",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-16.csv.gz",
+      "size": 2140302,
+      "sha256": "2880e40818c8421d72740b025dbf79222d76b5c58036b4a5ca919a1899e528bb",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-17.csv.gz",
+      "size": 2141629,
+      "sha256": "988f44fb4ad4277179455fc0309660019e7d711de1e10321547bc3fc91fd9c2b",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-18.csv.gz",
+      "size": 2142419,
+      "sha256": "095d88996c1c3aed1a27539d64be39693dbe08bbc5bef02de2b638c8a0a6312b",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-19.csv.gz",
+      "size": 2143655,
+      "sha256": "fe498e26359ce7c53d992b4af724bab32a0a7a368a433e923fa94784d0d15b39",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-20.csv.gz",
+      "size": 2144810,
+      "sha256": "d2087e90ca615c75691546e0737de90ab8c63d31a05203fefadabb7278d7943d",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-21.csv.gz",
+      "size": 2147567,
+      "sha256": "7a97d65e709ea39a24344fc3438813aafb535010c5e6a1a9a5147654fc75cee0",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-22.csv.gz",
+      "size": 2148224,
+      "sha256": "2e9c9abc3a859788a0003fc1b621806adfc72e55121556b77ee86f7964bd5f7a",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-23.csv.gz",
+      "size": 2148514,
+      "sha256": "5afcc51aabe56bfc260f8488cc4948c7189b3608f04c9b4278c65e4958cee5d1",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-24.csv.gz",
+      "size": 2151057,
+      "sha256": "5881a17345e45d0efa5ce9df77995acc1daf2a33727b9dc7b8e9c0b42192f107",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-25.csv.gz",
+      "size": 2151720,
+      "sha256": "37935add2ba7841786f18b162ecadb8d7d9358f8508e3392248894e7c68ecba8",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-26.csv.gz",
+      "size": 2154492,
+      "sha256": "32a4a18f313b71caa12a3eb104b3bcd0ec0e078735f4a6ce4801eb16008b2f31",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-27.csv.gz",
+      "size": 2156371,
+      "sha256": "9145bdd97d9edcf906c7d09346f7aef4756a1f9a2e48cfb28618253ecfe8139b",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-28.csv.gz",
+      "size": 2158051,
+      "sha256": "4142d140e44646f96e977594c508b4ee491c9579988ea89b53986e09fb50b92d",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-29.csv.gz",
+      "size": 2158035,
+      "sha256": "7a33bf53a81ccfc943e58bf64dcad6b652c762cad19dd62472028406a1ab8409",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-30.csv.gz",
+      "size": 2158443,
+      "sha256": "99bd5c5b82aa891f54e504c355a9df0902699a01a0a876774aca776b8ba31699",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-03-31.csv.gz",
+      "size": 2159156,
+      "sha256": "f6ee75daf2ef2455230a3e743417bc2b664f1cbc191bffbafbca1f92c2fc7b06",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-03-31T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-01.csv.gz",
+      "size": 2161319,
+      "sha256": "1ebc89bb171e7ca54b217c5e561ffa931d15e6187be5dd204f5fec031a3ad6d8",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-02.csv.gz",
+      "size": 2160582,
+      "sha256": "23df3628de04a66afc241efd02c5a70b0f2bf24ae7da727da848976b486ef718",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-03.csv.gz",
+      "size": 2162536,
+      "sha256": "523595e88d2a88b3aa7f58ff5c3c68a5e1220bd0e2e88f848b0e50051ae24345",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-04.csv.gz",
+      "size": 2164126,
+      "sha256": "f23a6d2c7eb5b435e1278cd802ba4fe0ffd2f23f87b4b2811e9def586561f3dc",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-05.csv.gz",
+      "size": 2164281,
+      "sha256": "e927b555e8cc19e5077cc3c6b410c86d655c5c2dfd387b78ce48ab4939bc3fee",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-06.csv.gz",
+      "size": 2165231,
+      "sha256": "9cf47e9f736d0e8426a89a9d4081d73da341e0c962a9bdb44edfb76ad711ed29",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-07.csv.gz",
+      "size": 2167559,
+      "sha256": "81d9db4f3b6a813832d0102e88bbe0b1fdd3a91f61ddafe78472ca11b9a9eba3",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-08.csv.gz",
+      "size": 2170698,
+      "sha256": "727fbf14fcf38306d44960a82e0fe38ce5fe6809ffda7be7de008022ff3c2e8b",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-09.csv.gz",
+      "size": 2171830,
+      "sha256": "6f82c77551ad845bc05ca9576858934ab5b6d100043de6ed4b21910d3770b4f8",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-10.csv.gz",
+      "size": 2174858,
+      "sha256": "f2cf8a034544a953a1123c79955e0862c1a1cd32f996f516142501befdf5c064",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-11.csv.gz",
+      "size": 2175554,
+      "sha256": "1f39bb93a4676bc9eb608c9ea49c1761ee9f9f93a55ed6d9ed4b823bf2998659",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-12.csv.gz",
+      "size": 2176240,
+      "sha256": "89475465791b2c4ab8f7669ef6245d8cd056ca0f95702191c6a8f9fce59ae324",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-13.csv.gz",
+      "size": 2176289,
+      "sha256": "7de78964e9c6e62b868add0cee8044a195bdfe744504f46df6d317c1bfbefd11",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-14.csv.gz",
+      "size": 2177972,
+      "sha256": "dd3f24a68ff2b9138ced209309b0037afd1eae180f00379064d80f33114a12f5",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-15.csv.gz",
+      "size": 2180950,
+      "sha256": "abcf1062754758ede31c4f7bc23f436c9f1e6f51c54c6086060d170b86669f74",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-16.csv.gz",
+      "size": 2182063,
+      "sha256": "06fc6058957835b266b44f706fad69b384007ce22834418090803fd0e13d6dea",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-17.csv.gz",
+      "size": 2183278,
+      "sha256": "da86943371fcaabafdac50084368f438a9907b49418e46d110581b47e0e8ecc6",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-18.csv.gz",
+      "size": 2183372,
+      "sha256": "d3402026832331ef128ee4cee1532aefcdc499d9710559643631ff56bd760908",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-19.csv.gz",
+      "size": 2184126,
+      "sha256": "36c4abb4eee7baa77d24099c0eba697545c1aa4623547d971945fb26700517b0",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-20.csv.gz",
+      "size": 2184613,
+      "sha256": "56b8fba7a3465ef4c5ecb39343649fcb3495b13f1a97a56b89525c04bb11e2ab",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-21.csv.gz",
+      "size": 2186059,
+      "sha256": "5c811c0faf0d0b476ca9c4c7e76980064b183120fea94f48cc08584cff1388e5",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-22.csv.gz",
+      "size": 2188618,
+      "sha256": "7f13232a60338e2075108bb2393b1e830e49e40e495e8e46b89893f43a5c1bb7",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-23.csv.gz",
+      "size": 2189220,
+      "sha256": "972f4b18016918f68db04fdfa75d35b065452564e7e5973166718196edad8fad",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-24.csv.gz",
+      "size": 2193549,
+      "sha256": "cf8f1fc6c9df9e6d1e393aa84dac77ae7a1213c7c29de8b3aeba7a1c83fe0a46",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-25.csv.gz",
+      "size": 2195404,
+      "sha256": "89e4cd476f8b8a86387a8bd08ac00d5c294f899594c729311a4ca3f10b08d9dd",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-26.csv.gz",
+      "size": 2195343,
+      "sha256": "c4225c8ad919364fe3253b6aefc3526d8ec5b63e7b4799661a54eb6cda6ed958",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-27.csv.gz",
+      "size": 2196926,
+      "sha256": "8ff54b72dc0ff73d3387a667bab7f942eeb97c98acce36bec77c7390886d4194",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-28.csv.gz",
+      "size": 2197464,
+      "sha256": "8bbe9b10f415632cf3f4c714df0eeffb751aa6f10b175e9cb2eb54595b739877",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-29.csv.gz",
+      "size": 2198494,
+      "sha256": "c553b8eb073dbcf56b3e0f4990043cfeaa7005039b63db37f40e509c71fe6586",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-04-30.csv.gz",
+      "size": 2199934,
+      "sha256": "692edb794676b103ffb95004b01f8d1ac22bdb4dd7d66b047febf05b55db5bfd",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-04-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-01.csv.gz",
+      "size": 2200348,
+      "sha256": "cffa98fe30b3aad3aa8c5e1dc0f592fa8bb072bbadbf2b9e5ebf8ebf100d12af",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-02.csv.gz",
+      "size": 2201793,
+      "sha256": "2d17cb2538f0950691c5f35df66fcbb7b0998efb3b8af86b2bbf16efae7e5473",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-03.csv.gz",
+      "size": 2202627,
+      "sha256": "f1592366aa54532be5c3a0f16748ace93500d30de28d3f4e623707a1b482874d",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-04.csv.gz",
+      "size": 2202870,
+      "sha256": "91c0dc1a67dd94e41d1e3fc50727386d5b3405fc5d030f0a94caa667a1fe6cf1",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-05.csv.gz",
+      "size": 2204794,
+      "sha256": "5d5bd42dd08fc7c3bd6d46bfb95cc198ce000b6d45481515704cf7f1c66e5176",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-06.csv.gz",
+      "size": 2206293,
+      "sha256": "1a8718f43c688d7652b2ff76f643ef960eebca97b17200d1dcfbb7bafdc6af08",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-07.csv.gz",
+      "size": 2208847,
+      "sha256": "eb54b1c05b00cf3e32a44fc6191c2743da3e199a92ae03bb7fd0f7362087aeaa",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-08.csv.gz",
+      "size": 2210194,
+      "sha256": "fa35515d5a1d7920d44db57ae146854ac9092e340fa477dd5343bd83e93ccc9c",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-09.csv.gz",
+      "size": 2212410,
+      "sha256": "46b5a086f8cae63cd45c39103aaa14b7e41d45e102ffdd621f2fc031d6d73e54",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-10.csv.gz",
+      "size": 2214435,
+      "sha256": "902d3db023e4cb8b9bc65a30fd5d48a55330f3f84a2a452216d265f61a1bc2de",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-11.csv.gz",
+      "size": 2213559,
+      "sha256": "6580ff0aa201143924fef55b5673699ea889a07030e57671ea2b3fcddd0e8a02",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-12.csv.gz",
+      "size": 2217111,
+      "sha256": "a31adcf748b95e567dfe7503b6895ca44e92ab83d5c8e3e9bbcda591a1b99ddd",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-13.csv.gz",
+      "size": 2220567,
+      "sha256": "62c353eecedbdb906baa021cfe72ba138ae3426489635c20b1157a08bff007e4",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-14.csv.gz",
+      "size": 2222553,
+      "sha256": "07a4e43ceb4336c345ed4d8f88513e8e603827fed4f6275c477d8a1acfbf7d6d",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-15.csv.gz",
+      "size": 2224673,
+      "sha256": "b1e8b66f5b45fa57c754fc0c3921e4953d24ee468ef81804f354785aa4c6ae69",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-15T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-16.csv.gz",
+      "size": 2226087,
+      "sha256": "5d2a000912729988e7a75e224508bf6c050bb82a9368c56638f633b50fe80877",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-16T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-17.csv.gz",
+      "size": 2226935,
+      "sha256": "d53bb69d8a929ed4c0510c5d77f8a0215f774ce94591893ec51f7403e9ce20b9",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-17T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-18.csv.gz",
+      "size": 2227012,
+      "sha256": "f21267002dbd60548a931ba65511966cfa9f1a0a9407c7b9eb0befec5d49a7c3",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-18T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-19.csv.gz",
+      "size": 2228856,
+      "sha256": "e75205a187e3d8959c3ef9a2b1c39753958c6d56f2c5d392cf8c8c76b81e3621",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-19T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-20.csv.gz",
+      "size": 2230255,
+      "sha256": "1163a18900392e886d7de08cd558fa3f088fde38250de6b0dd128b4793c80f8a",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-20T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-21.csv.gz",
+      "size": 2231292,
+      "sha256": "a4dc828a828fc700cd51e9f394a7bfd02ef740ba788e86d06bb40e49fac26d29",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-21T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-22.csv.gz",
+      "size": 2232858,
+      "sha256": "f7ea92501d7070b365debfe6b05baa1f9f53f1998b35a0804727759c91c02449",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-22T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-23.csv.gz",
+      "size": 2234052,
+      "sha256": "0c4f08b44ffe382393146f0cbe3e5b25c9129b740504d5611719861966d13d87",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-23T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-24.csv.gz",
+      "size": 2234930,
+      "sha256": "cfc5f606a0d429e46e4d6fca6e3f5a80ffd11289d169afbbc8689e6dbd682517",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-24T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-25.csv.gz",
+      "size": 2235932,
+      "sha256": "ba7592a23dca0505c7589cb6f62d410db2789799e5449c3b4fa75ec73f17990c",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-25T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-26.csv.gz",
+      "size": 2236025,
+      "sha256": "23ce2b09ddbda802ca15262327c96732569997790378a4ceea18a860038a0862",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-26T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-27.csv.gz",
+      "size": 2239713,
+      "sha256": "ebf03dd92480a307fba344d5841a39496c30544b2b5277106ebfcb0a18ecbb01",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-27T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-28.csv.gz",
+      "size": 2242689,
+      "sha256": "feede7ec70181ded01f51df567ff60ee0c3f23c5446dbfb5f5be09ae1f4a2212",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-28T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-29.csv.gz",
+      "size": 2244224,
+      "sha256": "346558a73792ff8bc1454ca4458f230f068ecbb28dfb3020e1f2f601f579531f",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-29T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-30.csv.gz",
+      "size": 2246656,
+      "sha256": "6a39dfeafd7bc89b9da11171c38e6e1361418a3d5b2e5a31a3c7a7d88b674667",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-30T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-05-31.csv.gz",
+      "size": 2246743,
+      "sha256": "992e1ea0c54d4f3985177a37bdbbd2d5c08bdc5c5b564561d08d3f024df1bb13",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-05-31T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-01.csv.gz",
+      "size": 2247901,
+      "sha256": "02faddfe00053bba47b50c6e7c4045dc66e6b998566716e21ede85e4b8cf01ba",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-01T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-02.csv.gz",
+      "size": 2250148,
+      "sha256": "61a62d1480695051b5903b749b30f818a0a8000162c93d22206e490c108d156c",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-02T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-03.csv.gz",
+      "size": 2251105,
+      "sha256": "1cf926c330ca86f46db0a0eeca7bb249a95bef3dbdec87f8eadb442ca8cdbcfc",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-03T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-04.csv.gz",
+      "size": 2251543,
+      "sha256": "5a132f2c44c7018b84106360e97d8405c0e882f7788462fc91223ae1229e1d3b",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-04T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-05.csv.gz",
+      "size": 2254790,
+      "sha256": "3941a95a8e578aef7bdc3c9f0535640bff600d39103a34242b8ee5f11bad7605",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-05T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-06.csv.gz",
+      "size": 2256044,
+      "sha256": "0b53cd3d02db0260ebcdaa27a68493f2ed75038966087c2f1d8bc266dda5dd44",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-06T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-07.csv.gz",
+      "size": 2257588,
+      "sha256": "0776fe3f937be7646b6ee00b2507eb56fd26c4dbb9e82e433aa82d87a4d99a20",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-07T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-08.csv.gz",
+      "size": 2257308,
+      "sha256": "87591c93a549e93525ea6719dd9aa782eafe0d88e21bafd8969455e4b921b235",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-08T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-09.csv.gz",
+      "size": 2259863,
+      "sha256": "a1c86f7681b17030af82a8758d39fd5f6039245619d3005fea39adfb48c7c6f4",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-09T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-10.csv.gz",
+      "size": 2263320,
+      "sha256": "5ef212332a039fede7c8e14c8f9746d4002571706c92d88187b1bc983f9cdafe",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-10T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-11.csv.gz",
+      "size": 2265642,
+      "sha256": "745bd1f60562e2b47738f69751259ce2a4804e4bf98edee3c000bb10063cfbe3",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-11T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-12.csv.gz",
+      "size": 2273291,
+      "sha256": "80cfd94838c568c8b4058444836622dc7757a76f4f7fac6a34a695e57f322188",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-12T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-13.csv.gz",
+      "size": 2275198,
+      "sha256": "23b504a6afa8a7f7c0a9914c48eca95350bbc4ffee6f00e82a2295ca9cff598c",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-13T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-14.csv.gz",
+      "size": 2274994,
+      "sha256": "58991b27dc1fbd4790b137fb6b949e4f6f68bccc7165a356da08bfbeb1502764",
+      "model_version": "v2025.03.14",
+      "score_date": "2026-06-14T12:55:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-15.csv.gz",
+      "size": 2412604,
+      "sha256": "8ebaa5e6d27210baf2f6b04ffaa0fb449a7d4a8e8e47451f84abba0fad1ea21a",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-15T12:03:41Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-16.csv.gz",
+      "size": 2415095,
+      "sha256": "ea59abb72ac54538b458fa96455bb4c3e89a09bac1c947584096db66a69f0b71",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-16T12:03:06Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-17.csv.gz",
+      "size": 2418200,
+      "sha256": "ba2d791cc60247a6bab9f1ef84ac7fa0439adab30978ebd7abba4b58a20eb871",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-17T12:03:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-18.csv.gz",
+      "size": 2421127,
+      "sha256": "5f31a35c5d731bea61f4ec08558a76c6094aa2ecf76a7083866a76a78cc8fdb1",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-18T12:00:27Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-19.csv.gz",
+      "size": 2420986,
+      "sha256": "67412c7270a7f1c1cf7beb2384d765338c1eb38f184949e13059250f5c5b0a8f",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-19T12:03:05Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-20.csv.gz",
+      "size": 2421378,
+      "sha256": "d4131978619c855a61955b19dd100d73398b1532850bedb838a649e742e14130",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-20T12:03:10Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-21.csv.gz",
+      "size": 2421434,
+      "sha256": "6c12e6345672adeac82ec65c4a5108b6b1e362f59d27e79e2afddef9eded2652",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-21T12:00:28Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-22.csv.gz",
+      "size": 2420901,
+      "sha256": "737689c2188d8eac3a0dc89f6fd1513dfe894f428b2c1495539cd0e69929ff46",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-22T12:00:26Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-23.csv.gz",
+      "size": 2426569,
+      "sha256": "cdd586a159b8cea3c8330a4759ec17ea63845b9070b2006d42cd0ee7cf1df217",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-23T12:00:25Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-24.csv.gz",
+      "size": 2428741,
+      "sha256": "0fff23c86b9890477f2ee8ffc3a393e2012198738adf5f30a8094e8201534587",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-24T12:00:27Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-25.csv.gz",
+      "size": 2432303,
+      "sha256": "e29a90ecd090f2e90fd182b17f72aa59667ca96599a8fdeb3c26907443bc88b6",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-25T12:00:26Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-26.csv.gz",
+      "size": 2433063,
+      "sha256": "531127420d2f151d7caea2fbc1c418903aff5719b1b99af61bc35cb713d97363",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-26T12:03:43Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-27.csv.gz",
+      "size": 2436312,
+      "sha256": "521c228f2bccdb6f59f7122b6cdb2cff56a5bcea9c1d17cc202311df72c2df14",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-27T12:03:38Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-28.csv.gz",
+      "size": 2435831,
+      "sha256": "d76dde3211054d6b34143e4e0f1c5ede8f01ba50712977cdb971cade17253a61",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-28T12:03:37Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-29.csv.gz",
+      "size": 2436762,
+      "sha256": "ea11172b498da5b53aae14281770bb74c257845cb9951a95b296856d1c43d021",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-29T12:00:29Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-06-30.csv.gz",
+      "size": 2439690,
+      "sha256": "20865c065791998521aab3cc480fcb5b07c2826a569da5bd95dba4bafeeae1c4",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-06-30T12:00:29Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-01.csv.gz",
+      "size": 2442935,
+      "sha256": "3aee5c0acb2c456a14b45618d239c69d644afc73c08f61e9e8de5641153d5b36",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-01T12:04:57Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-02.csv.gz",
+      "size": 2446070,
+      "sha256": "92c983ebb0247076a9809abb5641bade10ea4ea3bd570e30b7013ed0313da122",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-02T12:00:26Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-03.csv.gz",
+      "size": 2446737,
+      "sha256": "cf4bfcf53e28a30d5ffdb21bc5a92e806f2ef1ad2a1aebaf53e71314571dd2aa",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-03T12:00:25Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-04.csv.gz",
+      "size": 2448366,
+      "sha256": "7ca20d031bb288c1e049e8dbd7894f5fdaf7c43a2f2d8e3282eb2fade485e657",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-04T12:00:27Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-05.csv.gz",
+      "size": 2448810,
+      "sha256": "07fe80065b5bff9a5a0d7d3064ec1db95ec2e7045de601ca49f26d92ad008421",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-05T12:03:40Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-06.csv.gz",
+      "size": 2449968,
+      "sha256": "37c66d65bf9bd0e5ba9bcd8a9798266d09828fdf2073269fd166b50e610ab974",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-06T12:02:05Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-07.csv.gz",
+      "size": 2450791,
+      "sha256": "871db53e4a1f98fc1b7d87ea7045a4af1de1c420922f8408aa2c4f5ce11d8d86",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-07T12:04:53Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-08.csv.gz",
+      "size": 2451977,
+      "sha256": "0bb84adf9b0cb61c7fadc5e50d3343d572a278ed217f94cdd5396d8c63e7b47d",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-08T12:00:17Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-09.csv.gz",
+      "size": 2454079,
+      "sha256": "05eda321a009e35ec9af8c12119c1d93788b44fb8e8010ac9e919494baab996e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-09T12:03:07Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-10.csv.gz",
+      "size": 2456588,
+      "sha256": "30ecc9279ee79c7a34c911778ffe036fcbaa81718a54fddd4e1f5a9c5e512c9c",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-10T12:00:34Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-11.csv.gz",
+      "size": 2458292,
+      "sha256": "551c7761e52c2e3cc2631a60cb63513ac8a0d148f1d5aca4751dc68e6c930b4b",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-11T12:00:29Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-12.csv.gz",
+      "size": 2458245,
+      "sha256": "77c98b0bc8e68f0e3ed20fabfd8a6b8981807785d085f4b408a2135cfdf37e47",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-12T12:00:29Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-13.csv.gz",
+      "size": 2459585,
+      "sha256": "d4a0ce75c78805c5590907dae67221713d13283f4cf040d9ec9a70f04fb2ba84",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-13T12:00:30Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-14.csv.gz",
+      "size": 2461735,
+      "sha256": "2158c18f8d378e91a17eaa554e2ad676c0d4dfb59b523cecaa1fc4b69771991e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-14T12:03:54Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-15.csv.gz",
+      "size": 2468369,
+      "sha256": "419977fbeeba17391ba4de58d46783fd084e7521008da5d6fa6168ec25769fb9",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-15T12:00:34Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-16.csv.gz",
+      "size": 2469577,
+      "sha256": "e2e3076d6f0c1b028921ee37d6c8212ec0c660d0a2adf311607bfffadcbf85a4",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-16T12:03:48Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-17.csv.gz",
+      "size": 2471403,
+      "sha256": "6650e0a690b172b34bc75db6dcd8739796e107b400fffac265c43761fdd3dcfd",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-17T12:00:27Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-18.csv.gz",
+      "size": 2473937,
+      "sha256": "1407cdc8345a7617ec99696affdbc946cc5e5af74ac3f4f413902a8b64f36b48",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-18T12:03:17Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-19.csv.gz",
+      "size": 2473750,
+      "sha256": "8fd145bd950e1c768faf950c03de99955e79014a074caf74b8c6609a9509ace3",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-19T12:00:28Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-20.csv.gz",
+      "size": 2476223,
+      "sha256": "45049dff48398eecd5ded28d282119f506e64010c0e3630b8f060ff63571eb8c",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-20T12:03:12Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-21.csv.gz",
+      "size": 2478446,
+      "sha256": "12b87c4321f506d39f42698e4fdb13be452df240121fe78fed8a2ea036fd31fb",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-21T12:03:42Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-22.csv.gz",
+      "size": 2486510,
+      "sha256": "d346183a98f2db39924325b83acce6cf0c50d719ad93ba8dea4810d36b95b092",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-22T12:00:31Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-23.csv.gz",
+      "size": 2488569,
+      "sha256": "ba5f0661236db5286ae2a9fe94d295ddbf099ce8540a5394cc074c64994aa67b",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-23T12:00:26Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-24.csv.gz",
+      "size": 2492359,
+      "sha256": "5f043db7eff9ae3512cc435672a8a4fdb48cedb918764a00f611204ea99c435e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-24T12:03:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-25.csv.gz",
+      "size": 2494531,
+      "sha256": "00e5728fcd7bdd93ae5e2a410ce86684a4b8586658188c176251a3e79db26cc3",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-25T12:03:41Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-26.csv.gz",
+      "size": 2494526,
+      "sha256": "85e3103b912b4ca2832b6f34f1149739961750953cfbe90c19f60ae822ada21a",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-26T12:04:59Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-27.csv.gz",
+      "size": 2496025,
+      "sha256": "360f4559bb3db136501515ce29f045553300b9dd1acdad49fd81b0f805b79b12",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-27T12:04:57Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-28.csv.gz",
+      "size": 2497751,
+      "sha256": "129da0603a48ec2d07dcd386b39bad58287fde0a0e20ca625834a80034b1a95d",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-28T12:00:27Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-29.csv.gz",
+      "size": 2499565,
+      "sha256": "50826ea410204bb4c99cfb66d856bf1cce594bb0943dea97b196b3a3a3590186",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-29T12:03:07Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-30.csv.gz",
+      "size": 2504230,
+      "sha256": "0c9daab1bb7e35f1d531497e6f3ef2b76bfd02bb63955feee7a0683a63d9eb80",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-30T12:03:05Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-07-31.csv.gz",
+      "size": 2506337,
+      "sha256": "cf6602526fb6eb264129381fde30320fbbc1235fe00ae023691c26122e543e67",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-07-31T12:03:43Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-01.csv.gz",
+      "size": 2507180,
+      "sha256": "eda73271023428e8bec132906050ed0dc53f8e052affe7121cc20372b20081b6",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-01T12:00:31Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-02.csv.gz",
+      "size": 2507185,
+      "sha256": "2607c4e20ddcb540921d16079a027162f0d69904eacfd39191c7c05d97591972",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-02T12:03:13Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-03.csv.gz",
+      "size": 2508985,
+      "sha256": "1e04813559991e0f9e9f11422912a9eca3c3be2b46741b74c92e72cbed2dfac5",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-03T12:00:16Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-04.csv.gz",
+      "size": 2511575,
+      "sha256": "6bb2c86d54ac209b1a8e717370e88bf54b198a8ce6e0c8313804c7bf6fbb158a",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-04T12:00:14Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-05.csv.gz",
+      "size": 2514351,
+      "sha256": "f4c05be7ace4b03f7ffd5e01dcccf7fab13561bbc5c18fa38af37fa69538c2d4",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-05T12:04:55Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-06.csv.gz",
+      "size": 2517079,
+      "sha256": "3613d6d9c4f36a6f7a015089a4a4e29c8cd55dba0431f9882783bb7911d06df2",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-06T12:00:30Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-07.csv.gz",
+      "size": 2520458,
+      "sha256": "859eb624d53463783c9eaac6bf3ba9158dd2ce111b6d0b8a53b583db4ce6b47e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-07T12:03:11Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-08.csv.gz",
+      "size": 2520541,
+      "sha256": "05f2960a04e073955ecaffd2f5800d3d22df515de118ecc5244d8eab2e3b2fed",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-08T12:02:54Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-09.csv.gz",
+      "size": 2522479,
+      "sha256": "00172a045b0bf9c8dcf8168fea54cec6aaf34d47a2847cb790690c331c9fe027",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-09T12:02:47Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-10.csv.gz",
+      "size": 2523333,
+      "sha256": "daf682ec68bea44cc1b7a5e2a46fe03a743b35ef347cb2d6d8d5674f1d3bbb63",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-10T12:02:48Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-11.csv.gz",
+      "size": 2527400,
+      "sha256": "e284d95634b71a38c52e98ee34f6e8ec15551becef45c1801f997fc82b8d6ed3",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-11T12:00:17Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-12.csv.gz",
+      "size": 2531719,
+      "sha256": "ef0ea3dc412d62f403e6039672e24f3822fc67bcc51f3f0986f0ac7f36b7f47c",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-12T12:03:51Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-13.csv.gz",
+      "size": 2534622,
+      "sha256": "85e1388decac73df3da2870e18fbcdde08122abe20c8d34155c86522e83f170f",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-13T12:03:51Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-14.csv.gz",
+      "size": 2538994,
+      "sha256": "3b2750d08767fb700fdf1db031db37d3b3a409560b314ff9fdf606a54e1b51a6",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-14T12:00:27Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-15.csv.gz",
+      "size": 2543434,
+      "sha256": "c376c70485b1aec8f8b0537791aea22b40990f7b8898716dad2272096e96190b",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-15T12:02:44Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-16.csv.gz",
+      "size": 2544736,
+      "sha256": "d8a48f4f3ff711e59b6d994f73de16d6a2bc21354b690589ffb2417c14c6d6f1",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-16T12:03:43Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-17.csv.gz",
+      "size": 2546842,
+      "sha256": "ed52fec780a8bc30737740cf6f8453ca7b154117a5f36e71987b3ad4b321c33d",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-17T12:03:47Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-18.csv.gz",
+      "size": 2549906,
+      "sha256": "b6fa67e7fd76d49bc902b65d5d9388c9011dbc72d4ebbc9c147ff4c109096264",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-18T12:04:07Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-19.csv.gz",
+      "size": 2557427,
+      "sha256": "8bf773fefebf4ec51fcee8e0885d8eb9d4d10cd9dce167ddd5d6dd9883cf9953",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-19T12:03:07Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-20.csv.gz",
+      "size": 2562425,
+      "sha256": "ac5dbe54b2528081bbd2b0fa3e62f9c61f5fb43fac31b025a6cb2ba154fbe076",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-20T12:03:07Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-21.csv.gz",
+      "size": 2565242,
+      "sha256": "9b39426cad195d5553f6b20c220842f02adc83aa0a7dc588e682a7e2e48f6ea8",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-21T12:03:15Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-22.csv.gz",
+      "size": 2566815,
+      "sha256": "caa0aedd51a28ff5f463cc74fd08ab4fd1c2c5f08b19427c3a42b78bd4edd613",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-22T12:03:36Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-23.csv.gz",
+      "size": 2565863,
+      "sha256": "1b122b40667ba69f338456d15d7f8fbd58349d73b615933b8951c0ae20b46bba",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-23T12:03:05Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-24.csv.gz",
+      "size": 2570898,
+      "sha256": "8cae68542b78435cce77baa1a2f1ad2e766d897c6e0b10942eb4f0ab1e54f741",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-24T12:02:36Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-25.csv.gz",
+      "size": 2572341,
+      "sha256": "c30ff5aec358e469b96d8426e1d3f6104472b009b1fc385f538bd1a30232a339",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-25T12:03:58Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-26.csv.gz",
+      "size": 2577312,
+      "sha256": "abfb9adebd2103bcd49b3341b82e6a7b2cfbacb09034f2d6f1ba32649a138389",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-26T12:03:02Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-27.csv.gz",
+      "size": 2580138,
+      "sha256": "199ee43aab7320e6d537d31d1e2f9c3386917e0472051e09a9bb88d094f7cf78",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-27T12:07:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-28.csv.gz",
+      "size": 2579990,
+      "sha256": "ee228ab48d3960b32a27f8760978391f7f1fd427c21fca513576f85491b963d7",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-28T12:00:26Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-29.csv.gz",
+      "size": 2582267,
+      "sha256": "8587fd6586774ad1748ebb98130e98bb3b0e937c56fd026317ac31e4d047dc91",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-29T12:03:14Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-30.csv.gz",
+      "size": 2586312,
+      "sha256": "c6e1090d36708388fa10425d642db88f287b1efc820e7fbef290dce5377149d6",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-30T12:03:42Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-08-31.csv.gz",
+      "size": 2586394,
+      "sha256": "4d7785dc303ed6ccbeadd779943dd541b32aa62eac01ffc80465bf96d87dcbe0",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-08-31T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-01.csv.gz",
+      "size": 2588389,
+      "sha256": "83638fae7e1f13c1167c83ee7e878a301689fbfce8a7a0621e2d5ea60ee2c366",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-01T12:03:04Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-02.csv.gz",
+      "size": 2591935,
+      "sha256": "8bbe88b09d626591bbc68ef1488838ce4a4d9537c216ffbe66c7d501c2ec266d",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-02T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-03.csv.gz",
+      "size": 2594018,
+      "sha256": "938f65f7c5203f1276f1fba1e331fef8bab4a5e12676910ff3a73ff2a941650a",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-03T12:02:51Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-04.csv.gz",
+      "size": 2595619,
+      "sha256": "24d354b57131ae058884bf0485991ec8fd2d1afa836ccbd04c03c1eee94404fe",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-04T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-05.csv.gz",
+      "size": 2597491,
+      "sha256": "1a1c9b0a18f686806297ae60dfbaa6339550ba093f137157b8550f2f1d85b5c9",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-05T12:00:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-06.csv.gz",
+      "size": 2600035,
+      "sha256": "9e66122eb0860578c1b2b72ea27d34fb561e7984512b9974bfaeea57033d2b53",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-06T12:02:50Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-07.csv.gz",
+      "size": 2601232,
+      "sha256": "7737a9874fa1afa9651f33ace717ec7f216856af4b098dcb349ae6899631feb8",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-07T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-08.csv.gz",
+      "size": 2603492,
+      "sha256": "3f3030420243ce83f2b02d15b0e99a841016add8c2fb594427562e650cb25819",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-08T12:02:46Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-09.csv.gz",
+      "size": 2614429,
+      "sha256": "955465ed28325d87d2d51d8e60533f8240ba819b78ba7d2dc8e4edab04d9d3f3",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-09T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-10.csv.gz",
+      "size": 2617620,
+      "sha256": "6d02b0ac45f4d51f5c09fac260b222d6ce503032de0ad67ce083bffbb71b27b6",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-10T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-11.csv.gz",
+      "size": 2620216,
+      "sha256": "36e793fea920d9f0af62516c9ceed759b77f2da4f43421d3a02375d3c31a8cba",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-11T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-12.csv.gz",
+      "size": 2625110,
+      "sha256": "05a618224ea89b6e499c34d31ed843c2ccc9a93e01bdd784b3057d961af038e8",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-12T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-13.csv.gz",
+      "size": 2624106,
+      "sha256": "0a62c8d8f9cf8bbabd48ed7934922f1cff8046bdef5c225194c3c91ed31b5a04",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-13T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-14.csv.gz",
+      "size": 2625903,
+      "sha256": "485f9ede6a4637429f00785bcf8a1f894074f6d1b2d146e47b28c0fe1c34a56d",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-14T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-15.csv.gz",
+      "size": 2632486,
+      "sha256": "4cad31b9faae7997904dd5d28ce2900f0ddd50071c103019e5dfa531aa33d962",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-15T12:00:11Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-16.csv.gz",
+      "size": 2639614,
+      "sha256": "2e77443fd7a0da43c9a8a29951807190c8728933d9e0512931008dfe56888744",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-16T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-17.csv.gz",
+      "size": 2645409,
+      "sha256": "388c2b40cf18d3bff78cf70598c8d5d77b630bb5346673b5df1ba07aeab99428",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-17T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-18.csv.gz",
+      "size": 2651322,
+      "sha256": "d292a4322488f03993c4c2d99b83eb5a520c29392ea8d28664b4e0eb573296a7",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-18T12:00:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-19.csv.gz",
+      "size": 2655040,
+      "sha256": "4e4a0fdd47fccb8c2f5e54f1ba283a81eb1d6befc4ee380cad7ddde36a1ad60d",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-19T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-20.csv.gz",
+      "size": 2656759,
+      "sha256": "6e5d46d4fa7f7229fa41813e01ea9a56221fa082244323470a70911e984275b6",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-20T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-21.csv.gz",
+      "size": 2653502,
+      "sha256": "d092050f0ac111c2a2dbd2eddd8c7e3d4d1be1bdea1d8f3b33d91b42a96b066a",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-21T12:03:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-22.csv.gz",
+      "size": 2658506,
+      "sha256": "a69ed4dcfb4d76e3dce6251a0a46fa109d3e65b6026ae5e43aacf0462c4c59de",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-22T12:02:55Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-23.csv.gz",
+      "size": 2662848,
+      "sha256": "aa94e003ec2b68ba69d863caf6f6da8e02dbd343df81bf7e7ac81a9e24f8a14e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-23T12:00:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-24.csv.gz",
+      "size": 2660997,
+      "sha256": "d893ecc7582383ed93a1a89f4bdb02d8c4b24c9ca9386bece04d2237aed3e3b1",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-24T12:00:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-25.csv.gz",
+      "size": 2664342,
+      "sha256": "b301f4bb31b0c3054ced61d5537769912c68dca496773ad065df173199f18fa5",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-25T12:03:13Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-26.csv.gz",
+      "size": 2668752,
+      "sha256": "427228595a4a38af0b9326b728e5d4dfa525f738e3a6698814ea096026673a28",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-26T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-27.csv.gz",
+      "size": 2671545,
+      "sha256": "594eb987e2834512078c7f535bef85ebfeb31af538eaeb2802d7a4308e88b659",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-27T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-28.csv.gz",
+      "size": 2672841,
+      "sha256": "a6618aa83ebe48ac7501e8c93fb09fc5b57e3641f80dc942ef7ce9cd1eac2903",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-28T12:03:10Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-29.csv.gz",
+      "size": 2675299,
+      "sha256": "d254f4a74b7659f5d8dbb437826da5cbe830606bb15cf5e63da4e4558f33ffab",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-29T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-09-30.csv.gz",
+      "size": 2678958,
+      "sha256": "0dfa6f371b644a7b1c09be5faffabd2d6c8d719fdce9a6be768f4a0dda4c4d8e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-09-30T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-01.csv.gz",
+      "size": 2681877,
+      "sha256": "3feb16d42f0ec9a22f2951a63fc58a10e588fedd9e579c584c5014743a24451e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-01T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-02.csv.gz",
+      "size": 2686336,
+      "sha256": "7d5d92efcbc3fc330d96c772c8ae6916542fb4c2e27c356f49e290e817a4e63e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-02T12:00:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-03.csv.gz",
+      "size": 2687243,
+      "sha256": "fad78a8dfbf5903599abd19824578b074990a90ca44a0716d45d0d41a5660fb5",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-03T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-04.csv.gz",
+      "size": 2688763,
+      "sha256": "aa00e855fa265ddd70f3d9d303806b03e753da829a75f29d3b4551ba26bcb88f",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-04T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-05.csv.gz",
+      "size": 2690287,
+      "sha256": "b7ec1b37d0a80c9acb003f99339705928feae7a90bd54687df5d0ce4a9a26855",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-05T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-06.csv.gz",
+      "size": 2693911,
+      "sha256": "434117677b97f625fe683e93bab87d5239f844ee20585807818a06de74fe26a3",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-06T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-07.csv.gz",
+      "size": 2697781,
+      "sha256": "59fb25992ba2ccc67bb326596a01068c6b2e1289096db78b273fb62a9772167a",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-07T12:00:27Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-08.csv.gz",
+      "size": 2701298,
+      "sha256": "1fc280153c23dbba9020132ae4e3e8ded4eb59846258e96c0ad89614c9559d27",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-08T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-09.csv.gz",
+      "size": 2705070,
+      "sha256": "2470f5eb7f664dd283678d51baeb64a7d3749c2182c4b0b17ccd907573b8432e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-09T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-10.csv.gz",
+      "size": 2706276,
+      "sha256": "46d23ca8b8822d42f89f5de05eec8b104ee8c3e1d822bc16c6266edde1462cfc",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-10T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-11.csv.gz",
+      "size": 2708040,
+      "sha256": "34485d61199d65ee553dc523615a0853dd158f071777fb62394b3fd5c874f344",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-11T12:00:25Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-12.csv.gz",
+      "size": 2710075,
+      "sha256": "89dc7059fc3fb2e2f5fceb2e91fa94383673c53d07d9209d62bbb40423e2b26a",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-12T12:00:26Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-13.csv.gz",
+      "size": 2715469,
+      "sha256": "bddf134d8df100c5c1fee3c9fca282885c3828ddc9a536617592eb4648d8c993",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-13T12:03:00Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-14.csv.gz",
+      "size": 2730119,
+      "sha256": "e255326ab77a4ad216a138f052bbe6e683d6667b22790b4dcc1a7dc199c05e85",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-14T12:00:24Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-15.csv.gz",
+      "size": 2734482,
+      "sha256": "a1bcce6fad7aeb11506c602a2fa8b393f516e7c874a0b78c49eb9e7c052964b9",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-15T12:03:56Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-16.csv.gz",
+      "size": 2738597,
+      "sha256": "0647405e86c84cc6dc9f0b7b3270589a52e9599d63c15ff53defa34b6f41894f",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-16T12:02:51Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-17.csv.gz",
+      "size": 2740378,
+      "sha256": "96b3eee2180059d8a06e247eddd0ebffc70635e826c17c2eab199d6ad0a7e6e9",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-17T12:00:28Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-18.csv.gz",
+      "size": 2741857,
+      "sha256": "5872dbab98529ce54bd042e62c8efbb8ee25aca1ddaf4e9af41d951e5b9791d5",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-18T12:03:10Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-19.csv.gz",
+      "size": 2743807,
+      "sha256": "80819f94057089bcd2e3c4d0377de3b7948e41b07062c4237618973e828ef96f",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-19T12:00:27Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-20.csv.gz",
+      "size": 2748018,
+      "sha256": "97899c39406cdf426b8d08aca7477e8d907ece9ad176d4b874393a7cba0f4da3",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-20T12:03:06Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-21.csv.gz",
+      "size": 2762553,
+      "sha256": "6a9153372588054fba852844e0072cefcfece32786ffebe14c30e9ec0467df00",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-21T12:00:15Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-22.csv.gz",
+      "size": 2766315,
+      "sha256": "c92bb26fe3a0ac01c0bf3e0838a799cb2ce52e5e63057fc2b982d0fa57a8cb35",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-22T12:00:12Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-23.csv.gz",
+      "size": 2767303,
+      "sha256": "a92f4b9f28006420a11db24c50c9e30290f9b54884c48fca9e87bf936d68cb62",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-23T12:00:28Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-24.csv.gz",
+      "size": 2769604,
+      "sha256": "c10f258994bb50ae7c24cb8732f9ae9c13b7491a169dbe522e7b656f50da9c45",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-24T12:03:08Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-25.csv.gz",
+      "size": 2773610,
+      "sha256": "33e51ccdccdd1bc160a37fa979e14d78a7b2dd456c48e2f351ec4380580b565b",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-25T12:03:13Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-26.csv.gz",
+      "size": 2775639,
+      "sha256": "321ba69d752fe4e807c12a53d3459e5589499901709f5317ae87361ee16e60a8",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-26T12:03:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-27.csv.gz",
+      "size": 2781640,
+      "sha256": "31899a12ce0d97034f32eff8c9173811b04835696c6768c1ae4b71fdf7f8f96d",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-27T12:03:15Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-28.csv.gz",
+      "size": 2785381,
+      "sha256": "aa9eefe4155babd88985c26528087bba5053405d4d64aed85ea5dc5c2e16c4e9",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-28T12:03:13Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-29.csv.gz",
+      "size": 2789117,
+      "sha256": "221453f92968acfb993022670cd551664d0b42efdb7000b9a3746b7060ecbf0e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-29T12:03:14Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-30.csv.gz",
+      "size": 2792728,
+      "sha256": "534760a350c8c33aa032cf774b2dd7526214c4b9e2492e30a210574f3e9320c0",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-30T12:03:08Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-10-31.csv.gz",
+      "size": 2795240,
+      "sha256": "7bb880e89b8fef5e486f13688d92854bd7b3cc77a2d4815c46001c64318455e6",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-10-31T12:00:27Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-01.csv.gz",
+      "size": 2797262,
+      "sha256": "3b55e2c91409b126634d7e77ce0adc51d1af7f028edd38b1f0403acb54216687",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-01T12:00:16Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-02.csv.gz",
+      "size": 2796673,
+      "sha256": "86885067d459c6f3ca888bfeb6219d536b428afda9a776c14b48c82bb6a85635",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-02T12:00:30Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-03.csv.gz",
+      "size": 2801395,
+      "sha256": "8ab213cda736e3867e0d326977c1220ea20bdf12af5b7fb09ec805c1fb4b4312",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-03T12:00:27Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-04.csv.gz",
+      "size": 2805897,
+      "sha256": "9ad7fe451cb1de8c806fe0e95b8dba08f8a12a60cfd5170c82127a0bdbd17c3b",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-04T12:03:12Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-05.csv.gz",
+      "size": 2808842,
+      "sha256": "cac7485b3aa46d0741d3cfa26b22ed86b4bf9c885648eb2dc011537becb46ca7",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-05T12:03:04Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-06.csv.gz",
+      "size": 2811554,
+      "sha256": "8106a2d5d5e1569a47bffac3471557c4b26edf40cf3e952ddf6ed1bd8d05409f",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-06T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-07.csv.gz",
+      "size": 2817190,
+      "sha256": "2ecb94b5788af0b9e5f71b303b752c7e6b63a9ec83385a524a65383a4e398e5d",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-07T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-08.csv.gz",
+      "size": 2818450,
+      "sha256": "8014978e643bdd4401a53d542365299e0445674c190981fedf39fe7829edf46b",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-08T12:00:26Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-09.csv.gz",
+      "size": 2820519,
+      "sha256": "23bda31009c5c72fe7cdce2bc60b06bc9f41d113d631f13971192f4657ed714a",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-09T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-10.csv.gz",
+      "size": 2823707,
+      "sha256": "0b5fea6b725cb1a01ec7f1cc266b8422eeeaa00034c306ccf57f0e11b2c69f8d",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-10T12:00:24Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-11.csv.gz",
+      "size": 2837556,
+      "sha256": "1f57c666e70798638d84923302d2d54bc52b3da71e49984bc8f13e22291818e7",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-11T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-12.csv.gz",
+      "size": 2841325,
+      "sha256": "c786d3941114d010a9b63f382e6a96ff10f8b7504dd0f1a3499fee7d335370d7",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-12T12:00:25Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-13.csv.gz",
+      "size": 2845761,
+      "sha256": "7bf2ccdde4c325bf58893dd213b273fe2b65b251c6425960514b3ef9224748ff",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-13T12:03:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-14.csv.gz",
+      "size": 2849094,
+      "sha256": "54c08501bdf3d354935d92092b79e4ff1e64f459ae2052226e3025321c8b8c38",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-14T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-15.csv.gz",
+      "size": 2849232,
+      "sha256": "4d8312933ed44df83077ed2c120f418ecdfc6309f66b677666fe4b71f46e5675",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-15T12:03:04Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-16.csv.gz",
+      "size": 2849542,
+      "sha256": "ed50c47e22890dae2c6dcf24c94545c75671e0a52f9bc0a342d2cf4ceee84991",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-16T12:03:16Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-17.csv.gz",
+      "size": 2853425,
+      "sha256": "c5461cfbe0eda5d148b28df723d5b13239c4aedcb5123dd5338de0c0b20c0de3",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-17T12:03:07Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-18.csv.gz",
+      "size": 2861458,
+      "sha256": "3b77048ef8d0b3cec3d7a941bf8d0e39212f40e48071307f61074a6a69fa7b3d",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-18T12:00:28Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-19.csv.gz",
+      "size": 2866725,
+      "sha256": "9725c7b5370afe71f34529930379a640d20c618d7b98962469061520219bcd2e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-19T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-20.csv.gz",
+      "size": 2873592,
+      "sha256": "d4821701cd00f6c2b7af21ff5c7e131a976668c4367d5d8931298c1c95ac93a2",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-20T12:03:05Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-21.csv.gz",
+      "size": 2877485,
+      "sha256": "759a333907ec8b9aa8a31d6f3abbf182bdc9b3dc725d51053aa0c919b9a3241e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-21T12:00:24Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-22.csv.gz",
+      "size": 2880337,
+      "sha256": "cd8fb93ef86b3feecd46ea79ceee9c9073353c841115bf294a30e7ed68d9a1db",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-22T12:03:04Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-23.csv.gz",
+      "size": 2880698,
+      "sha256": "bba0ae3392eedbb7a8658c9eac34d5c8b6a8ae3e84bb7c7b10769a82bd18545d",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-23T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-24.csv.gz",
+      "size": 2885252,
+      "sha256": "cb462a38ca3321282a72caaf4cad4ee8414bee0d0aeefb7b63344fd57c1c48d0",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-24T12:00:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-25.csv.gz",
+      "size": 2863319,
+      "sha256": "741a237a9989a939bb7afa52ac00f5f69da0ce54bc3fb17646028193286146ee",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-25T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-26.csv.gz",
+      "size": 2866690,
+      "sha256": "7d002768523501d6f1d6ee076a777f2eaa6aabf3e2546773eeeda795653a8c0e",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-26T12:00:25Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-27.csv.gz",
+      "size": 2870156,
+      "sha256": "e8e47529a5e976bad6e7a8e8993f9243c921c7fdbe5aa8be4b7775462d6a6d94",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-27T12:00:25Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-28.csv.gz",
+      "size": 2872544,
+      "sha256": "e83714ebd4f50fd8b42a9a86fd3d61e6ea43208bc09001dcf68a6546fa0864c3",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-28T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-29.csv.gz",
+      "size": 2872417,
+      "sha256": "5fe3e06284de180ed41874847a8fc7410f101606f3e61415e3d33b5db3507b20",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-29T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-11-30.csv.gz",
+      "size": 2875596,
+      "sha256": "e3089f47fe7b350a6d8b6ba0082131cb22869de02ccfe59972fbd797c3a4f3aa",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-30T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-01.csv.gz",
+      "size": 2914941,
+      "sha256": "e0fe81d3c0d3f94a4ab181170b7405a9c85a5446a81dd1f78dcebef63fbaff0a",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-01T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-02.csv.gz",
+      "size": 2920995,
+      "sha256": "97ed7c54b16e8d6b5315f19eba1dc59ca1cccd2c1ddd581032f61dcaa8dbb2d6",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-02T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-03.csv.gz",
+      "size": 2928810,
+      "sha256": "d8f6f5220a19cd8c2755ed5eb6b98275a9b04858421d8a4e4401a42ccf35b943",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-03T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-04.csv.gz",
+      "size": 2934227,
+      "sha256": "6655a7c554447534b13189bd7097e76146e6a598a6e7396fe47a3ebe5b4421a8",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-04T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-05.csv.gz",
+      "size": 2938242,
+      "sha256": "fca4b3ad718d83d08e3a8a8aa8dc1382c42d4550530352775e3c8c0d9109ddc3",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-05T12:00:22Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-06.csv.gz",
+      "size": 2941349,
+      "sha256": "df26a880402215cd48a2fc63ec9c0e2b542173019d361bd56bc47a3a61aca581",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-06T12:03:03Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-07.csv.gz",
+      "size": 2945326,
+      "sha256": "82e7f759a5fac39aa4200f613f72d634daa334e83fbf250b04573a85a4f6fa8c",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-07T12:00:35Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-08.csv.gz",
+      "size": 2948887,
+      "sha256": "47df4ffc6e71063de50c26517db6a2babcbebf6fdffd2fdefb4fbbca63afb824",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-08T12:00:19Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-09.csv.gz",
+      "size": 2966791,
+      "sha256": "3b9b78839c7bbb7500f2677acb73860c4b810d590396ccd8cac6dfaf357ef8b1",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-09T12:00:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-10.csv.gz",
+      "size": 2973250,
+      "sha256": "e0d24d6c8cca4b7e317e637ba24d6280690897c8d73fe4879152e321d5848820",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-10T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-11.csv.gz",
+      "size": 2976281,
+      "sha256": "f393cf0928a0b635bc9548a999dab71ee67d5aa134270392b5ffffda1695df0b",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-11T12:00:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-12.csv.gz",
+      "size": 2978926,
+      "sha256": "192762bbf1504adf81e2a54633aa38be111edec47a5ba51f38e1dfd30b06bbce",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-12T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-13.csv.gz",
+      "size": 2980582,
+      "sha256": "3d8b41ede093b608370476a96f6c59709a4a9d2c3b3824683fce68e5bb8eee37",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-13T12:00:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-14.csv.gz",
+      "size": 2981328,
+      "sha256": "7b2be61720c19b3182422bd39d4b7f91fb04f940857f9dd3b78ab05210f03e36",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-14T12:00:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-15.csv.gz",
+      "size": 2991088,
+      "sha256": "8a61127b69403c322c557871643b57549c80acd752ac4ed88aab7ee72e4607a8",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-15T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-16.csv.gz",
+      "size": 2999799,
+      "sha256": "3d5d3d4e34c2fb8cc82fe0468617605cc4dfe4b3c84cd8b206c6abc36a76e6b0",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-16T12:02:10Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-17.csv.gz",
+      "size": 3007203,
+      "sha256": "f1ac70c8c2f78c45f3b2be33089183a9ae44b68c0ab3a36032e6720f2e14a7f8",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-17T12:00:21Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-18.csv.gz",
+      "size": 3011787,
+      "sha256": "d6adf111252ff7d561c8448ea3212d5ffed8652ac42b76c69f3a5bd3577f8996",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-18T12:00:23Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-19.csv.gz",
+      "size": 3015994,
+      "sha256": "3601cd2e367391ef13140862d4aedd6c5b7d39a1f99270f7ff4d6d130a00d920",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-19T12:00:20Z"
+    },
+    {
+      "name": "epss/epss_scores-2026-12-20.csv.gz",
+      "size": 3018533,
+      "sha256": "5c39b45ab7297224da824746b923154ad782541f2ba4316daaf6e8e9c9034e97",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-12-20T12:00:21Z"
+    },
+    {
+      "name": "kev/known_exploited_vulnerabilities.json",
+      "size": 2001245,
+      "sha256": "995789d1d2691cf7b98643f2a1bf927ad3aeb4bc507d8ffbdd6b7907c1268bd1"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2002.json.gz",
+      "size": 2192985,
+      "sha256": "f15e1ded843f02f6d506b61270d21e9afd092e19c93c4a611e34c8ebab9024a6"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2003.json.gz",
+      "size": 729848,
+      "sha256": "389647fd119f24250de58bf961da2d72eed6328fd26a6aa747a12d8dbc6925df"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2004.json.gz",
+      "size": 1490126,
+      "sha256": "8dbd1651a3b5e42e785732322a09daf5ccdd3fea27429221e546ca00ea2944c5"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2005.json.gz",
+      "size": 2172806,
+      "sha256": "380190361c509d26704ce988756bf64281abf055920e11a98158d31b18516331"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2006.json.gz",
+      "size": 3500858,
+      "sha256": "8c8bbac52d8ff5471bac1929538975d9ad3784270252654f2acfc1c92df3ee13"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2007.json.gz",
+      "size": 3605971,
+      "sha256": "7eea8dc7f0a12ec0570f671fbdeb3acb727bee489abcd8522c4120c415da072e"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2008.json.gz",
+      "size": 4185685,
+      "sha256": "4122419cb3a718d94c6a20f3b0a8662f702a7f7dae805e8501cbaf182e938095"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2009.json.gz",
+      "size": 4529552,
+      "sha256": "c63f0684a72e5799a36f3d74f96fb80897f42cddf0a5e4403bdff735e961d5de"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2010.json.gz",
+      "size": 4360963,
+      "sha256": "937b8246f1811438c8b2ddf511f124a4c533c99d589b73e5e37e0b074fcd2040"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2011.json.gz",
+      "size": 4277137,
+      "sha256": "a928030111c3e1e2d99aed58dbd0925fc21515ec97cd1fca8712890b33e00a8e"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2012.json.gz",
+      "size": 4873249,
+      "sha256": "7aa3152fe6dc67671d0dafb7b821d6669b20b557dfc1029ae66469b55cb40d60"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2013.json.gz",
+      "size": 5803616,
+      "sha256": "e5f6d68a2a14b425f5413216baf6c4e617a300af83497f8017334838419b3b56"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2014.json.gz",
+      "size": 4551991,
+      "sha256": "4a6345ba35a5f13fa57c864397e52a181d22fcbd9a690bcd5e4423b7e5bcd116"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2015.json.gz",
+      "size": 4214832,
+      "sha256": "f3d68da66795888050936bdc49f91381d510211e396355952c9af6886e0fcb1a"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2016.json.gz",
+      "size": 5172886,
+      "sha256": "afe56c850484091412183885a4070e6a41d6b867d7793d7a7ea78dbd48d81b68"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2017.json.gz",
+      "size": 7711157,
+      "sha256": "569fd76c9f08e79f85b2206052be9cb6d1e5efd9d5e98d72e5f226733d932f9c"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2018.json.gz",
+      "size": 8275489,
+      "sha256": "a721820b07a4c61231ecc9ba09bc47a08888b4798082c21b1ca50670865b6720"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2019.json.gz",
+      "size": 10212429,
+      "sha256": "999945864e88cdda469e2c8d120f3c6e3f790f76e9d1b159425b028385bcee0e"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2020.json.gz",
+      "size": 14019986,
+      "sha256": "cf8d090cfbe5587733e9793f3f32e1e6d18aa61133b26f1293fc37e1a329281b"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2021.json.gz",
+      "size": 16876496,
+      "sha256": "170af40cc442fca1353fadb4158eabe6846eb6e72182cbb0bed854b4d402c4a0"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2022.json.gz",
+      "size": 18472814,
+      "sha256": "25fc2ccf3716aef2f79e8cd38b3d48bc4d166fb510313822f522e717f20b886c"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2023.json.gz",
+      "size": 20341569,
+      "sha256": "2de3ab1191c6848ec10280a34f03a9a1aa0df90af373196f284618d17a76894f"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2024.json.gz",
+      "size": 25233642,
+      "sha256": "811d161febf936b497520f05d3c83bffabfce85022bd104bf0d32991ebdcded5"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2025.json.gz",
+      "size": 25993893,
+      "sha256": "1eff08400f20ed0eb428d79dfd46eda7593bed3b83b3f78ab4fbc28610c75268"
+    },
+    {
+      "name": "nvd/nvdcve-2.0-2026.json.gz",
+      "size": 57078726,
+      "sha256": "41ee0f8e11d8e46f0bd48b3569d169e8c38b916ea0a019d096840200ff3b86c4"
+    }
+  ]
+}
