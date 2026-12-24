@@ -16,7 +16,7 @@ functions:
 1. A classification offset. It is added to the adjusted score at Step 2 of the rating calculation.
 2. Confidentiality, integrity and availability requirements (CR, IR and AR), from FIPS 199 reasoning. The
    resolved requirements of the asset set the requirement weights of the base score at Step 1, and each
-   weight is 1.0 in version 2.0. The requirements do not set a ceiling on the rating (Step 11).
+   weight is 1.0 in version 3.0. The requirements do not set a ceiling on the rating (Step 11).
 
 The confidentiality requirement of the applied classification also decides whether the two declared-fact
 terms apply (Step 6), and it is a condition of the critical assumed vector rule (Step 1). The step numbers
@@ -70,7 +70,7 @@ The base score of a vector is computed from the CVSS v3.1 base equation with eac
 Integrity and Availability values of the vector multiplied by the requirement weight of the resolved
 requirement of the asset in that dimension, with one weight for High, one for Moderate and one for Low. The
 impact sub score that the equation computes from the weighted values is limited to 0.915 (Section 4 of the
-white paper). In version 2.0 each weight is 1.0, so the base score equals the CVSS v3.1 base score of the
+white paper). In version 3.0 each weight is 1.0, so the base score equals the CVSS v3.1 base score of the
 vector, and the requirements change no rating through the weights.
 
 The rating is the rating of the rating table for the severity level and the agency count (Equation 7 of
@@ -83,7 +83,7 @@ the asset (5 for High on two or more objectives, 4 for High on exactly one, 3 fo
 Moderate, 2 for all Low) set the highest rating for more than one agency (N5, N4, N3 or N2), and the ceiling
 did not lower a rating below the one-agency rating. Version 2.0 removed it, because VER-EVA-EPA gives one
 rating for a severity level and more than one agency, and the rating table is transcribed from the rule
-text, so the model applies no limit to it. Version 2.0 also applies no KEV minimum rating (see the
+text, so the model applies no limit to it. Version 2.0 also removed the KEV minimum rating (see the
 known-threats dossier).
 
 ## Class of Each Constant
@@ -117,14 +117,14 @@ Table 2. The rationale recorded for each classification offset.
 Two orderings are open to expert review. The first ranks the reach of a boundary asset (+2.5) above direct
 access to credentials and control (+2.0). The second is the -1.0 for Non-Fed Processing, which assumes that
 other factors already score the value of an asset as a point from which to reach other assets. In version
-2.0 the rating does not read reachability apart from two rules, so of the factors in the rating only the
+3.0 the rating does not read reachability apart from two rules, so of the factors in the rating only the
 proximate offsets can add that value. If they do not, the -1.0 removes value that no other factor adds.
 
 The requirements of each classification are asserted, from FIPS 199 reasoning. Boundary Asset, for example,
 carries High confidentiality and integrity although it holds no federal data, because its compromise gives
 access to the assets behind it. No rationale is recorded for each single value.
 
-The requirement weights are not fitted. Each is 1.0 in version 2.0, and a tuning phase sets their values on
+The requirement weights are not fitted. Each is 1.0 in version 3.0, and a tuning phase sets their values on
 the result of a study. The candidate values are the weights of the security requirements in the CVSS v3.1
 environmental equation, 1.5 for High, 1.0 for Medium and 0.5 for Low, and the fourth study of the
 validation plan compares them with weights of 1.0 (Section 2.6 of the white paper).
@@ -140,12 +140,12 @@ G132 reopens the question.
 - Requirements and offset: the offset is the one input of this factor that changes the adjusted score of
   every finding on the asset. The confidentiality requirement of the applied classification changes it only
   when the conditions of a declared-fact term or of the critical assumed vector rule hold. The requirement
-  weights read the resolved requirements and are 1.0 in version 2.0.
+  weights read the resolved requirements and are 1.0 in version 3.0.
 - Reachability: the exposure tier measures network position, not asset value. A public boundary appliance
   receives the Boundary Asset offset in the rating, and its tier is one source of its internet-reachable
   determination in the deadline.
 - Exploitability, privilege, known threats and proximate vulnerabilities: exploitability and known threats
-  add nothing to the rating, the privilege-gained offset is zero in version 2.0, and the proximate offsets
+  add nothing to the rating, the privilege-gained offset is zero in version 3.0, and the proximate offsets
   describe the other findings on the asset. None of them is multiplied by the base score, so asset value
   cannot increase them.
 - Agency count: it enters only through the rating table.
@@ -160,7 +160,7 @@ G132 reopens the question.
 
 - CVSS: the Environmental metrics use the confidentiality, integrity and availability requirements as
   multipliers on the impact sub-scores. The model applies the requirement weights to the base equation and
-  not to the environmental equation, with each weight 1.0 in version 2.0, and carries asset value as an
+  not to the environmental equation, with each weight 1.0 in version 3.0, and carries asset value as an
   additive offset with a stated maximum. With every requirement at Medium and no modified metric, the CVSS
   v3.1 environmental score differs from the base score for 80 of the 2,592 base vectors, each with Scope
   Changed, by 0.1.

@@ -985,6 +985,12 @@ labeled sets hold no CVSS v4.0 vector, so the conversion applies to no labeled f
 second row of Table 30 is the one figure of the Changed Model section that applies the KEV minimum
 rating of the frozen model.
 
+Version 3.0 of the model changes one rule of the deadline calculation, the deadline of a finding after a
+change of its timeframe (Section 5 and Equation 11 of the paper). It changes no rule and no input of the
+rating, and no threshold, offset, term or cutoff. Each statement of this record about version 2.0 of the
+model therefore holds for version 3.0, and no figure of a fit in this record changes. Version 3.0 of the
+paper states the same rating calculation and the same thresholds as version 2.0.
+
 ### Fit After the Changes
 
 The fit on the main labeled set is unchanged by the two changes: 84 of 94 findings exact, 10 overestimates,

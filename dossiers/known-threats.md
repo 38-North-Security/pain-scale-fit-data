@@ -2,7 +2,7 @@
 
 This dossier documents the treatment of known threats, one of the eight factors that FedRAMP 20x rule
 VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10). Section 6.8 of the white paper
-The PAIN Scale summarizes it. The factor has no constant in version 2.0, and the source of an
+The PAIN Scale summarizes it. The factor has no constant in version 3.0, and the source of an
 exploitation record is asserted (Section 2.4 and Table 20 of the white paper). The fit record
 (FIT_RECORD.md) holds the threshold fit and states what it does not cover.
 
@@ -76,7 +76,7 @@ vulnerability is exploited (Section 6.3 of the white paper).
 
 ## Class of Each Constant
 
-The factor has no constant in version 2.0. The source of an exploitation record is asserted and adds no
+The factor has no constant in version 3.0. The source of an exploitation record is asserted and adds no
 constant (Section 5 of the white paper). The CISA due date is a value that CISA sets for each CVE, and
 the model reads it as published.
 
@@ -98,7 +98,7 @@ finding.
 - KEV listing and exploitation record: CISA records an exploitation record also for a vulnerability that
   the KEV catalog does not list. Both satisfy the test, and only the KEV listing supplies a due date.
 - Criticality: the rating reads no known-threat input, so asset value and a KEV listing do not interact
-  in the rating. Version 2.0 applies neither the KEV minimum rating nor the agency-count ceiling of the
+  in the rating. Version 3.0 applies neither the KEV minimum rating nor the agency-count ceiling of the
   earlier model.
 - Countermeasure credit: it can lower the rating of a KEV-listed finding as far as N1, and the CISA due
   date bounds the deadline whatever the credit. An approved countermeasure that changes Attack Vector can

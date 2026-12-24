@@ -4,7 +4,7 @@ This dossier documents the treatment of privilege, one of the eight factors that
 VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10). Section 6.6 of the white paper
 The PAIN Scale summarizes it. Its one constant, the privilege-gained offset, is not
 fitted (Section 2.4 of the white paper). A constant that is not fitted is part of the model and has
-no effect in version 2.0. The earlier model, the model before the change to the impact-if-exploited
+no effect in version 3.0. The earlier model, the model before the change to the impact-if-exploited
 reading, added offsets on the Privileges Required metric. They are not constants of the model, and
 the thresholds of the model were fitted without them (Section 7.4 of the white paper).
 
@@ -46,7 +46,7 @@ The privilege-gained offset of the value of the finding is added to the adjusted
 and Section 3.1, Step 6 of the white paper). The offset is added in full and is not multiplied by
 the base score.
 
-Table 1. Privilege-gained offsets in version 2.0.
+Table 1. Privilege-gained offsets in version 3.0.
 
 | Privilege-gained value | Offset |
 |---|---|
@@ -54,7 +54,7 @@ Table 1. Privilege-gained offsets in version 2.0.
 | Partial | 0 |
 | No value, treated as Total | 0 |
 
-In version 2.0 the offset is zero for each value, so the privilege-gained value does not change the
+In version 3.0 the offset is zero for each value, so the privilege-gained value does not change the
 adjusted score, and the treatment of a finding with no value has no effect on it.
 
 The model does not have an offset on PR. PR enters the rating through the CVSS base score. It
@@ -73,7 +73,7 @@ white paper).
 The earlier model added offsets on PR at Step 4 of the rating calculation: +0.5 for PR:N, 0.0 for
 PR:L, -0.5 for PR:H, and -0.5 when PR is Low or High and UI is Required, beside the User
 Interaction offset of +0.5 for UI:N. They were added in full and together, so a finding with PR:N
-and UI:N received +1.0 and a finding with PR:H and UI:R received -1.0. Version 2.0 does not add
+and UI:N received +1.0 and a finding with PR:H and UI:R received -1.0. Version 3.0 does not add
 them. The change to the impact-if-exploited reading removed them with the other exploitability
 offsets, because a fact about how an attacker reaches a vulnerability belongs to the two
 determinations and not to the rating (Section 6.3 of the white paper).
@@ -81,7 +81,7 @@ determinations and not to the rating (Section 6.3 of the white paper).
 ## Class of Each Constant
 
 The privilege-gained offset is not fitted. It is zero for each privilege-gained value in version
-2.0 (Table 4 of the white paper). A constant that is not fitted has no effect in version 2.0, and a
+3.0 (Table 4 of the white paper). A constant that is not fitted has no effect in version 3.0, and a
 tuning phase sets its value on the result of a study whose method is fixed before its data exist.
 After version 2.0, a value changes only in a tuning release, after a study with an independent
 reference has a result (Section 2.6 of the white paper).
@@ -115,13 +115,13 @@ and -0.5 for PR:H were equal in size and opposite in sign, and data did not prod
   condition of the exploitability test and not of this factor.
 - BOD 26-04: Technical Impact is one of the four variables from which the directive sets the
   remediation timelines of federal agencies. The model reads the same value in the rating, through
-  an offset of value zero in version 2.0, and selects the deadline from the FedRAMP matrix.
+  an offset of value zero in version 3.0, and selects the deadline from the FedRAMP matrix.
 - EPSS and KEV: neither has a privilege dimension.
 
 ## Limitations
 
 1. CISA records the Technical Impact value for a subset of CVEs, so many findings have no
-   privilege-gained value and are treated as Total. The offset is zero in version 2.0, so the value
+   privilege-gained value and are treated as Total. The offset is zero in version 3.0, so the value
    does not change a rating (Section 8.3 of the white paper).
 2. The privilege-gained offset is not fitted. A tuning phase sets its value, and no study has set
    it.

@@ -57,6 +57,12 @@ The following rules were fixed before any study began.
    Fits After Study 4 states an amendment to its three events, and the section Study 6 states an
    amendment to the rules and the cases of that study. No change moves a threshold, an offset, a
    term or a figure of a fit.
+
+   Amendment of 24 December 2026. Version 3.0 of the paper changes one rule of the deadline
+   calculation. After a change of the timeframe of a finding, the deadline is computed from the
+   stored deadline of the finding and not again from the detection time. The section Study 6
+   states the rule. The change moves no threshold, no offset, no term and no figure of a fit, and
+   it changes no rule of the two determinations and no cell of the Remediation Timeframe Matrix.
 2. No panel label and no human label is changed after it is recorded.
 3. No finding is removed from a study after its labels are recorded.
 4. Every result is published in this repository, whether or not it meets its acceptance criteria.
@@ -1240,6 +1246,32 @@ The assessors, the labels, the figures and the acceptance criteria are unchanged
 the section Assessors and Labels or of the section Figures and Criteria that names Table 7 or
 Table 8 applies in the same way to Table 9 or Table 10. The labeling sheet shows no rule of
 Table 9 and no case of Table 10.
+
+### Amendment of 24 December 2026
+
+This amendment was written on 24 December 2026. No finding and no label of the study existed when
+it was written. It states the one rule that version 3.0 of the paper changes.
+
+**Changed rule.** The scoring owner ruled on 23 December 2026 on the deadline of a finding after a
+change of its timeframe. The timeframe is the cell of the Remediation Timeframe Matrix that the
+rating and the two determinations select. The stored deadline is the date that the previous
+calculation of the finding gave, before the comparison with the CISA due date of a KEV-listed
+finding. In version 2.0, a change of the rating or of a determination computed the deadline again
+as the detection time plus the new timeframe. In version 3.0, a change that selects a shorter
+timeframe gives the earlier of the stored deadline and the time of the calculation plus the new
+timeframe. A change that selects a longer timeframe gives the later of the stored deadline and the
+detection time plus the new timeframe. The first deadline of a finding is the detection time plus
+the timeframe, as in version 2.0. The reason for the change is a FedRAMP staff reply of
+23 December 2026 in FedRAMP community discussion 146, which states that an evaluation that gives a
+worse rating starts a new clock with the timeframe of the new rating.
+
+The changed rule is not a rule of either determination. Table 7, Table 9 and the Remediation
+Timeframe Matrix are unchanged, and each rule of Table 9 is a rule of version 3.0. The study set,
+the cases of Table 8 and Table 10, the assessors, the labels, the figures and the acceptance
+criteria are unchanged. The section Figures and Criteria counts the findings on which the model
+gives a longer deadline than the human label gives. That count compares the timeframes that the
+determinations select, and the changed rule changes no timeframe. The changed rule has no case,
+because it is not a judgment that an assessor makes from a narrative.
 
 ### Assessors and Labels
 

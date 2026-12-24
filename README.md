@@ -185,8 +185,8 @@ detector (`go test -race`), the tests skip the leave-one-out row and log the ski
 
 The thresholds, the exact matches and the leave-one-out accuracy above the last row are figures of the
 frozen model, which `go run . fit` reproduces. The fit record keeps them as the record of that earlier
-model. Version 2.0 of the paper states the changed model after the changes, whose thresholds are those
-of the last row. The subcommand `changed-model` computes them, and the fit
+model. Versions 2.0 and 3.0 of the paper state the changed model after the changes, whose thresholds are
+those of the last row. The subcommand `changed-model` computes them, and the fit
 record states its other figures in the section Changed Model.
 
 ## Names in the Files and in the Program Output

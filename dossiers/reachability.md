@@ -127,7 +127,7 @@ are asserted. The rules of the determination add no constant, and the author ass
 the white paper).
 
 The tier offsets of the earlier model were asserted. Their order followed the exposure of the asset, and
-their sizes were assigned and not derived. Version 2.0 does not add them, because the rating estimates the
+their sizes were assigned and not derived. Version 3.0 does not add them, because the rating estimates the
 impact if the vulnerability is exploited (Section 6.2 of the white paper). Four tiers are used instead of
 one internet-facing flag, because a flag cannot distinguish an authenticated public application from an
 open port, or an internal service from a segmented one.

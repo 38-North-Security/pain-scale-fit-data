@@ -5,7 +5,7 @@ VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10). Section 6.5 of
 The PAIN Scale summarizes it. Its bucket boundaries are justified, and its offsets are not
 fitted (Section 2.4 of the white paper). A justified constant is a judgment value with a stated
 derivation, a falsifiable check and a review interval, and no fit is claimed. A constant that is
-not fitted is part of the model and has no effect in version 2.0.
+not fitted is part of the model and has no effect in version 3.0.
 
 ## Definition
 
@@ -42,9 +42,9 @@ For a tenant with T active assets (T greater than 0) and a CVE on n of them:
 - reported ratio = the ratio rounded to 4 decimal places
 - bucket = the bucket of the unrounded ratio (Table 1)
 
-Table 1. Prevalence buckets and their offsets in version 2.0.
+Table 1. Prevalence buckets and their offsets in version 3.0.
 
-| Bucket | Range of the ratio | Prevalence offset in version 2.0 |
+| Bucket | Range of the ratio | Prevalence offset in version 3.0 |
 |---|---|---|
 | 1 | 0 to 0.01 | 0 |
 | 2 | above 0.01 to 0.05 | 0 |
@@ -59,7 +59,7 @@ Each upper bound is inclusive. Two edge cases are defined:
   1" are different states. No ratio is computed across tenants.
 
 The prevalence offset of the bucket of the vulnerability is added to the adjusted score (Equation 1
-of the white paper), and a finding with no bucket takes zero. In version 2.0 the offset is zero for
+of the white paper), and a finding with no bucket takes zero. In version 3.0 the offset is zero for
 each of the five buckets, so prevalence does not change the adjusted score, the severity level or
 the rating. Prevalence does not enter the deadline.
 
@@ -86,14 +86,14 @@ The 4-decimal rounding is for presentation only. Buckets use the unrounded ratio
 
 The limit of 1.0 is defensive. The numerator is a subset of the denominator in a consistent read.
 
-The prevalence offsets are not fitted, and each is zero in version 2.0. Their order is asserted, so
+The prevalence offsets are not fitted, and each is zero in version 3.0. Their order is asserted, so
 the offset of a bucket is not lower than the offset of the bucket below it, and a tuning phase sets
 the five values under that order. A value changes only in a tuning release, after a study with an
 independent reference has a result (Section 2.6 of the white paper).
 
 ## Overlap With Other Inputs
 
-In version 2.0 the prevalence offset is zero, so prevalence does not change the score and cannot
+In version 3.0 the prevalence offset is zero, so prevalence does not change the score and cannot
 count any evidence twice. It also measures something different from each scored factor:
 
 - Agency count: the agency count is the number of federal agencies that the asset serves.
@@ -133,5 +133,5 @@ count any evidence twice. It also measures something different from each scored 
    0.05004 is reported as 0.05 and is in bucket 3. The unrounded ratio decides the bucket.
 4. An absent ratio means "not computable". It is not 0 and it is not bucket 1.
 5. No external framework gives an estate-share scale to adopt, so the treatment is the model's own.
-6. The prevalence offset is zero in version 2.0, so prevalence does not change a rating, and it
+6. The prevalence offset is zero in version 3.0, so prevalence does not change a rating, and it
    does not enter the deadline (Section 8.4 of the white paper).

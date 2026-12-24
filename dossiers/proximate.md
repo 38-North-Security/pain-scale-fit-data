@@ -5,7 +5,7 @@ FedRAMP 20x rule VER-EVA-EFA names (the rule's earlier identifier was FRR-VDR-10
 the white paper The PAIN Scale summarizes it. Its three offsets and the minimum severity of a
 chained-pair member are asserted (Section 2.4 of the white paper). The sign and order of each are
 reasoned and published, and its size is not derived. Its limit per asset is not fitted. The limit
-is part of the model and is not applied in version 2.0. The fit record (FIT_RECORD.md) holds the
+is part of the model and is not applied in version 3.0. The fit record (FIT_RECORD.md) holds the
 threshold fit, which was run with the three offsets in place.
 
 ## Definition
@@ -77,7 +77,7 @@ finding is counted as a neighbor but is not itself scored.
 The model states a limit per asset on the count of open findings to which one proximate offset is
 added. A proximate offset that a fact of the asset gives is added to at most that count of open
 findings of the asset, taken in descending order of base score and, for equal base scores, in
-ascending order of detection time. In version 2.0 the limit is not applied, so each offset is added
+ascending order of detection time. In version 3.0 the limit is not applied, so each offset is added
 to every open finding of the asset.
 
 ## Class of Each Constant
@@ -102,7 +102,7 @@ The cluster offset of +0.25, at three siblings, is asserted. Three is the smalle
 indicates a pattern and not chance.
 
 The limit per asset is not fitted. A constant that is not fitted is part of the model and has no
-effect in version 2.0, and a tuning phase sets its value. After version 2.0, a value of this factor
+effect in version 3.0, and a tuning phase sets its value. After version 2.0, a value of this factor
 changes only in a tuning release, after a study with an independent reference has a
 result (Section 2.6 of the white paper).
 
@@ -129,7 +129,7 @@ result (Section 2.6 of the white paper).
   confidentiality requirement, which no proximate condition reads. A finding can carry both. No
   labeled finding tests that combination.
 - Detectability and prevalence: detectability has no term, and the prevalence offset is zero in
-  version 2.0, so neither changes the score.
+  version 3.0, so neither changes the score.
 
 ## Comparison With Public Frameworks
 
@@ -146,10 +146,10 @@ value exists for those two constants. That absence is a second reason they are a
 
 ## Limitations
 
-1. A proximate offset is computed from facts about the asset and, in version 2.0, is added to every
+1. A proximate offset is computed from facts about the asset and, in version 3.0, is added to every
    open finding on it. The total effect of one condition is its offset times the number of open
    findings on the asset, and each member of a chained pair receives the offset that the pair
-   creates. The model states a limit per asset on that number, and version 2.0 does not apply
+   creates. The model states a limit per asset on that number, and version 3.0 does not apply
    it (Section 8.2 of the white paper).
 2. Only findings on the same asset are read. Adjacency between assets (the same subnet, the same
    trust zone) is not modeled.
